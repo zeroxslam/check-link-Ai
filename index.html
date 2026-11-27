@@ -209,7 +209,7 @@
   }
   img, svg, video, canvas, audio, iframe, embed, object {
     display: block;
-    
+    vertical-align: middle;
   }
   img, video {
     max-width: 100%;
@@ -9759,6 +9759,11 @@ window.__ckAsstApi={ask:ask,speak:speak,toggleLive:toggleLive};
   };
   window.__wSpeak = function (text, lang, done, noVoice, onErr) {
     var code = codes[lang] || lang || 'ar-EG';
+    /* العربي والإنجليزي: صوت الوكر (جوجل) على طول — أصوات ويندوز عند ناس كتير بتبقى مكسورة أو مفيش */
+    var _two = String(lang || code || '').slice(0, 2).toLowerCase();
+    if (_two === 'ar' || _two === 'en') {
+      return vCloudSpeak(text, lang, done, noVoice, onErr);
+    }
     if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
       return vCloudSpeak(text, lang, done, noVoice, onErr);
     }
