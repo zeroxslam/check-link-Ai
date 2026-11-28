@@ -11,6 +11,7 @@ h1{font-size:30px;margin:0 0 6px}.sub{color:#9fb0d0;margin:0 0 22px}
 ol{padding-inline-start:22px;color:#c9d6f0}
 .btn{display:inline-block;background:#2f6bff;color:#fff;text-decoration:none;padding:11px 20px;border-radius:12px;font-weight:700;margin:8px 0}
 .btn.g{background:#1d2a47}
+code{background:#1d2a47;padding:1px 6px;border-radius:6px;direction:ltr;unicode-bidi:embed}
 .note{background:#1a2438;border-radius:10px;padding:10px 14px;color:#b6c4e2;font-size:14px}
 footer{color:#6f82a8;font-size:13px;margin-top:26px;text-align:center}
 </style></head><body><div class="w">
@@ -22,14 +23,33 @@ footer{color:#6f82a8;font-size:13px;margin-top:26px;text-align:center}
 <a class="btn" href="https://zeroxslam.github.io/check-link-Ai/">افتح الموقع</a></div>
 
 <div class="card"><h2>تطبيق أندرويد <span class="opt">اختياري</span></h2>
-<p>بيفتح الروابط عن طريق CheckLink ويفحصها قبل ما توصل للمتصفح.</p>
+<p>بيفتح الروابط عن طريق CheckLink ويفحصها قبل ما توصل للمتصفح. للموبايلات أندرويد بس.</p>
 <a class="btn" href="https://github.com/zeroxslam/check-link-app2/releases/download/v1.0/CheckLink.apk">تحميل التطبيق (APK)</a>
-<ol><li>نزّل الملف وافتحه.</li><li>لو ظهرت رسالة "مصدر غير معروف" اسمح بالتثبيت لمرة واحدة.</li><li>افتح التطبيق، ولو عايزه يفحص كل الروابط اختاره متصفح افتراضي من إعدادات الموبايل.</li></ol></div>
+<ol>
+<li>دوس زرار التحميل من موبايلك. لو المتصفح سأل "الملف ده ممكن يضر جهازك" دوس <b>تنزيل على أي حال</b> (Download anyway). ده بيظهر مع أي تطبيق مش من متجر Play، والتطبيق ده ملوش مصدر تاني غير هنا.</li>
+<li>استنى لحد ما التحميل يخلص (حجمه صغير، حوالي نص ميجا).</li>
+<li>افتح الإشعار اللي ظهر "CheckLink.apk"، أو افتح تطبيق <b>الملفات</b> (Files) واختار فولدر <b>التنزيلات</b> (Downloads) ودوس على الملف.</li>
+<li>لو ظهرت رسالة "لأسباب أمنية، الموبايل مش مسموح له يثبت تطبيقات من المصدر ده": دوس <b>الإعدادات</b> (Settings) وشغّل <b>السماح من هذا المصدر</b>، وارجع بزرار الرجوع.</li>
+<li>دوس <b>تثبيت</b> (Install). لو ظهر تحذير من Play Protect دوس <b>التفاصيل</b> وبعدها <b>تثبيت على أي حال</b>.</li>
+<li>لما يخلص دوس <b>فتح</b> (Open)، والصق أي رابط في الخانة وجرّب الفحص.</li>
+<li>اختياري: عشان التطبيق يفحص كل رابط بتفتحه، افتح <b>الإعدادات &gt; التطبيقات &gt; التطبيقات الافتراضية &gt; تطبيق المتصفح</b> واختار CheckLink.</li>
+</ol></div>
 
 <div class="card"><h2>إضافة كروم <span class="opt">اختيارية</span></h2>
-<p>بتنبهك لو الصفحة اللي بتفتحها خطيرة.</p>
-<a class="btn g" href="CheckLink-extension.zip">تحميل الإضافة (ZIP)</a>
-<ol><li>نزّل الملف وفك الضغط.</li><li>افتح chrome://extensions وشغّل Developer mode.</li><li>اضغط Load unpacked واختار الفولدر.</li></ol>
-<div class="note">الإضافة بتبعت عنوان الصفحة اللي بتفتحها لخدمة الفحص بتاعتنا عشان تفحصه. مش بنخزّن أي بيانات شخصية. وبتشتغل بس لو إنت ثبّتها.</div></div>
+<p>بتنبهك لو الصفحة اللي بتفتحها خطيرة. بتشتغل على Chrome و Edge و Brave على الكمبيوتر بس (مش على الموبايل).</p>
+<a class="btn g" href="CheckLink-extension.zip" download>تحميل الإضافة (ZIP)</a>
+<ol>
+<li>دوس زرار التحميل فوق. الملف هينزل في فولدر <b>Downloads</b>.</li>
+<li>افتح فولدر Downloads، هتلاقي ملف اسمه <b>CheckLink-extension.zip</b>. دوس عليه <b>كليك يمين</b> واختار <b>Extract All</b> (استخراج الكل).</li>
+<li>هتظهر نافذة فيها مكان الاستخراج. دوس <b>Extract</b> (استخراج). هيتعمل فولدر جديد بنفس الاسم وجواه الملفات (منهم manifest.json). لا تمسح الفولدر ده بعد كده، لأن المتصفح بيقرا منه.</li>
+<li>افتح المتصفح. في شريط العنوان فوق (اللي بتكتب فيه الموقع) امسح اللي مكتوب واكتب <code>chrome://extensions</code> وبعدين Enter. (في Edge اكتب <code>edge://extensions</code>، وفي Brave اكتب <code>brave://extensions</code>).</li>
+<li>فوق على اليمين هتلاقي مفتاح مكتوب جنبه <b>Developer mode</b> (وضع المطور). دوس عليه عشان يبقى شغال (يتلوّن أزرق).</li>
+<li>هتظهر أزرار جديدة فوق على الشمال. دوس على <b>Load unpacked</b> (تحميل غير مضغوط).</li>
+<li>هتفتح نافذة اختيار فولدر. روح لفولدر Downloads، واختار الفولدر اللي استخرجته في الخطوة 3 (<b>اضغط عليه مرة واحدة بس</b>، متدخلش جواه) وبعدين دوس <b>Select Folder</b>.</li>
+<li>هتظهر الإضافة CheckLink في القايمة. هتفتح لوحدها صفحة موافقة: اقرأها، ولو موافق دوس الموافقة. لو مدوستش، الإضافة مبتبعتش حاجة.</li>
+<li>عشان تظهر دايمًا: دوس على أيقونة <b>البازلة</b> (قطعة الأحجية) جنب شريط العنوان، وجنب CheckLink دوس <b>الدبوس</b> (Pin).</li>
+<li>جرّب: افتح أي موقع ودوس على أيقونة CheckLink عشان تشوف النتيجة.</li>
+</ol>
+<div class="note">الإضافة بتبعت عنوان الصفحة اللي بتفتحها لخدمة الفحص بتاعتنا عشان تفحصه، وبس بعد موافقتك. مش بنخزّن أي بيانات شخصية. لو عايز تشيلها: افتح صفحة الإضافات ودوس <b>Remove</b>.</div></div>
 
 <footer>CheckLink AI</footer></div></body></html>
