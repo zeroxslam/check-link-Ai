@@ -209,7 +209,7 @@
   }
   img, svg, video, canvas, audio, iframe, embed, object {
     display: block;
-    vertical-align: middle;
+    
   }
   img, video {
     max-width: 100%;
@@ -2334,7 +2334,7 @@ main [class*="opacity-"][class*="text-"] { opacity: 1 !important; }
       <div class="brand">
         <span class="brand-mark"><i data-lucide="shield-check"></i></span>
         <div>
-          <h1 class="brand-name"><span class="brand-title">CheckLink AI</span> <small>الإصدار 3.5 (ISEF)</small></h1>
+          <h1 class="brand-name"><span class="brand-title">CheckLink AI</span> <small id="brandVer">الإصدار 3.5 (ISEF)</small></h1>
           <p id="headerSubtitle" class="brand-sub">منظومة تحليل الروابط الذكية المتقدمة</p>
         </div>
       </div>
@@ -2503,6 +2503,8 @@ main [class*="opacity-"][class*="text-"] { opacity: 1 !important; }
 
   <footer class="footer">
     <p id="footerText">CheckLink AI &copy; 2026 - مشروع أمني متقدم لمعارض العلوم والهندسة (ISEF)</p>
+    <p style="margin-top:.6rem"><a id="dlLink" href="download.html" style="color:#7ca0ff;text-decoration:underline">حمّل تطبيق أندرويد وإضافة المتصفح (اختياري)</a></p>
+    <script>(function(){var l=(document.documentElement.lang||'ar').slice(0,2),t={en:'Get the Android app and browser extension (optional)',ar:'حمّل تطبيق أندرويد وإضافة المتصفح (اختياري)'};var a=document.getElementById('dlLink');if(a)a.textContent=t[l]||t.en;})();</script>
   </footer>
 
   <!-- Main JavaScript Engine -->
@@ -4277,7 +4279,7 @@ CL_I18N.tunnel = {
         safeStatusDesc: "اجتاز الرابط فحص الهيكلة والأنفاق بنجاح.",
         safeBadge: "آمن",
         warningStatusTitle: "تنبيه: رابط يحمل خصائص غير مألوفة",
-        warningStatusDesc: "الرابط يحتوي على بعض الأنماط (مثل الروابط المختصرة) التي تتطلب الحذر الشديد.",
+        warningStatusDesc: "الرابط فيه مؤشرات تستدعي الحذر الشديد قبل فتحه.",
         warningBadge: "خطر متوسط",
         criticalStatusTitle: "تحذير: تهديد سيبراني مكتشف!",
         criticalStatusDesc: "تم رصد مؤشرات خطورة حرجة أو استخدام لأنفاق توجيه مشبوهة.",
@@ -4332,7 +4334,7 @@ CL_I18N.tunnel = {
         safeStatusDesc: "Link successfully passed structure and tunnel checks.",
         safeBadge: "Safe Link",
         warningStatusTitle: "Warning: Unusual Link Pattern",
-        warningStatusDesc: "The link contains specific patterns (like shorteners with hidden paths) requiring caution.",
+        warningStatusDesc: "The link shows signs that call for caution before you open it.",
         warningBadge: "Medium Risk",
         criticalStatusTitle: "Warning: Cyber Threat Detected!",
         criticalStatusDesc: "Critical risk indicators or suspicious tunnels detected.",
@@ -4387,7 +4389,7 @@ CL_I18N.tunnel = {
         safeStatusDesc: "Link hat Struktur- und Tunnelprüfungen bestanden.",
         safeBadge: "Sicherer Link",
         warningStatusTitle: "Warnung: Ungewöhnliches Link-Muster",
-        warningStatusDesc: "Der Link enthält Muster, die Vorsicht erfordern.",
+        warningStatusDesc: "Der Link zeigt Anzeichen, die Vorsicht erfordern, bevor Sie ihn öffnen.",
         warningBadge: "Mittleres Risiko",
         criticalStatusTitle: "Warnung: Cyber-Bedrohung erkannt!",
         criticalStatusDesc: "Kritische Risiken oder verdächtige Tunnel erkannt.",
@@ -4442,7 +4444,7 @@ CL_I18N.tunnel = {
         safeStatusDesc: "Il link ha superato con successo i controlli.",
         safeBadge: "Link Sicuro",
         warningStatusTitle: "Attenzione: Pattern di link insolito",
-        warningStatusDesc: "Il link contiene elementi che richiedono cautela.",
+        warningStatusDesc: "Il link mostra segnali che richiedono cautela prima di aprirlo.",
         warningBadge: "Rischio Medio",
         criticalStatusTitle: "Attenzione: Minaccia informatica rilevata!",
         criticalStatusDesc: "Rilevati indicatori di rischio critico.",
@@ -4497,7 +4499,7 @@ CL_I18N.tunnel = {
         safeStatusDesc: "El enlace pasó con éxito las comprobaciones.",
         safeBadge: "Enlace Seguro",
         warningStatusTitle: "Advertencia: Enlace inusual",
-        warningStatusDesc: "El enlace contiene patrones que requieren precaución.",
+        warningStatusDesc: "El enlace muestra señales que requieren precaución antes de abrirlo.",
         warningBadge: "Riesgo Medio",
         criticalStatusTitle: "¡Advertencia: Amenaza cibernética detectada!",
         criticalStatusDesc: "Se detectaron indicadores de riesgo crítico.",
@@ -4552,7 +4554,7 @@ CL_I18N.tunnel = {
         safeStatusDesc: "Le lien a réussi les vérifications.",
         safeBadge: "Lien Sûr",
         warningStatusTitle: "Attention : Lien inhabituel",
-        warningStatusDesc: "Le lien contient des modèles nécessitant de la prudence.",
+        warningStatusDesc: "Le lien présente des signes qui demandent de la prudence avant de l'ouvrir.",
         warningBadge: "Risque Moyen",
         criticalStatusTitle: "Attention : Menace cybernétique détectée !",
         criticalStatusDesc: "Indicateurs de risque critique détectés.",
@@ -4607,7 +4609,7 @@ CL_I18N.tunnel = {
         safeStatusDesc: "链接已成功通过结构和隧道检查。",
         safeBadge: "安全链接",
         warningStatusTitle: "警告：非常规链接模式",
-        warningStatusDesc: "链接包含需要谨慎对待的特定模式。",
+        warningStatusDesc: "该链接存在需要谨慎对待的迹象，打开前请三思。",
         warningBadge: "中等风险",
         criticalStatusTitle: "警告：检测到网络威胁！",
         criticalStatusDesc: "检测到重大风险指标或可疑隧道。",
@@ -4662,7 +4664,7 @@ CL_I18N.tunnel = {
         safeStatusDesc: "लिंक ने संरचना और सुरंग की जाँच सफलतापूर्वक पास कर ली है।",
         safeBadge: "सुरक्षित लिंक",
         warningStatusTitle: "चेतावनी: असामान्य लिंक पैटर्न",
-        warningStatusDesc: "लिंक में ऐसे पैटर्न हैं जिन पर सावधानी की आवश्यकता है।",
+        warningStatusDesc: "लिंक में ऐसे संकेत हैं जिनके कारण खोलने से पहले सावधानी ज़रूरी है।",
         warningBadge: "मध्यम जोखिम",
         criticalStatusTitle: "चेतावनी: साइबर खतरा का पता चला!",
         criticalStatusDesc: "गंभीर जोखिम संकेतकों का पता चला।",
@@ -4711,6 +4713,12 @@ CL_I18N.tunnel = {
       if (_ab && CL_TALL('aiPh').indexOf(_ab.innerText.trim()) > -1) _ab.innerText = CL_T('aiPh');
       var _vs = document.getElementById('vtSkipText'); if (_vs) _vs.innerText = t.vtSkip;
       document.getElementById('footerText').innerHTML = t.footer;
+      try {
+        const CL_BV = { ar: 'الإصدار 3.5 (ISEF)', en: 'Version 3.5 (ISEF)', de: 'Version 3.5 (ISEF)', it: 'Versione 3.5 (ISEF)', es: 'Versión 3.5 (ISEF)', fr: 'Version 3.5 (ISEF)', zh: '版本 3.5 (ISEF)', hi: 'संस्करण 3.5 (ISEF)' };
+        const CL_TT = { ar: 'CheckLink AI - فحص واستعلام الروابط بالذكاء الاصطناعي المتقدم', en: 'CheckLink AI - Advanced AI Link Scanner and Lookup', de: 'CheckLink AI - Fortschrittlicher KI-Link-Scanner und -Abfrage', it: 'CheckLink AI - Scansione e verifica avanzata dei link con IA', es: 'CheckLink AI - Escáner y consulta avanzada de enlaces con IA', fr: 'CheckLink AI - Analyse et vérification avancées des liens par IA', zh: 'CheckLink AI - 高级 AI 链接扫描与查询', hi: 'CheckLink AI - उन्नत AI लिंक स्कैनर और जाँच' };
+        const _bv = document.getElementById('brandVer'); if (_bv) _bv.textContent = CL_BV[lang] || CL_BV.en;
+        document.title = CL_TT[lang] || CL_TT.en;
+      } catch (e) {}
 
       try { localStorage.setItem('checklink_lang', lang); } catch (e) {}
       lucide.createIcons();
@@ -4794,6 +4802,13 @@ CL_I18N.tunnel = {
 
       const heuristics = runAdvancedHeuristics(parsedUrl);
       const localSnap = Object.assign({}, heuristics);
+      // حالة المصادر الخارجية: لحد ما VirusTotal وOTX وurlscan يردّوا (أو يفشلوا) الحكم "قيد الفحص" مش "آمن"
+      const clS = window.__clVTS = { seq: mySeq, pending: !heuristics.trusted, vt: null, t0: Date.now() };
+      if (window.__clTick) clearInterval(window.__clTick);
+      window.__clTick = setInterval(() => {
+        if (window.__clVTS !== clS || clS.done) { clearInterval(window.__clTick); return; }
+        document.querySelectorAll('[data-cl-elapsed]').forEach(e => { e.textContent = window.__clElapsed(); });
+      }, 1000);
       const pending = fetchGeminiDeepReport(parsedUrl.href, heuristics);
       const WAIT = Symbol('wait');
       let aiReport = await Promise.race([pending, new Promise(r => setTimeout(() => r(WAIT), 1500))]);
@@ -4803,10 +4818,10 @@ CL_I18N.tunnel = {
         const lg = document.documentElement.lang || 'ar';
         const WT = {ar:'جارٍ تحليل Gemini… النتيجة المحلية معروضة الآن وستتحدّث تلقائياً.', en:'Gemini is analysing… the local result is shown now and will update automatically.', de:'Gemini analysiert… das lokale Ergebnis wird angezeigt und aktualisiert sich automatisch.', it:'Gemini sta analizzando… il risultato locale è mostrato e si aggiornerà.', es:'Gemini está analizando… se muestra el resultado local y se actualizará solo.', fr:'Gemini analyse… le résultat local est affiché et se mettra à jour.', zh:'Gemini 正在分析… 先显示本地结果，稍后自动更新。', hi:'Gemini विश्लेषण कर रहा है… स्थानीय परिणाम दिख रहा है, अपने आप अपडेट होगा।'};
         aiReport = '<strong>⏳ ' + (WT[lg] || WT.en) + '</strong>';
-        runAntivirusEngine(parsedUrl.href, localSnap.score);
+        runAntivirusEngine(parsedUrl.href, localSnap.score, localSnap);
         renderScanOutput(parsedUrl, localSnap, aiReport);
       } else {
-        runAntivirusEngine(parsedUrl.href, heuristics.score);
+        runAntivirusEngine(parsedUrl.href, heuristics.score, heuristics);
         renderScanOutput(parsedUrl, heuristics, aiReport);
       }
 
@@ -4819,7 +4834,7 @@ CL_I18N.tunnel = {
         try {
           const finalReport = await pending;
           {
-            runAntivirusEngine(parsedUrl.href, heuristics.score);
+            runAntivirusEngine(parsedUrl.href, heuristics.score, heuristics);
             renderScanOutput(parsedUrl, heuristics, finalReport);
             lucide.createIcons();
           }
@@ -4836,47 +4851,84 @@ CL_I18N.tunnel = {
         const real = v => !!(v && v.ok !== false && v.found && v.total > 0);
         const risky = !!(heuristics.isTunneling || heuristics.score >= 50);
         let rep0 = null;
+        const el = () => ' · <span data-cl-elapsed>' + window.__clElapsed() + '</span>';
         const paint = (extra, hh) => { try { renderScanOutput(parsedUrl, hh || heuristics, rep0 + extra); lucide.createIcons(); } catch (e) {} };
+        // يعيد حساب الحكم بعد ما حالة المصادر تتغيّر (مش "آمن" أبداً بدون بيانات)
+        const repaint = async (extra) => {
+          const hh = runAdvancedHeuristics(parsedUrl);
+          rep0 = await fetchGeminiDeepReport(parsedUrl.href, hh);
+          paint(extra, hh);
+          try { runAntivirusEngine(parsedUrl.href, hh.score, hh); } catch (e) {}
+        };
         try {
           rep0 = await fetchGeminiDeepReport(parsedUrl.href, heuristics);
-          paint('<br><small style="color:#9ca3af">⏳ ' + (WL[lg0()] || WL.en) + '</small>');
+          paint('<br><small style="color:#9ca3af">⏳ ' + (WL[lg0()] || WL.en) + el() + '</small>');
           let vt = await window.__vtQuery({ type: 'url', url: parsedUrl.href });
+          if (stale()) return;
+          clS.pending = false; clS.vt = vt;
           // لسه جديد عند VirusTotal (الـ Worker بعتهوله للتحليل): نعيد السؤال تلقائياً لحد ما التقرير الحقيقي يطلع
           if (vt && (vt.ok === false ? vt.error === 'busy' : !real(vt))) {
-            paint('<br><small style="color:#9ca3af">⏳ ' + (vt.ok === false ? (WB[lg0()] || WB.en) : (WA[lg0()] || WA.en)) + '</small>');
+            await repaint('<br><small style="color:#9ca3af">⏳ ' + (vt.ok === false ? (WB[lg0()] || WB.en) : (WA[lg0()] || WA.en)) + el() + '</small>');
             // أول إعادة بعد 8 ثواني (التحليل عادة بيخلص بسرعة)، والفواصل متظبطة عشان تفضل جوه حد VirusTotal المجاني (4 طلبات/دقيقة)
             for (const wait of [8000, 22000, 35000]) {
               await new Promise(r => setTimeout(r, wait));
               if (stale()) return;
               const v2 = await window.__vtQuery({ type: 'url', url: parsedUrl.href });
-              if (v2 && v2.ok !== false) { vt = v2; if (real(v2)) break; }
+              if (stale()) return;
+              if (v2 && v2.ok !== false) { vt = v2; clS.vt = v2; if (real(v2)) break; }
               else if (v2 && v2.error === 'busy') continue;   // الـ Worker مشغول لحظياً: نعيد في الجولة الجاية
-              else if (v2) { vt = v2; break; }
+              else if (v2) { vt = v2; clS.vt = v2; break; }
             }
           }
           if (stale()) return;
+          clS.done = true;
           if (vt) {
             window.__lastVT = { href: parsedUrl.href, vt: vt };
             // نعيد حساب الحكم بلغة الصفحة الحالية (لو المستخدم غيّر اللغة أثناء الانتظار)
             const hh = runAdvancedHeuristics(parsedUrl);
             rep0 = await fetchGeminiDeepReport(parsedUrl.href, hh);
             paint(window.__vtBuild(hh, vt, parsedUrl.href), hh);
+            try { runAntivirusEngine(parsedUrl.href, hh.score, hh); } catch (e) {}
           }
         } catch (e) {
-          if (rep0 != null && !stale()) paint('<br><small>VirusTotal: ' + ({ar:'غير متاح الآن',en:'unavailable right now'}[lg0()] || 'unavailable right now') + '</small>');
+          if (!stale()) {
+            clS.pending = false; clS.done = true; if (!clS.vt) clS.vt = { ok: false, error: 'error' };
+            try { await repaint('<br><small>VirusTotal: ' + ({ar:'غير متاح الآن',en:'unavailable right now'}[lg0()] || 'unavailable right now') + '</small>'); } catch (e2) {}
+          }
         }
       }
     }
 
-    function runAntivirusEngine(targetUrl, riskScore) {
+    window.CL_AVW = {
+      ar: { dg: 'خطر: تم رصد تهديد مؤكد أو مؤشرات حرجة', wg: 'تنبيه: مؤشرات تستدعي الحذر', ug: 'لسه مفيش بيانات كافية للحكم' },
+      en: { dg: 'Danger: confirmed threat or critical signs detected', wg: 'Warning: signs that call for caution', ug: 'Not enough data for a verdict yet' },
+      de: { dg: 'Gefahr: bestätigte Bedrohung oder kritische Anzeichen', wg: 'Warnung: Anzeichen, die Vorsicht erfordern', ug: 'Noch nicht genug Daten für ein Urteil' },
+      it: { dg: 'Pericolo: minaccia confermata o segnali critici', wg: 'Attenzione: segnali che richiedono cautela', ug: 'Dati ancora insufficienti per un verdetto' },
+      es: { dg: 'Peligro: amenaza confirmada o señales críticas', wg: 'Aviso: señales que requieren precaución', ug: 'Aún no hay datos suficientes para un veredicto' },
+      fr: { dg: 'Danger : menace confirmée ou signes critiques', wg: 'Avis : signes appelant à la prudence', ug: 'Pas encore assez de données pour un verdict' },
+      zh: { dg: '危险：发现已确认的威胁或严重迹象', wg: '警告：存在需要谨慎的迹象', ug: '数据尚不足以下结论' },
+      hi: { dg: 'ख़तरा: पुष्ट खतरा या गंभीर संकेत मिले', wg: 'चेतावनी: सावधानी वाले संकेत', ug: 'फ़ैसले के लिए अभी पर्याप्त डेटा नहीं' }
+    };
+    function runAntivirusEngine(targetUrl, riskScore, h) {
       const currentLang = document.documentElement.lang || 'ar';
       const t = translations[currentLang] || translations['ar'];
+      const G = window.CL_AVW[currentLang] || window.CL_AVW.en;
 
       const payloadStatus = document.getElementById('payload-status');
       const scriptStatus = document.getElementById('script-status');
       const heuristicStatus = document.getElementById('heuristic-status');
+      const paintAll = (txt, cls) => {
+        payloadStatus.textContent = txt; scriptStatus.textContent = txt; heuristicStatus.textContent = txt;
+        payloadStatus.className = cls; scriptStatus.className = cls; heuristicStatus.className = cls;
+      };
 
-      if (riskScore >= 50) {
+      // مع h: الحكم بيتحسب من حالة المصادر (مش بس الدرجة المحلية). من غير h: السلوك القديم.
+      let level = riskScore >= 50 ? 'danger' : riskScore >= 25 ? 'warn' : 'safe';
+      if (h) { try { level = window.__clAssessNow(h).level; } catch (e) {} }
+
+      if (level === 'danger' && h && !h.isTunneling) {
+        paintAll(G.dg, "text-sm font-semibold text-red-400");
+      } else if (level === 'danger') {
         payloadStatus.textContent = t.tunnelPayloadWarn;
         scriptStatus.textContent = t.tunnelScriptWarn;
         heuristicStatus.textContent = t.tunnelHeuristicWarn;
@@ -4884,7 +4936,9 @@ CL_I18N.tunnel = {
         payloadStatus.className = "text-sm font-semibold text-red-400";
         scriptStatus.className = "text-sm font-semibold text-red-400";
         heuristicStatus.className = "text-sm font-semibold text-red-400";
-      } else if (riskScore === 25) {
+      } else if (level === 'warn' && h && !(h.isShortener && !h.shortBare)) {
+        paintAll(G.wg, "text-sm font-semibold text-amber-400");
+      } else if (level === 'warn') {
         payloadStatus.textContent = t.payloadWarning;
         scriptStatus.textContent = t.scriptWarning;
         heuristicStatus.textContent = t.heuristicWarning;
@@ -4892,6 +4946,8 @@ CL_I18N.tunnel = {
         payloadStatus.className = "text-sm font-semibold text-amber-400";
         scriptStatus.className = "text-sm font-semibold text-amber-400";
         heuristicStatus.className = "text-sm font-semibold text-amber-400";
+      } else if (level === 'pending' || level === 'unknown') {
+        paintAll(G.ug, "text-sm font-semibold text-slate-400");
       } else {
         payloadStatus.textContent = t.payloadSafe;
         scriptStatus.textContent = t.scriptSafe;
@@ -4941,8 +4997,15 @@ CL_I18N.tunnel = {
           shortBare = true;
           safeReasons.push(t.shortenerSafeMsg);
         } else {
-          score += 25;
-          findings.push(t.shortenerWarning);
+          // نرفع الخطر بس لو فيه تحويل فعلي أو وجهة مشفّرة/مضمّنة في الرابط (مش لمجرد وجود مسار)
+          let dec = urlObj.pathname + urlObj.search;
+          try { dec = decodeURIComponent(dec); } catch (e) {}
+          const redirectParam = /[?&][a-z_]*(url|redirect|next|goto|return|dest|target)=/i.test(urlObj.search);
+          const encodedTarget = /%(2f|3a|68747470)/i.test(urlObj.pathname + urlObj.search) || /(https?:\/\/|https?:|\/\/[a-z0-9-]+\.[a-z])/i.test(dec);
+          if (redirectParam || encodedTarget) {
+            score += 25;
+            findings.push(t.shortenerWarning);
+          }
         }
       }
 
@@ -4985,27 +5048,47 @@ CL_I18N.tunnel = {
     window.__vtQuery = async function (body) {
       const key = 'clvt4:' + (body.type === 'url' ? body.url : body.hash);
       try { const c = JSON.parse(localStorage.getItem(key) || 'null'); if (c && c.v && c.v.found && c.v.total > 0 && Date.now() - c.t < 86400000) return c.v; } catch (e) {}
-      const timeout = new Promise(res => setTimeout(() => res({ ok: false, error: 'timeout' }), 20000));
-      const call = (async () => {
-        try {
-          const r = await fetch(CL_VT_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-          const d = await r.json();
-          const settled = !(d && d.otx && d.otx.ok === false);
-          if (d && d.ok && d.found && d.total > 0 && settled && d.urlscan) { try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), v: d })); } catch (e) {} }
-          return d && d.ok ? d : { ok: false, error: (d && d.error) || ('HTTP ' + r.status), otx: d && d.otx };
-        } catch (e) { return { ok: false, error: String((e && e.message) || e).slice(0, 60) }; }
-      })();
-      return Promise.race([call, timeout]);
+      // أول فحص لرابط جديد بياخد الـ Worker حوالي 25 ثانية (بيسأل VirusTotal ويبعت للتحليل ويسأل تاني + urlscan)، فالسقف 35 ثانية
+      const attempt = (cap) => {
+        const timeout = new Promise(res => setTimeout(() => res({ ok: false, error: 'timeout' }), cap));
+        const call = (async () => {
+          try {
+            const r = await fetch(CL_VT_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+            const d = await r.json();
+            const settled = !(d && d.otx && d.otx.ok === false);
+            if (d && d.ok && d.found && d.total > 0 && settled && d.urlscan) { try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), v: d })); } catch (e) {} }
+            return d && d.ok ? d : { ok: false, error: (d && d.error) || ('HTTP ' + r.status), otx: d && d.otx };
+          } catch (e) { return { ok: false, error: String((e && e.message) || e).slice(0, 60) }; }
+        })();
+        return Promise.race([call, timeout]);
+      };
+      let res = await attempt(35000);
+      // لو الأولى خلصت وقت: نعيد نفس الطلب مرة واحدة بصمت بعد ~5 ثواني (VirusTotal عادة يكون خلّص والرد بيرجع سريع من الكاش)
+      if (res && res.ok === false && res.error === 'timeout') {
+        await new Promise(r => setTimeout(r, 5000));
+        res = await attempt(20000);
+      }
+      return res;
     };
     const CL_VT_TXT = {
-      ar: { f: 'VirusTotal: {m} من {t} محرك أمان صنّفوه خطر', c: 'VirusTotal: مفيش أي محرك من {t} لقى تهديد', u: 'VirusTotal: لسه جديد ومتحلّلش عندهم' },
-      en: { f: 'VirusTotal: {m} of {t} security engines flagged it as malicious', c: 'VirusTotal: none of {t} engines flagged it', u: 'VirusTotal: not analysed yet (new to them)' },
-      de: { f: 'VirusTotal: {m} von {t} Sicherheits-Engines stufen es als bösartig ein', c: 'VirusTotal: keine der {t} Engines hat es markiert', u: 'VirusTotal: noch nicht analysiert (neu)' },
-      it: { f: 'VirusTotal: {m} motori su {t} lo segnalano come dannoso', c: 'VirusTotal: nessuno dei {t} motori l’ha segnalato', u: 'VirusTotal: non ancora analizzato (nuovo)' },
-      es: { f: 'VirusTotal: {m} de {t} motores de seguridad lo marcan como malicioso', c: 'VirusTotal: ninguno de los {t} motores lo marcó', u: 'VirusTotal: aún no analizado (nuevo)' },
-      fr: { f: 'VirusTotal : {m} moteurs sur {t} le signalent comme malveillant', c: 'VirusTotal : aucun des {t} moteurs ne l’a signalé', u: 'VirusTotal : pas encore analysé (nouveau)' },
-      zh: { f: 'VirusTotal：{t} 个引擎中有 {m} 个判定为恶意', c: 'VirusTotal：{t} 个引擎均未报告威胁', u: 'VirusTotal：尚未分析（新项目）' },
-      hi: { f: 'VirusTotal: {t} में से {m} सुरक्षा इंजनों ने इसे ख़तरनाक बताया', c: 'VirusTotal: {t} में से किसी इंजन ने इसे चिह्नित नहीं किया', u: 'VirusTotal: अभी विश्लेषण नहीं हुआ (नया)' }
+      ar: { f: 'VirusTotal: {m} من {t} محرك أمان صنّفوه خطر', c: 'VirusTotal: مفيش أي محرك من {t} لقى تهديد', u: 'VirusTotal ما عندوش سجل للرابط ده' },
+      en: { f: 'VirusTotal: {m} of {t} security engines flagged it as malicious', c: 'VirusTotal: none of {t} engines flagged it', u: 'VirusTotal has no record of this link' },
+      de: { f: 'VirusTotal: {m} von {t} Sicherheits-Engines stufen es als bösartig ein', c: 'VirusTotal: keine der {t} Engines hat es markiert', u: 'VirusTotal hat keinen Eintrag zu diesem Link' },
+      it: { f: 'VirusTotal: {m} motori su {t} lo segnalano come dannoso', c: 'VirusTotal: nessuno dei {t} motori l’ha segnalato', u: 'VirusTotal non ha alcun record di questo link' },
+      es: { f: 'VirusTotal: {m} de {t} motores de seguridad lo marcan como malicioso', c: 'VirusTotal: ninguno de los {t} motores lo marcó', u: 'VirusTotal no tiene registro de este enlace' },
+      fr: { f: 'VirusTotal : {m} moteurs sur {t} le signalent comme malveillant', c: 'VirusTotal : aucun des {t} moteurs ne l’a signalé', u: 'VirusTotal n’a aucun enregistrement de ce lien' },
+      zh: { f: 'VirusTotal：{t} 个引擎中有 {m} 个判定为恶意', c: 'VirusTotal：{t} 个引擎均未报告威胁', u: 'VirusTotal 没有该链接的记录' },
+      hi: { f: 'VirusTotal: {t} में से {m} सुरक्षा इंजनों ने इसे ख़तरनाक बताया', c: 'VirusTotal: {t} में से किसी इंजन ने इसे चिह्नित नहीं किया', u: 'VirusTotal के पास इस लिंक का कोई रिकॉर्ड नहीं' }
+    };
+    const CL_VT_TXT2 = {
+      ar: { fb: 'VirusTotal: {m} من {t} محرك صنّفوه خطر و{s} مشبوه', fs: 'VirusTotal: {s} من {t} محرك صنّفوه مشبوه' },
+      en: { fb: 'VirusTotal: {m} of {t} engines flagged it as malicious and {s} as suspicious', fs: 'VirusTotal: {s} of {t} engines flagged it as suspicious' },
+      de: { fb: 'VirusTotal: {m} von {t} Engines stufen es als bösartig und {s} als verdächtig ein', fs: 'VirusTotal: {s} von {t} Engines stufen es als verdächtig ein' },
+      it: { fb: 'VirusTotal: {m} motori su {t} lo segnalano come dannoso e {s} come sospetto', fs: 'VirusTotal: {s} motori su {t} lo segnalano come sospetto' },
+      es: { fb: 'VirusTotal: {m} de {t} motores lo marcan como malicioso y {s} como sospechoso', fs: 'VirusTotal: {s} de {t} motores lo marcan como sospechoso' },
+      fr: { fb: 'VirusTotal : {m} moteurs sur {t} le signalent comme malveillant et {s} comme suspect', fs: 'VirusTotal : {s} moteurs sur {t} le signalent comme suspect' },
+      zh: { fb: 'VirusTotal：{t} 个引擎中 {m} 个判定为恶意，{s} 个判定为可疑', fs: 'VirusTotal：{t} 个引擎中 {s} 个判定为可疑' },
+      hi: { fb: 'VirusTotal: {t} में से {m} इंजनों ने ख़तरनाक और {s} ने संदिग्ध बताया', fs: 'VirusTotal: {t} में से {s} इंजनों ने इसे संदिग्ध बताया' }
     };
     const CL_VT_DIFF = {
       ar: 'الفحص المحلي رصد علامات خطر حتى لو VirusTotal ما سجّلهوش بعد — الروابط الجديدة والأنفاق بتفلت منه كتير.',
@@ -5289,33 +5372,80 @@ CL_I18N.tunnel = {
       if (vt && vt.ok === false) return 'VirusTotal: ' + ({ar:'غير متاح الآن',en:'unavailable right now',de:'derzeit nicht verfügbar',it:'non disponibile ora',es:'no disponible ahora',fr:'indisponible pour le moment',zh:'暂时不可用',hi:'अभी उपलब्ध नहीं'}[document.documentElement.lang || 'ar'] || 'unavailable') + ' (' + vt.error + ')';
       const T = CL_VT_TXT[document.documentElement.lang || 'ar'] || CL_VT_TXT.en;
       if (!vt || !vt.found || !vt.total) return T.u;
-      const bad = (vt.malicious || 0) + (vt.suspicious || 0);
-      return (bad > 0 ? T.f : T.c).replace('{m}', bad).replace('{t}', vt.total);
+      const mal = vt.malicious || 0, sus = vt.suspicious || 0;
+      const T2 = CL_VT_TXT2[document.documentElement.lang || 'ar'] || CL_VT_TXT2.en;
+      // خطر ومشبوه بيتعرضوا منفصلين عشان يطابقوا اللوحة (مش مجموعهم)
+      const tpl = (mal > 0 && sus > 0) ? T2.fb : mal > 0 ? T.f : sus > 0 ? T2.fs : T.c;
+      return tpl.replace('{m}', mal).replace('{s}', sus).replace('{t}', vt.total);
+    };
+    // ===== حالة "قيد الفحص" و"مش متأكد": ما نقولش "آمن" من غير بيانات من المصادر =====
+    const CL_UNK = {
+      ar: { pt: 'جاري الفحص… لسه مستنيين المصادر', pd: 'لسه مستنيين VirusTotal وOTX وurlscan. مفيش حكم نهائي لحد ما يردّوا.', pb: 'قيد الفحص', uf: 'مش متأكد — المصادر ما ردّتش', un: 'مش متأكد — VirusTotal ما عندوش سجل للرابط ده', ud: 'المصادر الخارجية ما ردّتش أو ما عندهاش سجل للرابط. ده مش معناه إنه آمن، متفتحوش إلا لو واثق فيه.', ub: 'غير مؤكد', el: 'مستني {n} ثانية' },
+      en: { pt: 'Scanning… still waiting for the sources', pd: 'Still waiting for VirusTotal, OTX and urlscan. No final verdict until they answer.', pb: 'Scanning', uf: 'Not sure — the sources did not answer', un: 'Not sure — VirusTotal has no record of this link', ud: 'The external sources did not answer or have no record of this link. That does not mean it is safe. Do not open it unless you trust it.', ub: 'Unverified', el: 'Waiting {n}s' },
+      de: { pt: 'Prüfung läuft… warte noch auf die Quellen', pd: 'Warte noch auf VirusTotal, OTX und urlscan. Kein Endurteil, bis sie antworten.', pb: 'In Prüfung', uf: 'Unsicher – die Quellen haben nicht geantwortet', un: 'Unsicher – VirusTotal hat keinen Eintrag zu diesem Link', ud: 'Die externen Quellen haben nicht geantwortet oder kennen den Link nicht. Das heißt nicht, dass er sicher ist. Öffnen Sie ihn nur, wenn Sie ihm vertrauen.', ub: 'Unbestätigt', el: 'Wartezeit {n} s' },
+      it: { pt: 'Scansione in corso… in attesa delle fonti', pd: 'In attesa di VirusTotal, OTX e urlscan. Nessun verdetto finale finché non rispondono.', pb: 'In corso', uf: 'Non sicuro — le fonti non hanno risposto', un: 'Non sicuro — VirusTotal non ha alcun record di questo link', ud: 'Le fonti esterne non hanno risposto o non conoscono il link. Non significa che sia sicuro. Aprilo solo se ti fidi.', ub: 'Non verificato', el: 'Attesa {n} s' },
+      es: { pt: 'Analizando… esperando a las fuentes', pd: 'Esperando a VirusTotal, OTX y urlscan. No hay veredicto final hasta que respondan.', pb: 'Analizando', uf: 'No estoy seguro — las fuentes no respondieron', un: 'No estoy seguro — VirusTotal no tiene registro de este enlace', ud: 'Las fuentes externas no respondieron o no conocen el enlace. Eso no significa que sea seguro. No lo abras si no confías en él.', ub: 'Sin verificar', el: 'Esperando {n} s' },
+      fr: { pt: 'Analyse en cours… en attente des sources', pd: 'En attente de VirusTotal, OTX et urlscan. Pas de verdict final tant qu’ils n’ont pas répondu.', pb: 'En cours', uf: 'Incertain — les sources n’ont pas répondu', un: 'Incertain — VirusTotal n’a aucun enregistrement de ce lien', ud: 'Les sources externes n’ont pas répondu ou ne connaissent pas ce lien. Cela ne veut pas dire qu’il est sûr. Ne l’ouvrez que si vous lui faites confiance.', ub: 'Non vérifié', el: 'Attente {n} s' },
+      zh: { pt: '正在检测…仍在等待各数据源', pd: '仍在等待 VirusTotal、OTX 和 urlscan。在它们回复之前不给出最终结论。', pb: '检测中', uf: '无法确定——数据源没有响应', un: '无法确定——VirusTotal 没有该链接的记录', ud: '外部数据源没有响应，或没有该链接的记录。这并不代表它安全。除非你信任它，否则不要打开。', ub: '未确认', el: '已等待 {n} 秒' },
+      hi: { pt: 'जाँच जारी है… स्रोतों के जवाब का इंतज़ार', pd: 'VirusTotal, OTX और urlscan का इंतज़ार है। जवाब आने तक कोई अंतिम फ़ैसला नहीं।', pb: 'जाँच जारी', uf: 'पक्का नहीं — स्रोतों ने जवाब नहीं दिया', un: 'पक्का नहीं — VirusTotal के पास इस लिंक का कोई रिकॉर्ड नहीं', ud: 'बाहरी स्रोतों ने जवाब नहीं दिया या उनके पास इस लिंक का रिकॉर्ड नहीं है। इसका मतलब यह नहीं कि यह सुरक्षित है। भरोसा न हो तो न खोलें।', ub: 'असत्यापित', el: '{n} सेकंड से इंतज़ार' }
+    };
+    window.__clU = (k) => { const T = CL_UNK[document.documentElement.lang || 'ar'] || CL_UNK.en; return T[k] || ''; };
+    window.__clElapsed = () => { const S = window.__clVTS; const n = S && S.t0 ? Math.max(0, Math.round((Date.now() - S.t0) / 1000)) : 0; return window.__clU('el').replace('{n}', n); };
+    // الحكم من الدليل: h = نتيجة المحرك المحلي، vt = رد الـ Worker (أو null)، pending = لسه مستنيين الرد
+    window.__clAssess = function (h, vt, pending) {
+      const local = Math.max(0, Math.min(100, Number(h && h.localScore != null ? h.localScore : (h && h.score)) || 0));
+      const band = x => x >= 50 ? 'danger' : x >= 25 ? 'warn' : 'safe';
+      // نطاق رسمي موثّق في القاعدة المحلية (VirusTotal بيتخطّاه أصلاً)
+      if (h && h.trusted) return { level: band(local), score: local };
+      const real = !!(vt && vt.ok !== false && vt.found && vt.total > 0);
+      const m = real ? (vt.malicious || 0) : 0, s = real ? (vt.suspicious || 0) : 0;
+      if (m > 0 || s > 0) {
+        // أي محرك قال خطر = نطاق الخطر. الدرجة بتطلع مع عدد الخطر والمشبوه، والفحص المحلي بيزوّد عليها ما بيحدّهاش
+        const base = m > 0 ? Math.min(100, 60 + m * 8 + s * 3) : Math.min(49, 25 + s * 6);
+        const score = Math.min(100, base + Math.round(local * 0.3));
+        return { level: (m > 0 || score >= 50) ? 'danger' : 'warn', score, vtBad: true };
+      }
+      if (local >= 50) return { level: 'danger', score: local };
+      if (pending) return { level: local >= 25 ? 'warn' : 'pending', score: local };
+      if (real) return { level: band(local), score: local };      // VirusTotal ردّ ومالقاش حاجة + المحلي نضيف = آمن
+      return { level: 'unknown', score: local, why: (vt && vt.ok === false) ? 'fail' : 'norecord' };
+    };
+    window.__clAssessNow = function (h) {
+      if (h.localScore == null) h.localScore = h.score;
+      const S = window.__clVTS;
+      return window.__clAssess(h, S ? S.vt : null, !!(S && S.pending && !h.trusted));
     };
     async function fetchGeminiDeepReport(url, heuristics) {
       const lang = document.documentElement.lang || 'ar';
       const V = CL_VERDICT[lang] || CL_VERDICT.en;
       heuristics.source = 'db';
-      const score = heuristics.score;
+      const A = window.__clAssessNow(heuristics);
       const dna = window.__lastDNA;
       const phishing = !!heuristics.isTunneling ||
         !!(dna && dna.sigs && dna.sigs.some(x => ['userinfo', 'punycode', 'nonAscii'].includes(x.key)));
       let msg, tone;
-      if (score >= 50) { msg = phishing ? V.phish : V.danger; tone = 'danger'; }
-      else if (score >= 25) { msg = V.warn; tone = 'warn'; }
+      if (A.level === 'danger') { msg = phishing ? V.phish : V.danger; tone = 'danger'; }
+      else if (A.level === 'warn') { msg = V.warn; tone = 'warn'; }
+      else if (A.level === 'pending') { msg = window.__clU('pt'); tone = 'pending'; }
+      else if (A.level === 'unknown') { msg = window.__clU(A.why === 'fail' ? 'uf' : 'un'); tone = 'unknown'; }
       else { msg = V.safe; tone = 'safe'; }
       let html = '<strong>' + msg + '</strong>';
-      if (tone !== 'safe') {
+      if (tone === 'unknown') html += '<br><small>' + window.__clU('ud') + '</small>';
+      if (tone !== 'safe' && tone !== 'pending') {
         const reasons = (heuristics.findings || []).map(f => String(f).replace(/<[^>]*>/g, '').trim()).filter(Boolean).slice(0, 3);
+        if (A.vtBad) { try { const S = window.__clVTS; if (S && S.vt && window.__vtLine) reasons.unshift(String(window.__vtLine(S.vt)).replace(/<[^>]*>/g, '').trim()); } catch (e) {} }
         if (reasons.length) {
-          html += '<br><small>' + V.why + ': ' + reasons.map(r => r.replace(/[<>&]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]))).join(' • ') + '</small>';
+          html += '<br><small>' + V.why + ': ' + reasons.slice(0, 4).map(r => r.replace(/[<>&]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]))).join(' • ') + '</small>';
         }
       }
       return html;
     }
 
     function renderScanOutput(urlObj, heuristics, aiText) {
-      const score = heuristics.score;
+      // الدرجة والحكم من الدليل (VirusTotal + المحلي)، مش من المحلي بس
+      const A = window.__clAssessNow(heuristics);
+      heuristics.score = A.score; heuristics.verdict = A.level;
+      const score = A.score;
       const statusCard = document.getElementById('statusCard');
       const iconBg = document.getElementById('statusIconBg');
       const icon = document.getElementById('statusIcon');
@@ -5326,9 +5456,17 @@ CL_I18N.tunnel = {
       const currentLang = document.documentElement.lang || 'ar';
       const t = translations[currentLang] || translations['ar'];
 
-      scoreNum.innerText = score;
+      scoreNum.innerText = (A.level === 'pending' || A.level === 'unknown') ? '—' : score;
 
-      if (score >= 50) {
+      if (A.level === 'pending' || A.level === 'unknown') {
+        statusCard.className = "glass-card p-6 rounded-3xl flex flex-col md:flex-row items-center justify-between gap-6 border-slate-500/30";
+        iconBg.className = "w-16 h-16 rounded-2xl flex items-center justify-center shrink-0 bg-slate-500/10 text-slate-300 border border-slate-500/20";
+        icon.setAttribute('data-lucide', A.level === 'pending' ? 'loader' : 'help-circle');
+        title.innerText = A.level === 'pending' ? window.__clU('pt') : window.__clU(A.why === 'fail' ? 'uf' : 'un');
+        desc.innerText = A.level === 'pending' ? window.__clU('pd') : window.__clU('ud');
+        badge.innerText = A.level === 'pending' ? window.__clU('pb') : window.__clU('ub');
+        badge.className = "text-xs px-2.5 py-1 rounded-full font-bold bg-slate-500/20 text-slate-300 border border-slate-500/30";
+      } else if (score >= 50) {
         statusCard.className = "glass-card p-6 rounded-3xl flex flex-col md:flex-row items-center justify-between gap-6 glow-danger border-red-500/30";
         iconBg.className = "w-16 h-16 rounded-2xl flex items-center justify-center shrink-0 bg-red-500/10 text-red-400 border border-red-500/20";
         icon.setAttribute('data-lucide', 'shield-x');
@@ -5767,7 +5905,7 @@ CL_I18N.tunnel = {
     const origRender = renderScanOutput;
     renderScanOutput = function (urlObj, heuristics, aiText) {
       origRender(urlObj, heuristics, aiText);
-      try { if (!window.__CL_RERENDER) lastSeen = pushHistory(urlObj, heuristics.score) || null; } catch (e) {}
+      try { if (!window.__CL_RERENDER && heuristics.verdict !== 'pending') lastSeen = pushHistory(urlObj, heuristics.score) || null; } catch (e) {}
     };
     window.__priv = { pushHistory, loadHistory, lvlOf };
   })();
@@ -8343,7 +8481,7 @@ Date: Sat, 7 Nov 2026 18:02:09 +0000`;
       var h = runAdvancedHeuristics(last.u);
       var ai = await fetchGeminiDeepReport(last.u.href, h);
       if (window.__lastVT && window.__lastVT.href === last.u.href && window.__vtBuild) ai += window.__vtBuild(h, window.__lastVT.vt, last.u.href);
-      runAntivirusEngine(last.u.href, h.score);
+      runAntivirusEngine(last.u.href, h.score, h);
       renderScanOutput(last.u, h, ai);
     } catch (e) {
     } finally {
@@ -8789,7 +8927,7 @@ function lastText(){
   var hasFile=ft&&ft.textContent.trim().length>20&&window.__ftLast;
   if(!hasLink&&!hasFile)return K.last0;
   if(hasLink){
-    var s=K.lastp+(txt('statusTitle')||'')+(txt('threatLevelBadge')?' ('+txt('threatLevelBadge')+')':'')+' — '+lastScan.score+'/100';
+    var s=K.lastp+(txt('statusTitle')||'')+(txt('threatLevelBadge')?' ('+txt('threatLevelBadge')+')':'')+((lastScan.h&&(lastScan.h.verdict==='pending'||lastScan.h.verdict==='unknown'))?'':' — '+lastScan.score+'/100');
     parts.push(s);
     var d=txt('statusDesc');if(d)parts.push(d);
     var fi=(lastScan.findings||[]).map(function(f){return typeof f==='string'?f:(f&&(f.text||f.msg||f.title||f.reason))||''}).map(function(x){return String(x).replace(/<[^>]*>/g,'').trim()}).filter(Boolean).slice(0,4);
@@ -8826,7 +8964,8 @@ function clean(x){return String(x==null?'':x).replace(/<[^>]*>/g,'').replace(/\s
 function summary(){
   var l=L(),B=UIB[l],K=KBA[l];
   if(!lastScan||typeof lastScan.score!=='number')return null;
-  var lv=lvl(lastScan.score),out=[B.lv[lv]+' ('+B.sc+': '+lastScan.score+'/100)'];
+  var unk=!!(lastScan.h&&(lastScan.h.verdict==='pending'||lastScan.h.verdict==='unknown'));
+  var lv=unk?'m':lvl(lastScan.score),out=[unk?window.__clU('ub')+' — '+window.__clU(lastScan.h.verdict==='pending'?'pt':'ud'):B.lv[lv]+' ('+B.sc+': '+lastScan.score+'/100)'];
   if(lastScan.tun)out.push(B.tunn);else if(lastScan.shortn)out.push(B.shortn);
   var fi=(lastScan.findings||[]).map(function(f){return clean(typeof f==='string'?f:(f&&(f.text||f.msg||f.title||f.reason)))}).filter(Boolean).slice(0,isEasy()?2:4);
   if(fi.length)out.push(B.why+'\n• '+fi.join('\n• '));
@@ -8906,7 +9045,8 @@ Object.keys(SM).forEach(function(l){KBA[l].no=SM[l].no});
 function shortSummary(){
   var l=L(),B=UIB[l];
   if(!lastScan||typeof lastScan.score!=='number')return null;
-  var lv=lvl(lastScan.score),o=[B.lv[lv]+' ('+lastScan.score+'/100)'];
+  var unk=!!(lastScan.h&&(lastScan.h.verdict==='pending'||lastScan.h.verdict==='unknown'));
+  var lv=unk?'m':lvl(lastScan.score),o=[unk?window.__clU('ub')+' — '+window.__clU(lastScan.h.verdict==='pending'?'pt':'ud'):B.lv[lv]+' ('+lastScan.score+'/100)'];
   try{var v=window.__lastVT;if(v&&v.vt&&window.__vtLine)o.push(clean(window.__vtLine(v.vt)).slice(0,160))}catch(e){}
   o.push(B.adv[lv]);return o.join('\n');
 }
@@ -9901,14 +10041,14 @@ window.__ckAsstApi={ask:ask,speak:speak,toggleLive:toggleLive};
    بنقول للمستخدم صراحة إن التحليل عادي + نتيجة VirusTotal، وإننا مالقيناهوش عندنا. */
 (function () {
   var TX = {
-    ar: { h: 'الموقع ده مش موجود في القاعدة المحلية بتاعتنا', b: 'ملقيناش النطاق ده في الداتا ست اللي عندنا، فعملنا له تحليل عادي بمحرك الفحص، وراجعنا نتيجته على VirusTotal. النتيجة اللي تحت مبنية على التحليل ده ونتيجة VirusTotal.', v: 'نتيجة VirusTotal', n: 'VirusTotal لسه ماردّش.' },
-    en: { h: 'This site is not in our local database', b: 'We did not find this domain in our local dataset, so we ran the normal analysis and checked it on VirusTotal. The result below is based on that analysis and the VirusTotal result.', v: 'VirusTotal result', n: 'VirusTotal has not answered yet.' },
-    de: { h: 'Diese Seite ist nicht in unserer lokalen Datenbank', b: 'Wir haben diese Domain nicht in unserem lokalen Datensatz gefunden, daher haben wir die normale Analyse durchgeführt und sie bei VirusTotal geprüft. Das Ergebnis unten basiert auf dieser Analyse und dem VirusTotal-Ergebnis.', v: 'VirusTotal-Ergebnis', n: 'VirusTotal hat noch nicht geantwortet.' },
-    it: { h: 'Questo sito non è nel nostro database locale', b: 'Non abbiamo trovato questo dominio nel nostro dataset locale, quindi abbiamo eseguito l’analisi normale e controllato su VirusTotal. Il risultato qui sotto si basa su questa analisi e sul risultato di VirusTotal.', v: 'Risultato VirusTotal', n: 'VirusTotal non ha ancora risposto.' },
-    es: { h: 'Este sitio no está en nuestra base de datos local', b: 'No encontramos este dominio en nuestro conjunto de datos local, así que hicimos el análisis normal y lo consultamos en VirusTotal. El resultado de abajo se basa en ese análisis y en el resultado de VirusTotal.', v: 'Resultado de VirusTotal', n: 'VirusTotal aún no ha respondido.' },
-    fr: { h: 'Ce site n’est pas dans notre base locale', b: 'Nous n’avons pas trouvé ce domaine dans notre jeu de données local ; nous avons donc fait l’analyse normale et vérifié sur VirusTotal. Le résultat ci-dessous repose sur cette analyse et sur le résultat de VirusTotal.', v: 'Résultat VirusTotal', n: 'VirusTotal n’a pas encore répondu.' },
-    zh: { h: '该网站不在我们的本地数据库中', b: '我们的本地数据集中没有找到这个域名，因此执行了常规分析，并在 VirusTotal 上进行了查询。下面的结果基于该分析和 VirusTotal 的结果。', v: 'VirusTotal 结果', n: 'VirusTotal 尚未响应。' },
-    hi: { h: 'यह साइट हमारे स्थानीय डेटाबेस में नहीं है', b: 'हमें यह डोमेन अपने स्थानीय डेटासेट में नहीं मिला, इसलिए हमने सामान्य विश्लेषण किया और VirusTotal पर जाँचा। नीचे का परिणाम इसी विश्लेषण और VirusTotal के परिणाम पर आधारित है।', v: 'VirusTotal परिणाम', n: 'VirusTotal ने अभी जवाब नहीं दिया।' }
+    ar: { h: 'الموقع ده مش موجود في القاعدة المحلية بتاعتنا', b: 'ملقيناش النطاق ده في الداتا ست اللي عندنا، فعملنا له تحليل عادي بمحرك الفحص، وراجعنا نتيجته على VirusTotal. النتيجة اللي تحت مبنية على التحليل ده ونتيجة VirusTotal.', v: 'نتيجة VirusTotal', n: 'ماردّش أو ما عندوش سجل للرابط ده.' },
+    en: { h: 'This site is not in our local database', b: 'We did not find this domain in our local dataset, so we ran the normal analysis and checked it on VirusTotal. The result below is based on that analysis and the VirusTotal result.', v: 'VirusTotal result', n: 'no answer, or no record of this link.' },
+    de: { h: 'Diese Seite ist nicht in unserer lokalen Datenbank', b: 'Wir haben diese Domain nicht in unserem lokalen Datensatz gefunden, daher haben wir die normale Analyse durchgeführt und sie bei VirusTotal geprüft. Das Ergebnis unten basiert auf dieser Analyse und dem VirusTotal-Ergebnis.', v: 'VirusTotal-Ergebnis', n: 'keine Antwort oder kein Eintrag zu diesem Link.' },
+    it: { h: 'Questo sito non è nel nostro database locale', b: 'Non abbiamo trovato questo dominio nel nostro dataset locale, quindi abbiamo eseguito l’analisi normale e controllato su VirusTotal. Il risultato qui sotto si basa su questa analisi e sul risultato di VirusTotal.', v: 'Risultato VirusTotal', n: 'nessuna risposta o nessun record di questo link.' },
+    es: { h: 'Este sitio no está en nuestra base de datos local', b: 'No encontramos este dominio en nuestro conjunto de datos local, así que hicimos el análisis normal y lo consultamos en VirusTotal. El resultado de abajo se basa en ese análisis y en el resultado de VirusTotal.', v: 'Resultado de VirusTotal', n: 'sin respuesta o sin registro de este enlace.' },
+    fr: { h: 'Ce site n’est pas dans notre base locale', b: 'Nous n’avons pas trouvé ce domaine dans notre jeu de données local ; nous avons donc fait l’analyse normale et vérifié sur VirusTotal. Le résultat ci-dessous repose sur cette analyse et sur le résultat de VirusTotal.', v: 'Résultat VirusTotal', n: 'pas de réponse, ou aucun enregistrement de ce lien.' },
+    zh: { h: '该网站不在我们的本地数据库中', b: '我们的本地数据集中没有找到这个域名，因此执行了常规分析，并在 VirusTotal 上进行了查询。下面的结果基于该分析和 VirusTotal 的结果。', v: 'VirusTotal 结果', n: '没有响应，或没有该链接的记录。' },
+    hi: { h: 'यह साइट हमारे स्थानीय डेटाबेस में नहीं है', b: 'हमें यह डोमेन अपने स्थानीय डेटासेट में नहीं मिला, इसलिए हमने सामान्य विश्लेषण किया और VirusTotal पर जाँचा। नीचे का परिणाम इसी विश्लेषण और VirusTotal के परिणाम पर आधारित है।', v: 'VirusTotal परिणाम', n: 'कोई जवाब नहीं, या इस लिंक का रिकॉर्ड नहीं।' }
   };
   function known(host) {
     var D = window.CL_DB; if (!D) return true;                 // لو القاعدة مش محمّلة، ماندّعيش حاجة
@@ -9969,10 +10109,12 @@ window.__ckAsstApi={ask:ask,speak:speak,toggleLive:toggleLive};
   var T = {
     ar: { scanning: 'بنفحص الرابط قبل ما تدخله…', vt: 'بنراجع VirusTotal…', safe: 'الرابط ده آمن. هتتحوّل خلال', sec: 'ثواني', go: 'ادخل دلوقتي', cancel: 'إلغاء',
           blockW: 'تم حظر الصفحة: الرابط مشبوه ومينفعش تدخلها.', warn: 'الرابط ده مشبوه. الأفضل ماتدخلش إلا لو واثق منه.', danger: 'تم حظر الصفحة: الصفحة دي ضارة ومينفعش تدخلها.',
-          back: 'ارجع للأمان', force: 'فاهم الخطر، ادخل برضه', sure: 'متأكد؟ اضغط تاني للدخول', note: 'مع ملاحظة: VirusTotal ماردّش في الوقت المحدد، الحكم من الفحص المحلي بس.' },
+          back: 'ارجع للأمان', force: 'فاهم الخطر، ادخل برضه', sure: 'متأكد؟ اضغط تاني للدخول', note: 'مع ملاحظة: VirusTotal ماردّش في الوقت المحدد، الحكم من الفحص المحلي بس.',
+          wait: 'لسه مستنيين VirusTotal… مفيش حكم لحد ما يرد.', unk: 'مش متأكد: المصادر ما ردّتش أو ما عندهاش سجل للرابط. ده مش معناه إنه آمن.' },
     en: { scanning: 'Checking the link before you open it…', vt: 'Checking VirusTotal…', safe: 'This link looks safe. Redirecting in', sec: 's', go: 'Open now', cancel: 'Cancel',
           blockW: 'Page blocked: this link looks suspicious.', warn: 'This link looks suspicious. Only continue if you trust it.', danger: 'Danger: do not open this page. Phishing or malware signs were found.',
-          back: 'Go back to safety', force: 'I understand the risk, open anyway', sure: 'Sure? Click again to open', note: 'Note: VirusTotal did not answer in time; verdict is from the local check only.' }
+          back: 'Go back to safety', force: 'I understand the risk, open anyway', sure: 'Sure? Click again to open', note: 'Note: VirusTotal did not answer in time; verdict is from the local check only.',
+          wait: 'Still waiting for VirusTotal… no verdict until it answers.', unk: 'Not sure: the sources did not answer or have no record of this link. That does not mean it is safe.' }
   };
   var L = function () { return T[document.documentElement.lang] || T.en; };
 
@@ -10018,7 +10160,9 @@ window.__ckAsstApi={ask:ask,speak:speak,toggleLive:toggleLive};
     var mal = real ? (v.malicious || 0) : 0, sus = real ? (v.suspicious || 0) : 0;
     if (mal > 0 || H.isTunneling || H.score >= 50) return 'bad';
     if (sus > 0 || H.score >= 25) return 'warn';
-    return 'safe';
+    // "آمن" بس لو نطاق موثّق، أو VirusTotal ردّ ومالقاش حاجة. غير كده: مش متأكد
+    if (H.trusted || real) return 'safe';
+    return 'unknown';
   }
 
   var armed = false;
@@ -10034,6 +10178,8 @@ window.__ckAsstApi={ask:ask,speak:speak,toggleLive:toggleLive};
       };
       tick();
       timer = setInterval(function () { n--; if (n <= 0) { clearInterval(timer); enter(); } else tick(); }, 1000);
+    } else if (kind === 'unknown') {
+      show('warn', L().unk + extra, [{ t: L().back, main: true, f: leave }, { t: L().force, f: enter }]);
     } else if (kind === 'warn') {
       var veilW = document.createElement('div'); veilW.id = 'clVeil'; document.body.appendChild(veilW);
       show('warn', L().blockW + extra, [{ t: L().back, main: true, f: leave }]);
@@ -10047,7 +10193,7 @@ window.__ckAsstApi={ask:ask,speak:speak,toggleLive:toggleLive};
   function start() {
     document.getElementById('urlInput').value = target.href;
     try { runComprehensiveScan(); } catch (e) { finish('warn', true); return; }
-    var t0 = Date.now(), vtMs = 7000, vtStarted = 0;
+    var t0 = Date.now(), vtMs = 7000, vtStarted = 0, vtWaitShown = false;
     var poll = setInterval(function () {
       if (armed) { clearInterval(poll); return; }
       if (!H) { if (Date.now() - t0 > 20000) { clearInterval(poll); finish('warn', true); } return; }
@@ -10058,7 +10204,10 @@ window.__ckAsstApi={ask:ask,speak:speak,toggleLive:toggleLive};
       var v = window.__lastVT && window.__lastVT.href === target.href && window.__lastVT.vt;
       var real = v && v.ok !== false && v.found && v.total > 0;
       if (real) { clearInterval(poll); finish(decide()); return; }
-      if (Date.now() - vtStarted > vtMs) { clearInterval(poll); finish(decide(), true); }
+      // VirusTotal لسه ما ردّش: نفضل مستنيين (حالة "قيد الفحص") من غير حكم "آمن". لو الصفحة خلّصت محاولاتها أو عدّى 90 ثانية: "مش متأكد"
+      var S = window.__clVTS;
+      if (!vtWaitShown && Date.now() - vtStarted > vtMs) { vtWaitShown = true; show('scan', L().wait, []); }
+      if ((S && !S.pending && S.vt) || Date.now() - vtStarted > 90000) { clearInterval(poll); var k2 = decide(); finish(k2, k2 === 'safe' ? false : true); }
     }, 300);
   }
   if (document.readyState === 'complete') setTimeout(start, 200); else window.addEventListener('load', function () { setTimeout(start, 300); });
