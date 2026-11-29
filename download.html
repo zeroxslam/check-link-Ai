@@ -14,42 +14,361 @@ ol{padding-inline-start:22px;color:#c9d6f0}
 code{background:#1d2a47;padding:1px 6px;border-radius:6px;direction:ltr;unicode-bidi:embed}
 .note{background:#1a2438;border-radius:10px;padding:10px 14px;color:#b6c4e2;font-size:14px}
 footer{color:#6f82a8;font-size:13px;margin-top:26px;text-align:center}
+.topbar{display:flex;justify-content:flex-end;align-items:center;margin:0 0 6px}
+.lang{display:inline-flex;align-items:center;gap:8px;background:#121b30;border:1px solid #22304f;border-radius:12px;padding:6px 12px;color:#9cc2ff;font-size:14px}
+.lang svg{width:16px;height:16px;stroke:#9cc2ff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.lang select{background:transparent;border:0;color:#e8eefc;font:inherit;font-weight:700;padding:2px 4px;outline:none;cursor:pointer;max-width:150px}
+.lang select option{background:#121b30;color:#e8eefc}
 </style></head><body><div class="w">
-<span class="badge">مجاني</span>
+<div class="topbar"><label class="lang"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"></path></svg><select id="langSelector" aria-label="Language">
+<option value="ar">العربية</option>
+<option value="en">English</option>
+<option value="de">Deutsch</option>
+<option value="it">Italiano</option>
+<option value="es">Español</option>
+<option value="fr">Français</option>
+<option value="zh">中文</option>
+<option value="hi">हिन्दी</option>
+</select></label></div>
+<span class="badge" data-i18n="badge">مجاني</span>
 <h1>CheckLink AI</h1>
-<p class="sub">افحص أي رابط قبل ما تفتحه. تقرير حقيقي من VirusTotal و AlienVault و urlscan و URLhaus مع عمر الدومين (RDAP).</p>
+<p class="sub" data-i18n="sub">افحص أي رابط قبل ما تفتحه. تقرير حقيقي من VirusTotal و AlienVault و urlscan و URLhaus مع عمر الدومين (RDAP).</p>
 
-<div class="card"><h2>الموقع</h2><p>مفيش حاجة تنزلها. افتح الموقع وجرّب على طول.</p>
-<a class="btn" href="https://zeroxslam.github.io/check-link-Ai/">افتح الموقع</a></div>
+<div class="card"><h2 data-i18n="site_h">الموقع</h2><p data-i18n="site_p">مفيش حاجة تنزلها. افتح الموقع وجرّب على طول.</p>
+<a class="btn" href="https://zeroxslam.github.io/check-link-Ai/" data-i18n="site_btn">افتح الموقع</a></div>
 
-<div class="card"><h2>تطبيق أندرويد <span class="opt">اختياري</span></h2>
-<p>بيفتح الروابط عن طريق CheckLink ويفحصها قبل ما توصل للمتصفح. للموبايلات أندرويد بس.</p>
-<a class="btn" href="https://github.com/zeroxslam/check-link-app2/releases/download/v1.0/CheckLink.apk">تحميل التطبيق (APK)</a>
+<div class="card"><h2><span data-i18n="apk_h">تطبيق أندرويد</span> <span class="opt" data-i18n="opt">اختياري</span></h2>
+<p data-i18n="apk_p">بيفتح الروابط عن طريق CheckLink ويفحصها قبل ما توصل للمتصفح. للموبايلات أندرويد بس.</p>
+<a class="btn" href="https://github.com/zeroxslam/check-link-app2/releases/download/v1.0/CheckLink.apk" data-i18n="apk_btn">تحميل التطبيق (APK)</a>
 <ol>
-<li>دوس زرار التحميل من موبايلك. لو المتصفح سأل "الملف ده ممكن يضر جهازك" دوس <b>تنزيل على أي حال</b> (Download anyway). ده بيظهر مع أي تطبيق مش من متجر Play، والتطبيق ده ملوش مصدر تاني غير هنا.</li>
-<li>استنى لحد ما التحميل يخلص (حجمه صغير، حوالي نص ميجا).</li>
-<li>افتح الإشعار اللي ظهر "CheckLink.apk"، أو افتح تطبيق <b>الملفات</b> (Files) واختار فولدر <b>التنزيلات</b> (Downloads) ودوس على الملف.</li>
-<li>لو ظهرت رسالة "لأسباب أمنية، الموبايل مش مسموح له يثبت تطبيقات من المصدر ده": دوس <b>الإعدادات</b> (Settings) وشغّل <b>السماح من هذا المصدر</b>، وارجع بزرار الرجوع.</li>
-<li>دوس <b>تثبيت</b> (Install). لو ظهر تحذير من Play Protect دوس <b>التفاصيل</b> وبعدها <b>تثبيت على أي حال</b>.</li>
-<li>لما يخلص دوس <b>فتح</b> (Open)، والصق أي رابط في الخانة وجرّب الفحص.</li>
-<li>اختياري: عشان التطبيق يفحص كل رابط بتفتحه، افتح <b>الإعدادات &gt; التطبيقات &gt; التطبيقات الافتراضية &gt; تطبيق المتصفح</b> واختار CheckLink.</li>
+<li data-i18n="apk_1">دوس زرار التحميل من موبايلك. لو المتصفح سأل "الملف ده ممكن يضر جهازك" دوس <b>تنزيل على أي حال</b> (Download anyway). ده بيظهر مع أي تطبيق مش من متجر Play، والتطبيق ده ملوش مصدر تاني غير هنا.</li>
+<li data-i18n="apk_2">استنى لحد ما التحميل يخلص (حجمه صغير، حوالي نص ميجا).</li>
+<li data-i18n="apk_3">افتح الإشعار اللي ظهر "CheckLink.apk"، أو افتح تطبيق <b>الملفات</b> (Files) واختار فولدر <b>التنزيلات</b> (Downloads) ودوس على الملف.</li>
+<li data-i18n="apk_4">لو ظهرت رسالة "لأسباب أمنية، الموبايل مش مسموح له يثبت تطبيقات من المصدر ده": دوس <b>الإعدادات</b> (Settings) وشغّل <b>السماح من هذا المصدر</b>، وارجع بزرار الرجوع.</li>
+<li data-i18n="apk_5">دوس <b>تثبيت</b> (Install). لو ظهر تحذير من Play Protect دوس <b>التفاصيل</b> وبعدها <b>تثبيت على أي حال</b>.</li>
+<li data-i18n="apk_6">لما يخلص دوس <b>فتح</b> (Open)، والصق أي رابط في الخانة وجرّب الفحص.</li>
+<li data-i18n="apk_7">اختياري: عشان التطبيق يفحص كل رابط بتفتحه، افتح <b>الإعدادات &gt; التطبيقات &gt; التطبيقات الافتراضية &gt; تطبيق المتصفح</b> واختار CheckLink.</li>
 </ol></div>
 
-<div class="card"><h2>إضافة كروم <span class="opt">اختيارية</span></h2>
-<p>بتنبهك لو الصفحة اللي بتفتحها خطيرة. بتشتغل على Chrome و Edge و Brave على الكمبيوتر بس (مش على الموبايل).</p>
-<a class="btn g" href="CheckLink-extension.zip" download>تحميل الإضافة (ZIP)</a>
+<div class="card"><h2><span data-i18n="ext_h">إضافة كروم</span> <span class="opt" data-i18n="ext_badge">اختيارية</span></h2>
+<p data-i18n="ext_p">بتنبهك لو الصفحة اللي بتفتحها خطيرة. بتشتغل على Chrome و Edge و Brave على الكمبيوتر بس (مش على الموبايل).</p>
+<a class="btn g" href="CheckLink-extension.zip" download data-i18n="ext_btn">تحميل الإضافة (ZIP)</a>
 <ol>
-<li>دوس زرار التحميل فوق. الملف هينزل في فولدر <b>Downloads</b>.</li>
-<li>افتح فولدر Downloads، هتلاقي ملف اسمه <b>CheckLink-extension.zip</b>. دوس عليه <b>كليك يمين</b> واختار <b>Extract All</b> (استخراج الكل).</li>
-<li>هتظهر نافذة فيها مكان الاستخراج. دوس <b>Extract</b> (استخراج). هيتعمل فولدر جديد بنفس الاسم وجواه الملفات (منهم manifest.json). لا تمسح الفولدر ده بعد كده، لأن المتصفح بيقرا منه.</li>
-<li>افتح المتصفح. في شريط العنوان فوق (اللي بتكتب فيه الموقع) امسح اللي مكتوب واكتب <code>chrome://extensions</code> وبعدين Enter. (في Edge اكتب <code>edge://extensions</code>، وفي Brave اكتب <code>brave://extensions</code>).</li>
-<li>فوق على اليمين هتلاقي مفتاح مكتوب جنبه <b>Developer mode</b> (وضع المطور). دوس عليه عشان يبقى شغال (يتلوّن أزرق).</li>
-<li>هتظهر أزرار جديدة فوق على الشمال. دوس على <b>Load unpacked</b> (تحميل غير مضغوط).</li>
-<li>هتفتح نافذة اختيار فولدر. روح لفولدر Downloads، واختار الفولدر اللي استخرجته في الخطوة 3 (<b>اضغط عليه مرة واحدة بس</b>، متدخلش جواه) وبعدين دوس <b>Select Folder</b>.</li>
-<li>هتظهر الإضافة CheckLink في القايمة. هتفتح لوحدها صفحة موافقة: اقرأها، ولو موافق دوس الموافقة. لو مدوستش، الإضافة مبتبعتش حاجة.</li>
-<li>عشان تظهر دايمًا: دوس على أيقونة <b>البازلة</b> (قطعة الأحجية) جنب شريط العنوان، وجنب CheckLink دوس <b>الدبوس</b> (Pin).</li>
-<li>جرّب: افتح أي موقع ودوس على أيقونة CheckLink عشان تشوف النتيجة.</li>
+<li data-i18n="ext_1">دوس زرار التحميل فوق. الملف هينزل في فولدر <b>Downloads</b>.</li>
+<li data-i18n="ext_2">افتح فولدر Downloads، هتلاقي ملف اسمه <b>CheckLink-extension.zip</b>. دوس عليه <b>كليك يمين</b> واختار <b>Extract All</b> (استخراج الكل).</li>
+<li data-i18n="ext_3">هتظهر نافذة فيها مكان الاستخراج. دوس <b>Extract</b> (استخراج). هيتعمل فولدر جديد بنفس الاسم وجواه الملفات (منهم manifest.json). لا تمسح الفولدر ده بعد كده، لأن المتصفح بيقرا منه.</li>
+<li data-i18n="ext_4">افتح المتصفح. في شريط العنوان فوق (اللي بتكتب فيه الموقع) امسح اللي مكتوب واكتب <code>chrome://extensions</code> وبعدين Enter. (في Edge اكتب <code>edge://extensions</code>، وفي Brave اكتب <code>brave://extensions</code>).</li>
+<li data-i18n="ext_5">فوق على اليمين هتلاقي مفتاح مكتوب جنبه <b>Developer mode</b> (وضع المطور). دوس عليه عشان يبقى شغال (يتلوّن أزرق).</li>
+<li data-i18n="ext_6">هتظهر أزرار جديدة فوق على الشمال. دوس على <b>Load unpacked</b> (تحميل غير مضغوط).</li>
+<li data-i18n="ext_7">هتفتح نافذة اختيار فولدر. روح لفولدر Downloads، واختار الفولدر اللي استخرجته في الخطوة 3 (<b>اضغط عليه مرة واحدة بس</b>، متدخلش جواه) وبعدين دوس <b>Select Folder</b>.</li>
+<li data-i18n="ext_8">هتظهر الإضافة CheckLink في القايمة. هتفتح لوحدها صفحة موافقة: اقرأها، ولو موافق دوس الموافقة. لو مدوستش، الإضافة مبتبعتش حاجة.</li>
+<li data-i18n="ext_9">عشان تظهر دايمًا: دوس على أيقونة <b>البازلة</b> (قطعة الأحجية) جنب شريط العنوان، وجنب CheckLink دوس <b>الدبوس</b> (Pin).</li>
+<li data-i18n="ext_10">جرّب: افتح أي موقع ودوس على أيقونة CheckLink عشان تشوف النتيجة.</li>
 </ol>
-<div class="note">الإضافة بتبعت عنوان الصفحة اللي بتفتحها لخدمة الفحص بتاعتنا عشان تفحصه، وبس بعد موافقتك. مش بنخزّن أي بيانات شخصية. لو عايز تشيلها: افتح صفحة الإضافات ودوس <b>Remove</b>.</div></div>
+<div class="note" data-i18n="ext_note">الإضافة بتبعت عنوان الصفحة اللي بتفتحها لخدمة الفحص بتاعتنا عشان تفحصه، وبس بعد موافقتك. مش بنخزّن أي بيانات شخصية. لو عايز تشيلها: افتح صفحة الإضافات ودوس <b>Remove</b>.</div></div>
 
-<footer>CheckLink AI</footer></div></body></html>
+<footer>CheckLink AI</footer></div>
+<script>
+var T = {
+ar: {
+title: "CheckLink AI - تحميل",
+badge: "مجاني",
+sub: "افحص أي رابط قبل ما تفتحه. تقرير حقيقي من VirusTotal و AlienVault و urlscan و URLhaus مع عمر الدومين (RDAP).",
+site_h: "الموقع",
+site_p: "مفيش حاجة تنزلها. افتح الموقع وجرّب على طول.",
+site_btn: "افتح الموقع",
+apk_h: "تطبيق أندرويد",
+opt: "اختياري",
+apk_p: "بيفتح الروابط عن طريق CheckLink ويفحصها قبل ما توصل للمتصفح. للموبايلات أندرويد بس.",
+apk_btn: "تحميل التطبيق (APK)",
+apk_1: "دوس زرار التحميل من موبايلك. لو المتصفح سأل \"الملف ده ممكن يضر جهازك\" دوس <b>تنزيل على أي حال</b> (Download anyway). ده بيظهر مع أي تطبيق مش من متجر Play، والتطبيق ده ملوش مصدر تاني غير هنا.",
+apk_2: "استنى لحد ما التحميل يخلص (حجمه صغير، حوالي نص ميجا).",
+apk_3: "افتح الإشعار اللي ظهر \"CheckLink.apk\"، أو افتح تطبيق <b>الملفات</b> (Files) واختار فولدر <b>التنزيلات</b> (Downloads) ودوس على الملف.",
+apk_4: "لو ظهرت رسالة \"لأسباب أمنية، الموبايل مش مسموح له يثبت تطبيقات من المصدر ده\": دوس <b>الإعدادات</b> (Settings) وشغّل <b>السماح من هذا المصدر</b>، وارجع بزرار الرجوع.",
+apk_5: "دوس <b>تثبيت</b> (Install). لو ظهر تحذير من Play Protect دوس <b>التفاصيل</b> وبعدها <b>تثبيت على أي حال</b>.",
+apk_6: "لما يخلص دوس <b>فتح</b> (Open)، والصق أي رابط في الخانة وجرّب الفحص.",
+apk_7: "اختياري: عشان التطبيق يفحص كل رابط بتفتحه، افتح <b>الإعدادات &gt; التطبيقات &gt; التطبيقات الافتراضية &gt; تطبيق المتصفح</b> واختار CheckLink.",
+ext_h: "إضافة كروم",
+ext_badge: "اختيارية",
+ext_p: "بتنبهك لو الصفحة اللي بتفتحها خطيرة. بتشتغل على Chrome و Edge و Brave على الكمبيوتر بس (مش على الموبايل).",
+ext_btn: "تحميل الإضافة (ZIP)",
+ext_1: "دوس زرار التحميل فوق. الملف هينزل في فولدر <b>Downloads</b>.",
+ext_2: "افتح فولدر Downloads، هتلاقي ملف اسمه <b>CheckLink-extension.zip</b>. دوس عليه <b>كليك يمين</b> واختار <b>Extract All</b> (استخراج الكل).",
+ext_3: "هتظهر نافذة فيها مكان الاستخراج. دوس <b>Extract</b> (استخراج). هيتعمل فولدر جديد بنفس الاسم وجواه الملفات (منهم manifest.json). لا تمسح الفولدر ده بعد كده، لأن المتصفح بيقرا منه.",
+ext_4: "افتح المتصفح. في شريط العنوان فوق (اللي بتكتب فيه الموقع) امسح اللي مكتوب واكتب <code>chrome://extensions</code> وبعدين Enter. (في Edge اكتب <code>edge://extensions</code>، وفي Brave اكتب <code>brave://extensions</code>).",
+ext_5: "فوق على اليمين هتلاقي مفتاح مكتوب جنبه <b>Developer mode</b> (وضع المطور). دوس عليه عشان يبقى شغال (يتلوّن أزرق).",
+ext_6: "هتظهر أزرار جديدة فوق على الشمال. دوس على <b>Load unpacked</b> (تحميل غير مضغوط).",
+ext_7: "هتفتح نافذة اختيار فولدر. روح لفولدر Downloads، واختار الفولدر اللي استخرجته في الخطوة 3 (<b>اضغط عليه مرة واحدة بس</b>، متدخلش جواه) وبعدين دوس <b>Select Folder</b>.",
+ext_8: "هتظهر الإضافة CheckLink في القايمة. هتفتح لوحدها صفحة موافقة: اقرأها، ولو موافق دوس الموافقة. لو مدوستش، الإضافة مبتبعتش حاجة.",
+ext_9: "عشان تظهر دايمًا: دوس على أيقونة <b>البازلة</b> (قطعة الأحجية) جنب شريط العنوان، وجنب CheckLink دوس <b>الدبوس</b> (Pin).",
+ext_10: "جرّب: افتح أي موقع ودوس على أيقونة CheckLink عشان تشوف النتيجة.",
+ext_note: "الإضافة بتبعت عنوان الصفحة اللي بتفتحها لخدمة الفحص بتاعتنا عشان تفحصه، وبس بعد موافقتك. مش بنخزّن أي بيانات شخصية. لو عايز تشيلها: افتح صفحة الإضافات ودوس <b>Remove</b>."
+},
+en: {
+title: "CheckLink AI - Download",
+badge: "Free",
+sub: "Check any link before you open it. A real report from VirusTotal, AlienVault, urlscan and URLhaus, plus the domain's age (RDAP).",
+site_h: "The website",
+site_p: "Nothing to install. Open the site and try it right away.",
+site_btn: "Open the website",
+apk_h: "Android app",
+opt: "Optional",
+apk_p: "Opens links through CheckLink and scans them before they reach your browser. Android phones only.",
+apk_btn: "Download the app (APK)",
+apk_1: "Tap the download button on your phone. If the browser warns that the file could harm your device, tap <b>Download anyway</b>. That warning shows for any app that isn't from the Play Store, and this app is only available here.",
+apk_2: "Wait for the download to finish (it's small, about half a megabyte).",
+apk_3: "Open the \"CheckLink.apk\" notification, or open the <b>Files</b> app, pick the <b>Downloads</b> folder and tap the file.",
+apk_4: "If you see \"For your security, your phone is not allowed to install apps from this source\": tap <b>Settings</b>, turn on <b>Allow from this source</b>, then go back.",
+apk_5: "Tap <b>Install</b>. If Play Protect shows a warning, tap <b>Details</b> and then <b>Install anyway</b>.",
+apk_6: "When it finishes, tap <b>Open</b>, paste any link in the box and run a scan.",
+apk_7: "Optional: so the app checks every link you open, go to <b>Settings &gt; Apps &gt; Default apps &gt; Browser app</b> and choose CheckLink.",
+ext_h: "Chrome extension",
+ext_badge: "Optional",
+ext_p: "Warns you when the page you're opening is dangerous. Works on Chrome, Edge and Brave on a computer only (not on phones).",
+ext_btn: "Download the extension (ZIP)",
+ext_1: "Tap the download button above. The file lands in your <b>Downloads</b> folder.",
+ext_2: "Open the Downloads folder and find <b>CheckLink-extension.zip</b>. <b>Right-click</b> it and choose <b>Extract All</b>.",
+ext_3: "A window shows where it will be extracted. Tap <b>Extract</b>. A new folder with the same name appears, with the files inside (including manifest.json). Don't delete that folder afterwards, because the browser reads from it.",
+ext_4: "Open the browser. In the address bar at the top, clear what's there and type <code>chrome://extensions</code>, then Enter. (On Edge type <code>edge://extensions</code>, on Brave type <code>brave://extensions</code>.)",
+ext_5: "On the top right there's a switch labelled <b>Developer mode</b>. Turn it on so it's active (it turns blue).",
+ext_6: "New buttons appear at the top left. Tap <b>Load unpacked</b>.",
+ext_7: "A folder picker opens. Go to the Downloads folder and choose the folder you extracted in step 3 (<b>click it once only</b>, don't open it), then tap <b>Select Folder</b>.",
+ext_8: "CheckLink appears in the list. A consent page opens on its own: read it and, if you agree, tap agree. If you don't, the extension sends nothing.",
+ext_9: "To keep it visible: tap the <b>puzzle</b> icon next to the address bar and tap the <b>pin</b> next to CheckLink.",
+ext_10: "Try it: open any website and tap the CheckLink icon to see the result.",
+ext_note: "The extension sends the address of the page you're opening to our scanning service so it can check it, and only after you agree. We don't store any personal data. To remove it: open the extensions page and tap <b>Remove</b>."
+},
+de: {
+title: "CheckLink AI – Download",
+badge: "Kostenlos",
+sub: "Prüfe jeden Link, bevor du ihn öffnest. Ein echter Bericht von VirusTotal, AlienVault, urlscan und URLhaus, dazu das Alter der Domain (RDAP).",
+site_h: "Die Website",
+site_p: "Nichts zu installieren. Öffne die Website und probier es sofort aus.",
+site_btn: "Website öffnen",
+apk_h: "Android-App",
+opt: "Optional",
+apk_p: "Öffnet Links über CheckLink und prüft sie, bevor sie den Browser erreichen. Nur für Android-Handys.",
+apk_btn: "App herunterladen (APK)",
+apk_1: "Tippe auf deinem Handy auf die Download-Schaltfläche. Warnt der Browser, die Datei könne dein Gerät schädigen, tippe auf <b>Trotzdem herunterladen</b>. Diese Warnung erscheint bei jeder App, die nicht aus dem Play Store kommt, und diese App gibt es nur hier.",
+apk_2: "Warte, bis der Download fertig ist (er ist klein, etwa ein halbes Megabyte).",
+apk_3: "Öffne die Benachrichtigung „CheckLink.apk“ oder die App <b>Dateien</b>, wähle den Ordner <b>Downloads</b> und tippe die Datei an.",
+apk_4: "Erscheint „Aus Sicherheitsgründen darf dein Handy keine Apps aus dieser Quelle installieren“: tippe auf <b>Einstellungen</b>, schalte <b>Aus dieser Quelle zulassen</b> ein und geh zurück.",
+apk_5: "Tippe auf <b>Installieren</b>. Zeigt Play Protect eine Warnung, tippe auf <b>Details</b> und dann auf <b>Trotzdem installieren</b>.",
+apk_6: "Wenn es fertig ist, tippe auf <b>Öffnen</b>, füge einen beliebigen Link in das Feld ein und starte eine Prüfung.",
+apk_7: "Optional: Damit die App jeden geöffneten Link prüft, geh zu <b>Einstellungen &gt; Apps &gt; Standard-Apps &gt; Browser-App</b> und wähle CheckLink.",
+ext_h: "Chrome-Erweiterung",
+ext_badge: "Optional",
+ext_p: "Warnt dich, wenn die Seite, die du öffnest, gefährlich ist. Läuft nur am Computer in Chrome, Edge und Brave (nicht auf Handys).",
+ext_btn: "Erweiterung herunterladen (ZIP)",
+ext_1: "Tippe oben auf die Download-Schaltfläche. Die Datei landet im Ordner <b>Downloads</b>.",
+ext_2: "Öffne den Ordner Downloads und suche <b>CheckLink-extension.zip</b>. Mach einen <b>Rechtsklick</b> darauf und wähle <b>Alle extrahieren</b>.",
+ext_3: "Ein Fenster zeigt, wohin entpackt wird. Tippe auf <b>Extrahieren</b>. Ein neuer Ordner mit demselben Namen entsteht, mit den Dateien darin (auch manifest.json). Lösche diesen Ordner danach nicht, denn der Browser liest daraus.",
+ext_4: "Öffne den Browser. Lösche in der Adressleiste oben den Text, tippe <code>chrome://extensions</code> und drücke Enter. (In Edge <code>edge://extensions</code>, in Brave <code>brave://extensions</code>.)",
+ext_5: "Oben rechts gibt es einen Schalter <b>Entwicklermodus</b>. Schalte ihn ein, damit er aktiv ist (er wird blau).",
+ext_6: "Oben links erscheinen neue Schaltflächen. Tippe auf <b>Entpackte Erweiterung laden</b>.",
+ext_7: "Ein Ordnerdialog öffnet sich. Geh zum Downloads-Ordner und wähle den in Schritt 3 entpackten Ordner (<b>nur einmal anklicken</b>, nicht öffnen) und tippe dann auf <b>Ordner auswählen</b>.",
+ext_8: "CheckLink erscheint in der Liste. Eine Einwilligungsseite öffnet sich von selbst: lies sie und tippe auf Zustimmen, wenn du einverstanden bist. Sonst sendet die Erweiterung nichts.",
+ext_9: "Damit sie sichtbar bleibt: tippe auf das <b>Puzzle</b>-Symbol neben der Adressleiste und dann auf die <b>Nadel</b> neben CheckLink.",
+ext_10: "Probiere es: öffne eine beliebige Website und tippe auf das CheckLink-Symbol, um das Ergebnis zu sehen.",
+ext_note: "Die Erweiterung sendet die Adresse der Seite, die du öffnest, an unseren Prüfdienst, damit er sie prüfen kann, und erst nach deiner Zustimmung. Wir speichern keine persönlichen Daten. Zum Entfernen: öffne die Erweiterungsseite und tippe auf <b>Entfernen</b>."
+},
+it: {
+title: "CheckLink AI - Download",
+badge: "Gratis",
+sub: "Controlla qualsiasi link prima di aprirlo. Un report reale da VirusTotal, AlienVault, urlscan e URLhaus, più l'età del dominio (RDAP).",
+site_h: "Il sito",
+site_p: "Niente da scaricare. Apri il sito e provalo subito.",
+site_btn: "Apri il sito",
+apk_h: "App Android",
+opt: "Opzionale",
+apk_p: "Apre i link tramite CheckLink e li controlla prima che arrivino al browser. Solo per telefoni Android.",
+apk_btn: "Scarica l'app (APK)",
+apk_1: "Tocca il pulsante di download dal telefono. Se il browser avvisa che il file potrebbe danneggiare il dispositivo, tocca <b>Scarica comunque</b>. L'avviso compare per qualsiasi app non presa dal Play Store, e questa app esiste solo qui.",
+apk_2: "Aspetta che il download finisca (è piccolo, circa mezzo megabyte).",
+apk_3: "Apri la notifica \"CheckLink.apk\", oppure l'app <b>File</b>, scegli la cartella <b>Download</b> e tocca il file.",
+apk_4: "Se compare \"Per la tua sicurezza, il telefono non può installare app da questa origine\": tocca <b>Impostazioni</b>, attiva <b>Consenti da questa origine</b> e torna indietro.",
+apk_5: "Tocca <b>Installa</b>. Se Play Protect mostra un avviso, tocca <b>Dettagli</b> e poi <b>Installa comunque</b>.",
+apk_6: "Al termine tocca <b>Apri</b>, incolla un link qualsiasi nel campo e avvia un controllo.",
+apk_7: "Opzionale: perché l'app controlli ogni link che apri, vai su <b>Impostazioni &gt; App &gt; App predefinite &gt; App browser</b> e scegli CheckLink.",
+ext_h: "Estensione Chrome",
+ext_badge: "Opzionale",
+ext_p: "Ti avvisa se la pagina che stai aprendo è pericolosa. Funziona su Chrome, Edge e Brave solo da computer (non da telefono).",
+ext_btn: "Scarica l'estensione (ZIP)",
+ext_1: "Tocca il pulsante di download qui sopra. Il file finisce nella cartella <b>Download</b>.",
+ext_2: "Apri la cartella Download e trova <b>CheckLink-extension.zip</b>. Fai <b>clic destro</b> e scegli <b>Estrai tutto</b>.",
+ext_3: "Si apre una finestra con il percorso di estrazione. Tocca <b>Estrai</b>. Compare una nuova cartella con lo stesso nome e dentro i file (tra cui manifest.json). Non cancellarla dopo, perché il browser legge da lì.",
+ext_4: "Apri il browser. Nella barra degli indirizzi in alto cancella il testo e scrivi <code>chrome://extensions</code>, poi Invio. (Su Edge <code>edge://extensions</code>, su Brave <code>brave://extensions</code>.)",
+ext_5: "In alto a destra c'è un interruttore <b>Modalità sviluppatore</b>. Attivalo (diventa blu).",
+ext_6: "In alto a sinistra compaiono nuovi pulsanti. Tocca <b>Carica estensione non pacchettizzata</b>.",
+ext_7: "Si apre la scelta della cartella. Vai nella cartella Download, scegli quella estratta al passo 3 (<b>cliccala una volta sola</b>, non aprirla) e tocca <b>Seleziona cartella</b>.",
+ext_8: "CheckLink compare nell'elenco. Si apre da sola una pagina di consenso: leggila e, se sei d'accordo, tocca acconsenti. Se non lo fai, l'estensione non invia nulla.",
+ext_9: "Per tenerla visibile: tocca l'icona <b>puzzle</b> accanto alla barra degli indirizzi e poi la <b>puntina</b> accanto a CheckLink.",
+ext_10: "Prova: apri un sito qualsiasi e tocca l'icona CheckLink per vedere il risultato.",
+ext_note: "L'estensione invia l'indirizzo della pagina che apri al nostro servizio di controllo per analizzarlo, e solo dopo il tuo consenso. Non conserviamo dati personali. Per rimuoverla: apri la pagina delle estensioni e tocca <b>Rimuovi</b>."
+},
+es: {
+title: "CheckLink AI - Descarga",
+badge: "Gratis",
+sub: "Comprueba cualquier enlace antes de abrirlo. Un informe real de VirusTotal, AlienVault, urlscan y URLhaus, más la antigüedad del dominio (RDAP).",
+site_h: "El sitio",
+site_p: "No hay nada que descargar. Abre el sitio y pruébalo ya.",
+site_btn: "Abrir el sitio",
+apk_h: "App de Android",
+opt: "Opcional",
+apk_p: "Abre los enlaces a través de CheckLink y los analiza antes de que lleguen al navegador. Solo para móviles Android.",
+apk_btn: "Descargar la app (APK)",
+apk_1: "Pulsa el botón de descarga desde el móvil. Si el navegador avisa de que el archivo puede dañar el dispositivo, pulsa <b>Descargar de todos modos</b>. Ese aviso sale con cualquier app que no venga de Play Store, y esta app solo está aquí.",
+apk_2: "Espera a que termine la descarga (es pequeña, medio megabyte más o menos).",
+apk_3: "Abre la notificación \"CheckLink.apk\" o la app <b>Archivos</b>, elige la carpeta <b>Descargas</b> y pulsa el archivo.",
+apk_4: "Si aparece \"Por tu seguridad, el teléfono no puede instalar apps de esta fuente\": pulsa <b>Ajustes</b>, activa <b>Permitir de esta fuente</b> y vuelve atrás.",
+apk_5: "Pulsa <b>Instalar</b>. Si Play Protect muestra un aviso, pulsa <b>Detalles</b> y luego <b>Instalar de todos modos</b>.",
+apk_6: "Cuando termine, pulsa <b>Abrir</b>, pega cualquier enlace en la casilla y haz un análisis.",
+apk_7: "Opcional: para que la app analice todos los enlaces que abras, ve a <b>Ajustes &gt; Apps &gt; Apps predeterminadas &gt; App de navegador</b> y elige CheckLink.",
+ext_h: "Extensión de Chrome",
+ext_badge: "Opcional",
+ext_p: "Te avisa si la página que abres es peligrosa. Funciona en Chrome, Edge y Brave solo en ordenador (no en móviles).",
+ext_btn: "Descargar la extensión (ZIP)",
+ext_1: "Pulsa el botón de descarga de arriba. El archivo cae en la carpeta <b>Descargas</b>.",
+ext_2: "Abre la carpeta Descargas y busca <b>CheckLink-extension.zip</b>. Haz <b>clic derecho</b> y elige <b>Extraer todo</b>.",
+ext_3: "Aparece una ventana con la ruta de extracción. Pulsa <b>Extraer</b>. Se crea una carpeta nueva con el mismo nombre y los archivos dentro (entre ellos manifest.json). No borres esa carpeta después, porque el navegador lee de ahí.",
+ext_4: "Abre el navegador. En la barra de direcciones de arriba borra lo que hay, escribe <code>chrome://extensions</code> y pulsa Enter. (En Edge <code>edge://extensions</code>, en Brave <code>brave://extensions</code>.)",
+ext_5: "Arriba a la derecha hay un interruptor <b>Modo de desarrollador</b>. Actívalo (se pone azul).",
+ext_6: "Aparecen botones nuevos arriba a la izquierda. Pulsa <b>Cargar descomprimida</b>.",
+ext_7: "Se abre el selector de carpetas. Ve a Descargas, elige la carpeta que extrajiste en el paso 3 (<b>púlsala una sola vez</b>, no la abras) y pulsa <b>Seleccionar carpeta</b>.",
+ext_8: "CheckLink aparece en la lista. Se abre sola una página de consentimiento: léela y, si aceptas, pulsa aceptar. Si no, la extensión no envía nada.",
+ext_9: "Para que siga visible: pulsa el icono del <b>puzle</b> junto a la barra de direcciones y luego la <b>chincheta</b> junto a CheckLink.",
+ext_10: "Pruébalo: abre cualquier sitio y pulsa el icono de CheckLink para ver el resultado.",
+ext_note: "La extensión envía la dirección de la página que abres a nuestro servicio de análisis para revisarla, y solo después de que aceptes. No guardamos datos personales. Para quitarla: abre la página de extensiones y pulsa <b>Quitar</b>."
+},
+fr: {
+title: "CheckLink AI - Téléchargement",
+badge: "Gratuit",
+sub: "Vérifiez n'importe quel lien avant de l'ouvrir. Un vrai rapport de VirusTotal, AlienVault, urlscan et URLhaus, plus l'âge du domaine (RDAP).",
+site_h: "Le site",
+site_p: "Rien à télécharger. Ouvrez le site et essayez tout de suite.",
+site_btn: "Ouvrir le site",
+apk_h: "Application Android",
+opt: "Facultatif",
+apk_p: "Ouvre les liens via CheckLink et les analyse avant qu'ils n'atteignent le navigateur. Téléphones Android uniquement.",
+apk_btn: "Télécharger l'application (APK)",
+apk_1: "Appuyez sur le bouton de téléchargement depuis votre téléphone. Si le navigateur prévient que le fichier peut endommager l'appareil, appuyez sur <b>Télécharger quand même</b>. Cet avertissement s'affiche pour toute application hors Play Store, et cette application n'existe qu'ici.",
+apk_2: "Attendez la fin du téléchargement (il est petit, environ un demi-mégaoctet).",
+apk_3: "Ouvrez la notification « CheckLink.apk », ou l'application <b>Fichiers</b>, choisissez le dossier <b>Download</b> et appuyez sur le fichier.",
+apk_4: "Si vous voyez « Pour votre sécurité, votre téléphone n'est pas autorisé à installer des applications de cette source » : appuyez sur <b>Paramètres</b>, activez <b>Autoriser depuis cette source</b>, puis revenez en arrière.",
+apk_5: "Appuyez sur <b>Installer</b>. Si Play Protect affiche un avertissement, appuyez sur <b>Détails</b> puis <b>Installer quand même</b>.",
+apk_6: "À la fin, appuyez sur <b>Ouvrir</b>, collez n'importe quel lien dans le champ et lancez une analyse.",
+apk_7: "Facultatif : pour que l'application analyse chaque lien que vous ouvrez, allez dans <b>Paramètres &gt; Applications &gt; Applications par défaut &gt; Application de navigateur</b> et choisissez CheckLink.",
+ext_h: "Extension Chrome",
+ext_badge: "Facultative",
+ext_p: "Vous prévient si la page que vous ouvrez est dangereuse. Fonctionne sur Chrome, Edge et Brave uniquement sur ordinateur (pas sur téléphone).",
+ext_btn: "Télécharger l'extension (ZIP)",
+ext_1: "Appuyez sur le bouton de téléchargement ci-dessus. Le fichier arrive dans le dossier <b>Téléchargements</b>.",
+ext_2: "Ouvrez le dossier Téléchargements et trouvez <b>CheckLink-extension.zip</b>. Faites un <b>clic droit</b> et choisissez <b>Tout extraire</b>.",
+ext_3: "Une fenêtre indique où extraire. Appuyez sur <b>Extraire</b>. Un nouveau dossier du même nom apparaît avec les fichiers dedans (dont manifest.json). Ne le supprimez pas ensuite, car le navigateur lit dedans.",
+ext_4: "Ouvrez le navigateur. Dans la barre d'adresse en haut, effacez le texte, tapez <code>chrome://extensions</code> puis Entrée. (Sur Edge <code>edge://extensions</code>, sur Brave <code>brave://extensions</code>.)",
+ext_5: "En haut à droite, il y a un interrupteur <b>Mode développeur</b>. Activez-le (il devient bleu).",
+ext_6: "De nouveaux boutons apparaissent en haut à gauche. Appuyez sur <b>Charger l'extension non empaquetée</b>.",
+ext_7: "Une fenêtre de choix de dossier s'ouvre. Allez dans Téléchargements, choisissez le dossier extrait à l'étape 3 (<b>cliquez dessus une seule fois</b>, ne l'ouvrez pas) puis appuyez sur <b>Sélectionner un dossier</b>.",
+ext_8: "CheckLink apparaît dans la liste. Une page de consentement s'ouvre d'elle-même : lisez-la et, si vous acceptez, appuyez sur accepter. Sinon, l'extension n'envoie rien.",
+ext_9: "Pour qu'elle reste visible : appuyez sur l'icône <b>puzzle</b> à côté de la barre d'adresse, puis sur l'<b>épingle</b> à côté de CheckLink.",
+ext_10: "Essayez : ouvrez n'importe quel site et appuyez sur l'icône CheckLink pour voir le résultat.",
+ext_note: "L'extension envoie l'adresse de la page que vous ouvrez à notre service d'analyse pour la vérifier, et seulement après votre accord. Nous ne stockons aucune donnée personnelle. Pour la retirer : ouvrez la page des extensions et appuyez sur <b>Supprimer</b>."
+},
+zh: {
+title: "CheckLink AI - 下载",
+badge: "免费",
+sub: "打开任何链接前先检查。来自 VirusTotal、AlienVault、urlscan 和 URLhaus 的真实报告，还有域名年龄（RDAP）。",
+site_h: "网站",
+site_p: "无需下载任何东西。打开网站就能马上试用。",
+site_btn: "打开网站",
+apk_h: "Android 应用",
+opt: "可选",
+apk_p: "通过 CheckLink 打开链接，并在到达浏览器前先检查。仅限 Android 手机。",
+apk_btn: "下载应用（APK）",
+apk_1: "在手机上点下载按钮。如果浏览器提示该文件可能危害设备，点<b>仍然下载</b>。任何不在 Play 商店的应用都会出现这个提示，而这个应用只在这里提供。",
+apk_2: "等待下载完成（文件很小，约半兆）。",
+apk_3: "打开“CheckLink.apk”通知，或打开<b>文件</b>应用，选择<b>下载</b>文件夹并点该文件。",
+apk_4: "如果出现“出于安全考虑，你的手机不允许安装来自此来源的应用”：点<b>设置</b>，开启<b>允许来自此来源</b>，然后返回。",
+apk_5: "点<b>安装</b>。如果 Play Protect 弹出警告，点<b>详情</b>，再点<b>仍然安装</b>。",
+apk_6: "完成后点<b>打开</b>，在框里粘贴任意链接并开始扫描。",
+apk_7: "可选：想让应用检查你打开的每个链接，请进入<b>设置 &gt; 应用 &gt; 默认应用 &gt; 浏览器应用</b>，选择 CheckLink。",
+ext_h: "Chrome 扩展",
+ext_badge: "可选",
+ext_p: "当你打开的页面危险时提醒你。仅在电脑上的 Chrome、Edge 和 Brave 可用（手机上不行）。",
+ext_btn: "下载扩展（ZIP）",
+ext_1: "点上面的下载按钮。文件会存到<b>下载</b>文件夹。",
+ext_2: "打开下载文件夹，找到 <b>CheckLink-extension.zip</b>。<b>右键</b>它，选择<b>全部提取</b>。",
+ext_3: "弹出窗口显示解压位置。点<b>提取</b>。会出现一个同名的新文件夹，里面是文件（包括 manifest.json）。之后不要删除这个文件夹，因为浏览器要从里面读取。",
+ext_4: "打开浏览器。在上方地址栏清空内容，输入 <code>chrome://extensions</code> 后按回车。（Edge 输入 <code>edge://extensions</code>，Brave 输入 <code>brave://extensions</code>。）",
+ext_5: "右上方有一个<b>开发者模式</b>开关。打开它，让它生效（会变蓝）。",
+ext_6: "左上方会出现新按钮。点<b>加载已解压的扩展程序</b>。",
+ext_7: "弹出选择文件夹窗口。进入下载文件夹，选中第 3 步解压出的文件夹（<b>只点一次</b>，不要打开它），然后点<b>选择文件夹</b>。",
+ext_8: "CheckLink 会出现在列表里。它会自动打开一个同意页面：读一下，同意就点同意。如果不同意，扩展不会发送任何东西。",
+ext_9: "想让它一直显示：点地址栏旁边的<b>拼图</b>图标，再点 CheckLink 旁边的<b>图钉</b>。",
+ext_10: "试用一下：打开任意网站，点 CheckLink 图标查看结果。",
+ext_note: "扩展会把你打开的页面地址发到我们的扫描服务进行检查，而且只在你同意之后。我们不保存任何个人数据。想移除：打开扩展页面点<b>移除</b>。"
+},
+hi: {
+title: "CheckLink AI - डाउनलोड",
+badge: "मुफ़्त",
+sub: "किसी भी लिंक को खोलने से पहले जाँचें। VirusTotal, AlienVault, urlscan और URLhaus से असली रिपोर्ट, साथ में डोमेन की उम्र (RDAP)।",
+site_h: "वेबसाइट",
+site_p: "कुछ डाउनलोड करने की ज़रूरत नहीं। साइट खोलें और तुरंत आज़माएँ।",
+site_btn: "वेबसाइट खोलें",
+apk_h: "Android ऐप",
+opt: "वैकल्पिक",
+apk_p: "लिंक को CheckLink से खोलता है और ब्राउज़र तक पहुँचने से पहले जाँचता है। सिर्फ़ Android फ़ोन के लिए।",
+apk_btn: "ऐप डाउनलोड करें (APK)",
+apk_1: "फ़ोन से डाउनलोड बटन दबाएँ। अगर ब्राउज़र कहे कि फ़ाइल डिवाइस को नुकसान पहुँचा सकती है, तो <b>फिर भी डाउनलोड करें</b> दबाएँ। यह चेतावनी हर उस ऐप के साथ आती है जो Play Store से नहीं है, और यह ऐप सिर्फ़ यहीं उपलब्ध है।",
+apk_2: "डाउनलोड पूरा होने का इंतज़ार करें (यह छोटा है, लगभग आधा मेगाबाइट)।",
+apk_3: "\"CheckLink.apk\" सूचना खोलें, या <b>Files</b> ऐप खोलकर <b>Downloads</b> फ़ोल्डर चुनें और फ़ाइल पर टैप करें।",
+apk_4: "अगर दिखे \"आपकी सुरक्षा के लिए, आपका फ़ोन इस स्रोत से ऐप इंस्टॉल नहीं कर सकता\": <b>Settings</b> दबाएँ, <b>इस स्रोत से अनुमति दें</b> चालू करें, और वापस जाएँ।",
+apk_5: "<b>Install</b> दबाएँ। अगर Play Protect चेतावनी दिखाए, तो <b>Details</b> और फिर <b>फिर भी इंस्टॉल करें</b> दबाएँ।",
+apk_6: "पूरा होने पर <b>Open</b> दबाएँ, बॉक्स में कोई भी लिंक पेस्ट करें और स्कैन चलाएँ।",
+apk_7: "वैकल्पिक: ऐप आपके खोले हर लिंक को जाँचे, इसके लिए <b>Settings &gt; Apps &gt; डिफ़ॉल्ट ऐप &gt; ब्राउज़र ऐप</b> में जाकर CheckLink चुनें।",
+ext_h: "Chrome एक्सटेंशन",
+ext_badge: "वैकल्पिक",
+ext_p: "अगर आप जो पेज खोल रहे हैं वह खतरनाक है तो आपको चेताता है। सिर्फ़ कंप्यूटर पर Chrome, Edge और Brave में चलता है (फ़ोन पर नहीं)।",
+ext_btn: "एक्सटेंशन डाउनलोड करें (ZIP)",
+ext_1: "ऊपर डाउनलोड बटन दबाएँ। फ़ाइल <b>Downloads</b> फ़ोल्डर में आ जाएगी।",
+ext_2: "Downloads फ़ोल्डर खोलें और <b>CheckLink-extension.zip</b> खोजें। उस पर <b>राइट-क्लिक</b> करें और <b>Extract All</b> चुनें।",
+ext_3: "एक विंडो दिखाएगी कि कहाँ एक्सट्रैक्ट होगा। <b>Extract</b> दबाएँ। उसी नाम का नया फ़ोल्डर बनेगा जिसमें फ़ाइलें होंगी (manifest.json भी)। बाद में वह फ़ोल्डर मिटाएँ नहीं, क्योंकि ब्राउज़र उसी से पढ़ता है।",
+ext_4: "ब्राउज़र खोलें। ऊपर एड्रेस बार में जो लिखा है मिटाएँ और <code>chrome://extensions</code> टाइप करके Enter दबाएँ। (Edge में <code>edge://extensions</code>, Brave में <code>brave://extensions</code>।)",
+ext_5: "ऊपर दाईं ओर <b>Developer mode</b> का स्विच है। उसे चालू करें (वह नीला हो जाएगा)।",
+ext_6: "ऊपर बाईं ओर नए बटन दिखेंगे। <b>Load unpacked</b> दबाएँ।",
+ext_7: "फ़ोल्डर चुनने की विंडो खुलेगी। Downloads फ़ोल्डर में जाएँ और चरण 3 में एक्सट्रैक्ट किया फ़ोल्डर चुनें (<b>उस पर सिर्फ़ एक बार क्लिक करें</b>, अंदर न जाएँ), फिर <b>Select Folder</b> दबाएँ।",
+ext_8: "CheckLink सूची में दिखेगा। अपने आप एक सहमति पेज खुलेगा: उसे पढ़ें और अगर सहमत हों तो सहमति दबाएँ। अगर नहीं, तो एक्सटेंशन कुछ नहीं भेजता।",
+ext_9: "इसे हमेशा दिखाने के लिए: एड्रेस बार के पास <b>पहेली</b> आइकन दबाएँ और CheckLink के पास <b>पिन</b> दबाएँ।",
+ext_10: "आज़माएँ: कोई भी वेबसाइट खोलें और नतीजा देखने के लिए CheckLink आइकन दबाएँ।",
+ext_note: "एक्सटेंशन आपके खोले पेज का पता हमारी स्कैनिंग सेवा को भेजता है ताकि वह जाँच सके, और सिर्फ़ आपकी सहमति के बाद। हम कोई निजी डेटा नहीं रखते। हटाने के लिए: एक्सटेंशन पेज खोलें और <b>Remove</b> दबाएँ।"
+}
+};
+var LS_KEY = 'checklink_lang';
+function clApplyLang(lang){
+  if (!T[lang]) lang = 'ar';
+  var d = T[lang];
+  var nodes = document.querySelectorAll('[data-i18n]');
+  for (var i = 0; i < nodes.length; i++) {
+    var k = nodes[i].getAttribute('data-i18n');
+    if (d[k] != null) nodes[i].innerHTML = d[k];
+  }
+  document.documentElement.lang = lang;
+  document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+  document.title = d.title;
+  var sel = document.getElementById('langSelector');
+  if (sel) sel.value = lang;
+  try { localStorage.setItem(LS_KEY, lang); } catch (e) {}
+}
+(function(){
+  var q = null;
+  try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+  var saved = null;
+  if (!q) { try { saved = localStorage.getItem(LS_KEY); } catch (e) {} }
+  var start = q || saved || 'ar';
+  if (!T[start]) start = 'ar';
+  clApplyLang(start);
+  var sel = document.getElementById('langSelector');
+  if (sel) sel.addEventListener('change', function(){ clApplyLang(sel.value); });
+})();
+</script>
+</body></html>
