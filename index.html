@@ -5058,7 +5058,7 @@ CL_I18N.tunnel = {
             const d = await r.json();
             // ما نخزنش في الكاش رد فيه مصدر واقع بخطأ مؤقت (مشغول/فشل)، عشان الصف الجديد ما يفضلش "فشل" 24 ساعة. مفتاح جوجل لسه مش متسطّب (no key) ما يمنعش الكاش.
             const gsbBad = d && d.gsb && d.gsb.ok === false && d.gsb.error !== 'no key';
-            const settled = !(d && d.otx && d.otx.ok === false) && !gsbBad;
+            const settled = !(d && d.otx && d.otx.ok === false) && !gsbBad && !(d && d.rdap && d.rdap.ok === false) && !(d && d.passport && d.passport.ok === false);
             if (d && d.ok && d.found && d.total > 0 && settled && d.urlscan) { try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), v: d })); } catch (e) {} }
             return d && d.ok ? d : { ok: false, error: (d && d.error) || ('HTTP ' + r.status), otx: d && d.otx };
           } catch (e) { return { ok: false, error: String((e && e.message) || e).slice(0, 60) }; }
