@@ -12961,11 +12961,14 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
       else if (++n > 200) { clearInterval(iv); }
     }, 100);
   }
+  function dbg(m) { try { window.__vnShareDebug = m; } catch (e) {} }
   function takeShared() {
-    if (!('caches' in window)) return;
+    dbg('start');
+    if (!('caches' in window)) { dbg('no-caches'); return; }
     caches.open('vn-share-v1').then(function (c) {
       return Promise.all([c.match('/__vn_shared_audio'), c.match('/__vn_shared_name')]).then(function (r) {
         var res = r[0];
+        dbg('cache:' + (res ? 'hit' : 'miss'));
         if (!res) return;
         var nameRes = r[1];
         return (nameRes ? nameRes.text() : Promise.resolve('shared-voice')).then(function (name) {
@@ -12973,13 +12976,25 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
             c.delete('/__vn_shared_audio');
             c.delete('/__vn_shared_name');
             var f = new File([b], name || 'shared-voice', { type: b.type || 'audio/ogg' });
-            afterCard(function (v) { v.handleFile(f); });
+            dbg('file:' + f.size + ':' + f.type);
+            afterCard(function (v) { dbg('calling'); v.handleFile(f); });
             try { history.replaceState({}, '', location.pathname); } catch (e) {}
           });
         });
       });
-    }).catch(function () {});
+    }).catch(function (e) { dbg('err:' + (e && e.message)); });
   }
+  /* نقطة الدخول من تطبيق أندرويد: بيبعت الصوت base64 بدل ما المستخدم يشارك عبر الشير شيت */
+  window.__vnFromNative = function (b64, type, name) {
+    try {
+      var bin = atob(b64), u8 = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+      var f = new File([u8], name || 'shared-voice', { type: type || 'audio/ogg' });
+      dbg('native:' + f.size);
+      afterCard(function (v) { v.handleFile(f); });
+      return 'ok';
+    } catch (e) { dbg('native-err:' + (e && e.message)); return 'err'; }
+  };
   if (new URLSearchParams(location.search).get('shared') === '1') takeShared();
   try {
     if ('serviceWorker' in navigator) {
