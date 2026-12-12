@@ -11514,7 +11514,45 @@ c.lvl('كيف يعمل الويب وأول صفحة',[
 ['العميل والسيرفر: إيه اللي بيحصل لما تفتح موقع',['المتصفح (العميل) بيبعت طلب للسيرفر: «ادّيني صفحة كذا».','السيرفر بيرد بملفات: HTML وCSS وJavaScript وصور. المتصفح بيقرا HTML ويرسم الصفحة.','الطلب والرد بيتم بقواعد اسمها HTTP، ونسخته المشفرة HTTPS. أكواد الرد المشهورة: 200 تمام، 404 الصفحة مش موجودة، 500 خطأ في السيرفر.'],null,['الكود 404 معناه:',['الصفحة مش موجودة','السيرفر وقع','تم بنجاح'],'404 = Not Found.']],
 ['HTML وCSS وJavaScript: كل واحد بيعمل إيه',['HTML: الهيكل والمحتوى (عنوان، فقرة، صورة، رابط).','CSS: الشكل (الألوان، الخطوط، الأماكن).','JavaScript: السلوك (لما تضغط زرار يحصل حاجة).','تخيّل بيت: HTML الحيطان، CSS الدهان والديكور، JavaScript الكهربا والأجهزة.'],null,['مين المسؤول عن ألوان الصفحة؟',['CSS','HTML','HTTP'],'CSS للشكل.']],
 ['الأدوات: محرر الكود والمتصفح',['هتحتاج محرر نصوص للكود. الأفضل VS Code (مجاني). Notepad بيشتغل كمان بس مش مريح.','اكتب الكود في ملف امتداده .html (مثلاً index.html). تأكد إن امتداد الملف مش .html.txt: فعّل إظهار الامتدادات في ويندوز.','افتح الملف في المتصفح بالدبل كليك، أو استخدم إضافة Live Server في VS Code عشان الصفحة تتحدّث لوحدها مع كل حفظ.','ملفات الموقع كلها تتحط في مجلد واحد اسمه مثلاً my-site.'],null,['امتداد ملف صفحة الويب لازم يكون:',['.html','.txt','.doc'],'الملف لازم يتسمى باسم.html.']],
-['أول صفحة ليك',['كل صفحة بتبدأ بـ <!DOCTYPE html> عشان المتصفح يعرف إنها HTML الحديث.','العنصر <html> بيحتوي كل حاجة. جواه <head> للمعلومات و<body> للمحتوى المرئي.','<title> جوه head هو اسم التاب في المتصفح.','جرّب: غيّر النص واضغط تشغيل.'],'<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>\n  <meta charset="UTF-8">\n  <title>صفحتي الأولى</title>\n</head>\n<body>\n  <h1>أهلاً بالعالم</h1>\n  <p>دي أول صفحة ويب أعملها.</p>\n</body>\n</html>',['فين بيظهر محتوى الصفحة المرئي؟',['جوه <body>','جوه <head>','جوه <title>'],'body فيه المحتوى المرئي وhead فيه معلومات.']],
+['أول صفحة ليك',['كل صفحة بتبدأ بـ <!DOCTYPE html> عشان المتصفح يعرف إنها HTML الحديث.','العنصر <html> بيحتوي كل حاجة. جواه <head> للمعلومات و<body> للمحتوى المرئي.','<title> جوه head هو اسم التاب في المتصفح.','جرّب: غيّر النص واضغط تشغيل.'],'<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>\n  <meta charset="UTF-8">\n  <title>صفحتي الأولى</title>\n</head>\n<body>\n  <h1>أهلاً بالعالم</h1>\n  <p>دي أول صفحة ويب أعملها.</p>\n<script id="vnShareGlue">
+(function () {
+  try { if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { scope: './' }); } catch (e) {}
+  function afterCard(fn) {
+    var n = 0;
+    var iv = setInterval(function () {
+      if (window.__vn && window.__vn.handleFile) { clearInterval(iv); fn(window.__vn); }
+      else if (++n > 200) { clearInterval(iv); }
+    }, 100);
+  }
+  function takeShared() {
+    if (!('caches' in window)) return;
+    caches.open('vn-share-v1').then(function (c) {
+      return Promise.all([c.match('/__vn_shared_audio'), c.match('/__vn_shared_name')]).then(function (r) {
+        var res = r[0];
+        if (!res) return;
+        var nameRes = r[1];
+        return (nameRes ? nameRes.text() : Promise.resolve('shared-voice')).then(function (name) {
+          return res.blob().then(function (b) {
+            c.delete('/__vn_shared_audio');
+            c.delete('/__vn_shared_name');
+            var f = new File([b], name || 'shared-voice', { type: b.type || 'audio/ogg' });
+            afterCard(function (v) { v.handleFile(f); });
+            try { history.replaceState({}, '', location.pathname); } catch (e) {}
+          });
+        });
+      });
+    }).catch(function () {});
+  }
+  if (new URLSearchParams(location.search).get('shared') === '1') takeShared();
+  try {
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.addEventListener('message', function (e) { if (e.data && e.data.vnShared) takeShared(); });
+    }
+  } catch (e) {}
+})();
+</script>
+
+</body>\n</html>',['فين بيظهر محتوى الصفحة المرئي؟',['جوه <body>','جوه <head>','جوه <title>'],'body فيه المحتوى المرئي وhead فيه معلومات.']],
 ['الوسوم والعناصر والسمات',['الوسم بيتكتب بين < و>. معظم العناصر ليها وسم فتح ووسم قفل فيه /: <p>نص</p>.','بعض العناصر فاضية ومفيهاش وسم قفل زي <br> و<img> و<hr>.','السمة (attribute) بتضيف معلومة للوسم: <a href="page.html">. الشكل: اسم="قيمة".','الوسوم ممكن تتداخل بشرط تتقفل بالترتيب العكسي: <b><i>نص</i></b>.'],'<p>فقرة فيها <b>عريض و<i>مائل</i></b> والسمة title تظهر لما تقف بالماوس: <span title="مرحباً">اقف هنا</span></p>',['أنهي وسم فاضي (من غير قفل)؟',['<br>','<p>','<h1>'],'br و img وhr عناصر فاضية.']],
 ['التعليقات وإظهار المصدر وتنسيق الكود',['التعليق بيتكتب <!-- كده --> والمتصفح بيتجاهله. استخدمه لملاحظاتك.','في المتصفح اضغط Ctrl+U تشوف كود أي صفحة (View Source) وتتعلم منه. وF12 بتفتح أدوات المطور.','رتّب كودك: كل عنصر داخل عنصر ياخد مسافة بادئة (2 أو 4 مسافات).','أسماء الوسوم والسمات بحروف صغيرة، والقيم بين علامات تنصيص.'],'<!-- ده تعليق: مش هيظهر -->\n<p>اللي بتشوفه بس هو الفقرة دي.</p>',['التعليق في HTML بيتكتب:',['<!-- تعليق -->','// تعليق','# تعليق'],'تعليقات HTML بتبدأ بـ <!-- وتنتهي بـ -->.']],
 ['مراجعة المستوى وأخطاء المبتدئين',['أخطاء شائعة: نسيان وسم القفل، تداخل غلط، امتداد الملف خطأ، أو نسيان حفظ الملف قبل التحديث.','لو الصفحة بتظهر نص غريب بالعربي، تأكد من <meta charset="UTF-8"> وإن الملف محفوظ بترميز UTF-8.','الخطوات: اكتب، احفظ، حدّث المتصفح، شوف النتيجة، صلّح. التكرار ده هو التعلّم.','أنت دلوقتي عارف: الويب، HTML، الهيكل، الوسوم، السمات، والتعليقات. جاهز للمستوى الجاي.'],'<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head><meta charset="UTF-8"><title>مراجعة</title></head>\n<body><h1>مراجعة المستوى 1</h1><p>اتعلمت <b>الهيكل</b> و<i>الوسوم</i>.</p></body>\n</html>',['لو الحروف العربي بتظهر بشكل غريب، أول حاجة تتأكد منها؟',['meta charset UTF-8','لون الخط','حجم الصورة'],'الترميز UTF-8 بيحل مشكلة الحروف.']]
@@ -11578,7 +11616,8 @@ c.lvl('الصور والوسائط',[
 ['صور متجاوبة: srcset وpicture',['srcset بيدي المتصفح أحجام مختلفة يختار الأنسب لشاشة الجهاز.','<picture> مع <source> بيختار صيغة (WebP) أو صورة مختلفة حسب الشاشة، وفيه img احتياطي.','الهدف: موبايل ياخد صورة صغيرة، وشاشة كبيرة صورة أكبر.','دايماً حط img جوه picture.'],'<picture>\n  <source srcset="img.webp" type="image/webp">\n  <img src="img.jpg" alt="وصف" width="300">\n</picture>',['آخر عنصر لازم يكون جوه picture:',['img','video','div'],'img هو الاحتياطي والأساسي.']],
 ['الصوت والفيديو',['<audio controls src="a.mp3"> و<video controls src="v.mp4" width="300">. سمة controls بتظهر أزرار التحكم.','autoplay بيتحظر عادة إلا لو الفيديو muted.','وفّر أكثر من صيغة بـ <source> وtrack للترجمة.','حجم الفيديو الكبير بيبطّأ الموقع: ضغطه أو ارفعه على منصة.'],'<video controls width="260" poster="">\n  <source src="v.mp4" type="video/mp4">\n  متصفحك لا يدعم الفيديو.\n</video>',['سمة تظهر أزرار التشغيل:',['controls','autoplay','loop'],'controls.']],
 ['تضمين محتوى خارجي iframe',['<iframe src="https://..." title="وصف"> بيعرض صفحة تانية جوه صفحتك (خرائط، فيديو يوتيوب).','لازم title للوصولية. وفعّل loading="lazy".','للأمان: sandbox بيقيّد صلاحيات المحتوى المضمّن، وبعض المواقع بتمنع التضمين.','ما تضمّنش مواقع مش موثوقة: ممكن تستخدم الفريم في تصيّد.'],'<iframe title="مثال" srcdoc="<p>أنا صفحة داخل صفحة</p>" sandbox width="260" height="80"></iframe>',['sandbox في iframe بيعمل:',['يقيّد صلاحيات المحتوى','يسرّع التحميل','يكبّر الفريم'],'sandbox = تقييد.']],
-['الأيقونة (favicon) وملخص المستوى',['favicon بتظهر في تاب المتصفح: <link rel="icon" href="favicon.ico"> أو png/svg.','تنظيم الملفات: مجلد images وحدّد اسماء واضحة بحروف صغيرة وشرطة بدل المسافات.','اختبر الصور على موبايل وبنت بطيء.','عرفت: img وalt والأبعاد وfigure وpicture وaudio وvideo وiframe.'],'<head>\n  <link rel="icon" href="favicon.svg" type="image/svg+xml">\n</head>',['تسمية ملفات الصور الأفضل:',['my-logo.png','My Logo (1).PNG','صورة جديدة.png'],'حروف صغيرة وشرطة وبدون مسافات.']]
+['الأيقونة (favicon) وملخص المستوى',['favicon بتظهر في تاب المتصفح: <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico"> أو png/svg.','تنظيم الملفات: مجلد images وحدّد اسماء واضحة بحروف صغيرة وشرطة بدل المسافات.','اختبر الصور على موبايل وبنت بطيء.','عرفت: img وalt والأبعاد وfigure وpicture وaudio وvideo وiframe.'],'<head>\n  <link rel="icon" href="favicon.svg" type="image/svg+xml">\n</head>',['تسمية ملفات الصور الأفضل:',['my-logo.png','My Logo (1).PNG','صورة جديدة.png'],'حروف صغيرة وشرطة وبدون مسافات.']]
 ],[
 ['السمة اللازمة لمسار الصورة:',['src','alt','href'],'src.'],
 ['alt="" للصورة:',['الزخرفية فقط','الأساسية','أي صورة'],'زخرفية.'],
@@ -13097,6 +13136,10 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
     '  <input id="vnFile" type="file" accept="audio/*,.mp3,.m4a,.ogg,.oga,.opus,.wav,.aac,.amr,.webm" class="hidden">',
     '</label>',
     '<p id="vnPrivacy" class="text-[11px] text-gray-400 mt-2"></p>',
+    '<div id="vnRecWrap" class="mt-3 flex items-center gap-3 flex-wrap">',
+    '  <button id="vnRec" type="button" class="flex items-center gap-2 bg-gray-800/80 border border-cyan-500/30 text-cyan-300 font-bold px-4 py-2 rounded-xl text-sm"><i data-lucide="mic" class="w-4 h-4"></i><span id="vnRecLbl"></span></button>',
+    '  <span id="vnRecTime" class="text-xs text-gray-400"></span>',
+    '</div>',
     '<div id="vnProg" class="hidden mt-3">',
     '  <div id="vnProgTxt" class="text-xs text-gray-300 mb-1"></div>',
     '  <div class="h-2 bg-gray-800 rounded-full overflow-hidden"><div id="vnBar" class="h-full bg-cyan-400" style="width:0%;transition:width .3s"></div></div>',
@@ -13126,6 +13169,7 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
     $('vnPrivacy').textContent = x.privacy;
     $('vnRevTxt').textContent = x.review;
     $('vnGo').textContent = x.analyze;
+    applyRecText();
     if (state.result) render();
     if (state.statusKey) setStatus(x[state.statusKey] || '', state.statusBad);
   }
@@ -13307,9 +13351,7 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
   }
 
   /* ---------- ربط الأحداث ---------- */
-  var input = $('vnFile');
-  if (input) input.addEventListener('change', function (e) {
-    var f = e.target.files && e.target.files[0];
+  function runTranscribe(f) {
     if (!f) return;
     state.model = '';
     transcribe(f).then(function (j) {
@@ -13322,6 +13364,13 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
       $('vnText').value = tr;
       analyze();
     });
+  }
+
+  var input = $('vnFile');
+  if (input) input.addEventListener('change', function (e) {
+    var f = e.target.files && e.target.files[0];
+    if (!f) return;
+    runTranscribe(f);
   });
   if ($('vnGo')) $('vnGo').addEventListener('click', analyze);
   ['dragover', 'drop'].forEach(function (n) {
@@ -13332,21 +13381,71 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
       if (n !== 'drop') return;
       var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
       if (!f) return;
-      state.model = '';
-      transcribe(f).then(function (j) {
-        if (!j) return;
-        state.model = j.model ? String(j.model) : '';
-        var tr = (j.transcript || '').trim();
-        if (!tr) { setStatus(t().empty, true); openReview(''); return; }
-        $('vnReview').classList.remove('hidden');
-        $('vnText').value = tr;
-        analyze();
-      });
+      runTranscribe(f);
     });
   });
 
+
+  /* ---------- تسجيل صوتي مباشر من الميكروفون ---------- */
+  var rec = { mr: null, chunks: [], stream: null, t0: 0, timer: null };
+  function recText() {
+    return lg() === 'ar'
+      ? { start: 'سجّل بصوتك', stop: 'إيقاف التسجيل', denied: 'محتاج إذن الميكروفون عشان تسجّل. من إعدادات المتصفح اسمح للموقع بالوصول للميكروفون.', nosupport: 'التسجيل مش متاح على المتصفح ده — ارفع ملف صوتي بدله.', rec: 'بيتسجل… ', short: 'التسجيل قصير جداً، جرّب تاني.' }
+      : { start: 'Record your voice', stop: 'Stop recording', denied: 'I need microphone permission to record. Allow microphone access for this site in your browser settings.', nosupport: 'Recording is not available in this browser — upload an audio file instead.', rec: 'Recording… ', short: 'That recording is too short, try again.' };
+  }
+  function applyRecText() {
+    var r = recText();
+    if ($('vnRecLbl')) $('vnRecLbl').textContent = rec.mr ? r.stop : r.start;
+    if ($('vnRec')) $('vnRec').className = rec.mr
+      ? 'flex items-center gap-2 bg-red-600/90 text-white font-bold px-4 py-2 rounded-xl text-sm'
+      : 'flex items-center gap-2 bg-gray-800/80 border border-cyan-500/30 text-cyan-300 font-bold px-4 py-2 rounded-xl text-sm';
+  }
+  function pickMime() {
+    var c = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus', 'audio/ogg'];
+    for (var i = 0; i < c.length; i++) { try { if (window.MediaRecorder && MediaRecorder.isTypeSupported(c[i])) return c[i]; } catch (e) {} }
+    return '';
+  }
+  async function toggleRec() {
+    var r = recText();
+    if (rec.mr) { try { rec.mr.stop(); } catch (e) {} return; }
+    if (!navigator.mediaDevices || !window.MediaRecorder) { setStatus(r.nosupport, true); return; }
+    var stream;
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+    catch (e) { setStatus(r.denied, true); return; }
+    var mime = pickMime(), mr;
+    try { mr = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream); }
+    catch (e) { setStatus(r.nosupport, true); stream.getTracks().forEach(function (t) { t.stop(); }); return; }
+    rec.stream = stream; rec.mr = mr; rec.chunks = []; rec.t0 = Date.now();
+    mr.ondataavailable = function (e) { if (e.data && e.data.size) rec.chunks.push(e.data); };
+    mr.onstop = function () {
+      var ms = Date.now() - rec.t0;
+      try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+      if (rec.timer) { clearInterval(rec.timer); rec.timer = null; }
+      rec.mr = null;
+      if ($('vnRecTime')) $('vnRecTime').textContent = '';
+      applyRecText();
+      if (ms < 1200 || !rec.chunks.length) { setStatus(r.short, true); return; }
+      var type = (mr.mimeType || mime || 'audio/webm').split(';')[0];
+      var ext = type.indexOf('mp4') >= 0 ? 'm4a' : type.indexOf('ogg') >= 0 ? 'ogg' : 'webm';
+      var blob = new Blob(rec.chunks, { type: type });
+      var f = new File([blob], 'recording.' + ext, { type: type });
+      runTranscribe(f);
+    };
+    mr.start();
+    setStatus('');
+    applyRecText();
+    if ($('vnRecTime')) {
+      rec.timer = setInterval(function () {
+        var s2 = Math.floor((Date.now() - rec.t0) / 1000);
+        $('vnRecTime').textContent = r.rec + String(Math.floor(s2 / 60)).padStart(2, '0') + ':' + String(s2 % 60).padStart(2, '0');
+      }, 250);
+    }
+  }
+  if ($('vnRec')) $('vnRec').addEventListener('click', toggleRec);
+  applyRecText();
+
   applyLang();
-  window.__vn = { analyze: analyze, render: render, state: state };
+  window.__vn = { analyze: analyze, render: render, state: state, handleFile: runTranscribe, toggleRec: toggleRec };
 })();
 
 </script>
