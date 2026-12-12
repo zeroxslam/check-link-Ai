@@ -12966,20 +12966,28 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
     dbg('start');
     if (!('caches' in window)) { dbg('no-caches'); return; }
     caches.open('vn-share-v1').then(function (c) {
-      return Promise.all([c.match('/__vn_shared_audio'), c.match('/__vn_shared_name')]).then(function (r) {
-        var res = r[0];
-        dbg('cache:' + (res ? 'hit' : 'miss'));
+      var KEYS = [location.origin + '/__vn_shared_audio', '/__vn_shared_audio',
+                  location.origin + '/check-link-Ai/__vn_shared_audio', '/check-link-Ai/__vn_shared_audio'];
+      function findFirst(i) {
+        if (i >= KEYS.length) return Promise.resolve(null);
+        return c.match(KEYS[i]).then(function (r) { return r ? { res: r, key: KEYS[i] } : findFirst(i + 1); });
+      }
+      return findFirst(0).then(function (hit) {
+        var res = hit && hit.res;
+        dbg('cache:' + (res ? 'hit@' + hit.key : 'miss'));
         if (!res) return;
-        var nameRes = r[1];
+        var nk = hit.key.replace('_audio', '_name');
+        return c.match(nk).then(function (nameRes) {
         return (nameRes ? nameRes.text() : Promise.resolve('shared-voice')).then(function (name) {
           return res.blob().then(function (b) {
-            c.delete('/__vn_shared_audio');
-            c.delete('/__vn_shared_name');
+            c.delete(hit.key);
+            c.delete(nk);
             var f = new File([b], name || 'shared-voice', { type: b.type || 'audio/ogg' });
             dbg('file:' + f.size + ':' + f.type);
             afterCard(function (v) { dbg('calling'); v.handleFile(f); });
             try { history.replaceState({}, '', location.pathname); } catch (e) {}
           });
+        });
         });
       });
     }).catch(function (e) { dbg('err:' + (e && e.message)); });
