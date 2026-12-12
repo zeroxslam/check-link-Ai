@@ -11514,45 +11514,7 @@ c.lvl('كيف يعمل الويب وأول صفحة',[
 ['العميل والسيرفر: إيه اللي بيحصل لما تفتح موقع',['المتصفح (العميل) بيبعت طلب للسيرفر: «ادّيني صفحة كذا».','السيرفر بيرد بملفات: HTML وCSS وJavaScript وصور. المتصفح بيقرا HTML ويرسم الصفحة.','الطلب والرد بيتم بقواعد اسمها HTTP، ونسخته المشفرة HTTPS. أكواد الرد المشهورة: 200 تمام، 404 الصفحة مش موجودة، 500 خطأ في السيرفر.'],null,['الكود 404 معناه:',['الصفحة مش موجودة','السيرفر وقع','تم بنجاح'],'404 = Not Found.']],
 ['HTML وCSS وJavaScript: كل واحد بيعمل إيه',['HTML: الهيكل والمحتوى (عنوان، فقرة، صورة، رابط).','CSS: الشكل (الألوان، الخطوط، الأماكن).','JavaScript: السلوك (لما تضغط زرار يحصل حاجة).','تخيّل بيت: HTML الحيطان، CSS الدهان والديكور، JavaScript الكهربا والأجهزة.'],null,['مين المسؤول عن ألوان الصفحة؟',['CSS','HTML','HTTP'],'CSS للشكل.']],
 ['الأدوات: محرر الكود والمتصفح',['هتحتاج محرر نصوص للكود. الأفضل VS Code (مجاني). Notepad بيشتغل كمان بس مش مريح.','اكتب الكود في ملف امتداده .html (مثلاً index.html). تأكد إن امتداد الملف مش .html.txt: فعّل إظهار الامتدادات في ويندوز.','افتح الملف في المتصفح بالدبل كليك، أو استخدم إضافة Live Server في VS Code عشان الصفحة تتحدّث لوحدها مع كل حفظ.','ملفات الموقع كلها تتحط في مجلد واحد اسمه مثلاً my-site.'],null,['امتداد ملف صفحة الويب لازم يكون:',['.html','.txt','.doc'],'الملف لازم يتسمى باسم.html.']],
-['أول صفحة ليك',['كل صفحة بتبدأ بـ <!DOCTYPE html> عشان المتصفح يعرف إنها HTML الحديث.','العنصر <html> بيحتوي كل حاجة. جواه <head> للمعلومات و<body> للمحتوى المرئي.','<title> جوه head هو اسم التاب في المتصفح.','جرّب: غيّر النص واضغط تشغيل.'],'<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>\n  <meta charset="UTF-8">\n  <title>صفحتي الأولى</title>\n</head>\n<body>\n  <h1>أهلاً بالعالم</h1>\n  <p>دي أول صفحة ويب أعملها.</p>\n<script id="vnShareGlue">
-(function () {
-  try { if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { scope: './' }); } catch (e) {}
-  function afterCard(fn) {
-    var n = 0;
-    var iv = setInterval(function () {
-      if (window.__vn && window.__vn.handleFile) { clearInterval(iv); fn(window.__vn); }
-      else if (++n > 200) { clearInterval(iv); }
-    }, 100);
-  }
-  function takeShared() {
-    if (!('caches' in window)) return;
-    caches.open('vn-share-v1').then(function (c) {
-      return Promise.all([c.match('/__vn_shared_audio'), c.match('/__vn_shared_name')]).then(function (r) {
-        var res = r[0];
-        if (!res) return;
-        var nameRes = r[1];
-        return (nameRes ? nameRes.text() : Promise.resolve('shared-voice')).then(function (name) {
-          return res.blob().then(function (b) {
-            c.delete('/__vn_shared_audio');
-            c.delete('/__vn_shared_name');
-            var f = new File([b], name || 'shared-voice', { type: b.type || 'audio/ogg' });
-            afterCard(function (v) { v.handleFile(f); });
-            try { history.replaceState({}, '', location.pathname); } catch (e) {}
-          });
-        });
-      });
-    }).catch(function () {});
-  }
-  if (new URLSearchParams(location.search).get('shared') === '1') takeShared();
-  try {
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.addEventListener('message', function (e) { if (e.data && e.data.vnShared) takeShared(); });
-    }
-  } catch (e) {}
-})();
-</script>
-
-</body>\n</html>',['فين بيظهر محتوى الصفحة المرئي؟',['جوه <body>','جوه <head>','جوه <title>'],'body فيه المحتوى المرئي وhead فيه معلومات.']],
+['أول صفحة ليك',['كل صفحة بتبدأ بـ <!DOCTYPE html> عشان المتصفح يعرف إنها HTML الحديث.','العنصر <html> بيحتوي كل حاجة. جواه <head> للمعلومات و<body> للمحتوى المرئي.','<title> جوه head هو اسم التاب في المتصفح.','جرّب: غيّر النص واضغط تشغيل.'],'<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>\n  <meta charset="UTF-8">\n  <title>صفحتي الأولى</title>\n</head>\n<body>\n  <h1>أهلاً بالعالم</h1>\n  <p>دي أول صفحة ويب أعملها.</p>\n</body>\n</html>',['فين بيظهر محتوى الصفحة المرئي؟',['جوه <body>','جوه <head>','جوه <title>'],'body فيه المحتوى المرئي وhead فيه معلومات.']],
 ['الوسوم والعناصر والسمات',['الوسم بيتكتب بين < و>. معظم العناصر ليها وسم فتح ووسم قفل فيه /: <p>نص</p>.','بعض العناصر فاضية ومفيهاش وسم قفل زي <br> و<img> و<hr>.','السمة (attribute) بتضيف معلومة للوسم: <a href="page.html">. الشكل: اسم="قيمة".','الوسوم ممكن تتداخل بشرط تتقفل بالترتيب العكسي: <b><i>نص</i></b>.'],'<p>فقرة فيها <b>عريض و<i>مائل</i></b> والسمة title تظهر لما تقف بالماوس: <span title="مرحباً">اقف هنا</span></p>',['أنهي وسم فاضي (من غير قفل)؟',['<br>','<p>','<h1>'],'br و img وhr عناصر فاضية.']],
 ['التعليقات وإظهار المصدر وتنسيق الكود',['التعليق بيتكتب <!-- كده --> والمتصفح بيتجاهله. استخدمه لملاحظاتك.','في المتصفح اضغط Ctrl+U تشوف كود أي صفحة (View Source) وتتعلم منه. وF12 بتفتح أدوات المطور.','رتّب كودك: كل عنصر داخل عنصر ياخد مسافة بادئة (2 أو 4 مسافات).','أسماء الوسوم والسمات بحروف صغيرة، والقيم بين علامات تنصيص.'],'<!-- ده تعليق: مش هيظهر -->\n<p>اللي بتشوفه بس هو الفقرة دي.</p>',['التعليق في HTML بيتكتب:',['<!-- تعليق -->','// تعليق','# تعليق'],'تعليقات HTML بتبدأ بـ <!-- وتنتهي بـ -->.']],
 ['مراجعة المستوى وأخطاء المبتدئين',['أخطاء شائعة: نسيان وسم القفل، تداخل غلط، امتداد الملف خطأ، أو نسيان حفظ الملف قبل التحديث.','لو الصفحة بتظهر نص غريب بالعربي، تأكد من <meta charset="UTF-8"> وإن الملف محفوظ بترميز UTF-8.','الخطوات: اكتب، احفظ، حدّث المتصفح، شوف النتيجة، صلّح. التكرار ده هو التعلّم.','أنت دلوقتي عارف: الويب، HTML، الهيكل، الوسوم، السمات، والتعليقات. جاهز للمستوى الجاي.'],'<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head><meta charset="UTF-8"><title>مراجعة</title></head>\n<body><h1>مراجعة المستوى 1</h1><p>اتعلمت <b>الهيكل</b> و<i>الوسوم</i>.</p></body>\n</html>',['لو الحروف العربي بتظهر بشكل غريب، أول حاجة تتأكد منها؟',['meta charset UTF-8','لون الخط','حجم الصورة'],'الترميز UTF-8 بيحل مشكلة الحروف.']]
@@ -12989,6 +12951,44 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
 })();
 
 </script>
+<script id="vnShareGlue">
+(function () {
+  try { if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { scope: './' }); } catch (e) {}
+  function afterCard(fn) {
+    var n = 0;
+    var iv = setInterval(function () {
+      if (window.__vn && window.__vn.handleFile) { clearInterval(iv); fn(window.__vn); }
+      else if (++n > 200) { clearInterval(iv); }
+    }, 100);
+  }
+  function takeShared() {
+    if (!('caches' in window)) return;
+    caches.open('vn-share-v1').then(function (c) {
+      return Promise.all([c.match('/__vn_shared_audio'), c.match('/__vn_shared_name')]).then(function (r) {
+        var res = r[0];
+        if (!res) return;
+        var nameRes = r[1];
+        return (nameRes ? nameRes.text() : Promise.resolve('shared-voice')).then(function (name) {
+          return res.blob().then(function (b) {
+            c.delete('/__vn_shared_audio');
+            c.delete('/__vn_shared_name');
+            var f = new File([b], name || 'shared-voice', { type: b.type || 'audio/ogg' });
+            afterCard(function (v) { v.handleFile(f); });
+            try { history.replaceState({}, '', location.pathname); } catch (e) {}
+          });
+        });
+      });
+    }).catch(function () {});
+  }
+  if (new URLSearchParams(location.search).get('shared') === '1') takeShared();
+  try {
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.addEventListener('message', function (e) { if (e.data && e.data.vnShared) takeShared(); });
+    }
+  } catch (e) {}
+})();
+</script>
+
 
 <script id="voiceNoteCardScript">
 /* ============================================================================
