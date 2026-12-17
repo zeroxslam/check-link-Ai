@@ -2453,6 +2453,11 @@ main [class*="opacity-"][class*="text-"] { opacity: 1 !important; }
    viewport edges, plus the 16px inset. */
 .hero{ box-sizing:border-box !important; width:auto !important; max-width:none !important; border-radius:28px !important; }
 </style>
+<style id="clWatchAlign">
+/* The "مواقع مقلدة" card sits on the same line as the hero card: same full-page width,
+   same 16px inset on each side, same corner radius. Nothing else about it changes. */
+#clWatch{ border-radius:28px !important; }
+</style>
 </head>
 <body class="min-h-screen flex flex-col justify-between">
 
@@ -14439,6 +14444,14 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
     h.style.maxWidth = 'none';
     h.style.marginLeft = (16 - left) + 'px';
     h.style.marginRight = (16 - (vw - right)) + 'px';
+    /* the lookalike card sits on the same line as the hero card */
+    var sec = document.getElementById('clWatch');
+    if(sec){
+      sec.style.width = 'auto';
+      sec.style.maxWidth = 'none';
+      sec.style.marginLeft = (16 - left) + 'px';
+      sec.style.marginRight = (16 - (vw - right)) + 'px';
+    }
   }
   bleed();
   window.addEventListener('resize', bleed);
