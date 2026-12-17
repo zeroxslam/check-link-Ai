@@ -14106,6 +14106,7 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
         var order=["registry","records","hosting","nameservers","certificate","reverse","names"];
         all.sort(function(x,y){ return order.indexOf(x.g)-order.indexOf(y.g); });
         box.innerHTML='<div class="clw-lk-head"><b>'+esc(host)+'</b></div><div class="clw-deep">'+rowsHTML(all)+emailBlock(emailsInRows(all))+'</div>';
+        try{ clWorkerFill(host, all, box); }catch(e){}
       })
       .catch(function(){
         box.innerHTML='<div class="clw-lk-head"><b>'+esc(host)+'</b></div><div class="clw-empty"><b>'+esc((LOOK_MISS[S.lang]||LOOK_MISS.en).lookup_failed)+'</b></div>';
@@ -14427,6 +14428,113 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
   }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", start);
   else start();
+  /* ===== Worker routes wired into the lookup box + email block (added 2026-12-18) ===== */
+  var CLW8 = {
+    ar: { busy:'بنسأل المصادر…', fail:'غير متاح دلوقتي', provider:'مزوّد البريد', spf:'SPF', dmarc:'DMARC', role:'إيميل وظيفي', disp:'إيميل مؤقت', grav:'Gravatar', noGrav:'مفيش حساب', validUntil:'صالحة لحد', yes:'منشور', no:'مش منشور', na:'مش متاح' },
+    en: { busy:'asking the sources…', fail:'unavailable right now', provider:'Mail provider', spf:'SPF', dmarc:'DMARC', role:'Role address', disp:'Disposable address', grav:'Gravatar', noGrav:'no profile', validUntil:'valid until', yes:'published', no:'not published', na:'not available' },
+    de: { busy:'Quellen werden gefragt…', fail:'derzeit nicht verfügbar', provider:'Mail-Anbieter', spf:'SPF', dmarc:'DMARC', role:'Funktionsadresse', disp:'Wegwerfadresse', grav:'Gravatar', noGrav:'kein Profil', validUntil:'gültig bis', yes:'veröffentlicht', no:'nicht veröffentlicht', na:'nicht verfügbar' },
+    it: { busy:'sto chiedendo alle fonti…', fail:'non disponibile ora', provider:'Provider di posta', spf:'SPF', dmarc:'DMARC', role:'Indirizzo di ruolo', disp:'Indirizzo usa e getta', grav:'Gravatar', noGrav:'nessun profilo', validUntil:'valido fino al', yes:'pubblicato', no:'non pubblicato', na:'non disponibile' },
+    es: { busy:'consultando las fuentes…', fail:'no disponible ahora', provider:'Proveedor de correo', spf:'SPF', dmarc:'DMARC', role:'Dirección de rol', disp:'Dirección desechable', grav:'Gravatar', noGrav:'sin perfil', validUntil:'válido hasta', yes:'publicado', no:'no publicado', na:'no disponible' },
+    fr: { busy:'interrogation des sources…', fail:'indisponible pour le moment', provider:'Fournisseur de messagerie', spf:'SPF', dmarc:'DMARC', role:'Adresse de rôle', disp:'Adresse jetable', grav:'Gravatar', noGrav:'aucun profil', validUntil:'valable jusqu\'au', yes:'publié', no:'non publié', na:'indisponible' },
+    zh: { busy:'正在询问数据源…', fail:'暂时无法获取', provider:'邮件服务商', spf:'SPF', dmarc:'DMARC', role:'角色邮箱', disp:'一次性邮箱', grav:'Gravatar', noGrav:'没有资料', validUntil:'有效期至', yes:'已发布', no:'未发布', na:'不可用' },
+    hi: { busy:'स्रोतों से पूछ रहे हैं…', fail:'अभी उपलब्ध नहीं', provider:'मेल प्रदाता', spf:'SPF', dmarc:'DMARC', role:'भूमिका ईमेल', disp:'अस्थायी ईमेल', grav:'Gravatar', noGrav:'कोई प्रोफ़ाइल नहीं', validUntil:'इस तारीख तक मान्य', yes:'प्रकाशित', no:'प्रकाशित नहीं', na:'उपलब्ध नहीं' }
+  };
+  function clwT(){ return CLW8[S.lang] || CLW8.en; }
+  function clwPost(payload, ms){
+    return new Promise(function(resolve){
+      var done=false, ctl=null, timer=null;
+      try{ if(typeof AbortController!=='undefined') ctl=new AbortController(); }catch(e){}
+      timer=setTimeout(function(){ if(done) return; done=true; try{ if(ctl) ctl.abort(); }catch(e){} resolve({ok:false,error:'timeout'}); }, ms||9000);
+      var opts={method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)};
+      if(ctl) opts.signal=ctl.signal;
+      fetch('https://flat-lake-493c.elmarakbyeyad.workers.dev', opts).then(function(r){ return r.json(); }).then(function(d){
+        if(done) return; done=true; clearTimeout(timer); resolve(d||{ok:false,error:'empty'});
+      }).catch(function(){ if(done) return; done=true; clearTimeout(timer); resolve({ok:false,error:'network'}); });
+    });
+  }
+  function clwDate(v){ var m=String(v||'').match(/^(\d{4})-(\d{2})-(\d{2})/); return m? m[1]+'-'+m[2]+'-'+m[3] : ''; }
+
+  function clWorkerFill(host, rows, box){
+    var T=clwT(), map={}, i;
+    for(i=0;i<rows.length;i++){ if(rows[i].k==='security_txt'||rows[i].k==='cert_issuer'||rows[i].k==='web_history') map[rows[i].k]=rows[i]; }
+    var any=false;
+    for(var k in map){ map[k].miss=null; map[k].v='…'; map[k].s=''; any=true; }
+    if(!any) return;
+    function paint(){ try{ box.innerHTML='<div class="clw-lk-head"><b>'+esc(host)+'</b></div><div class="clw-deep">'+rowsHTML(rows)+emailBlock(emailsInRows(rows))+'</div>'; }catch(e){} }
+    paint();
+    Promise.all([
+      clwPost({action:'securitytxt', domain:host}, 9000),
+      clwPost({action:'cert', host:host}, 9000),
+      clwPost({action:'webhistory', domain:host}, 9000)
+    ]).then(function(res){
+      var sec=res[0], cert=res[1], hist=res[2];
+      if(map.security_txt){
+        if(sec && sec.ok && sec.found && sec.fields && sec.fields.contact && sec.fields.contact.length){
+          map.security_txt.v=sec.fields.contact.slice(0,2).map(function(c){ return String(c).replace(/^mailto:/i,''); }).join(' · ');
+          map.security_txt.s=sec.url||'';
+        } else if(sec && sec.ok===false){ map.security_txt.miss='lookup_failed'; }
+        else { map.security_txt.miss='not_published_by_domain'; }
+      }
+      if(map.cert_issuer){
+        if(cert && cert.ok && cert.found){
+          map.cert_issuer.v=(cert.issuer||'') + (cert.validTo ? ' · '+T.validUntil+' '+clwDate(cert.validTo) : '');
+          map.cert_issuer.s='';
+        } else if(cert && cert.ok===false){ map.cert_issuer.miss='lookup_failed'; }
+        else { map.cert_issuer.miss='none_found'; }
+      }
+      if(map.web_history){
+        if(hist && hist.ok && hist.found){
+          map.web_history.v=clwDate(hist.firstCapture);
+          map.web_history.s=hist.archiveUrl||'';
+        } else if(hist && hist.ok===false){ map.web_history.miss='lookup_failed'; }
+        else { map.web_history.miss='none_found'; }
+      }
+      paint();
+    }).catch(function(){
+      for(var k2 in map){ map[k2].miss='lookup_failed'; }
+      paint();
+    });
+  }
+
+  function clEmailIntel(email){
+    var T=clwT();
+    var box=null, all=document.querySelectorAll('.clw-ei'), i;
+    for(i=0;i<all.length;i++){ if(all[i].getAttribute('data-ei')===email) box=all[i]; }
+    if(!box) return;
+    var out=box.querySelector('.clw-ei-out'), note=box.querySelector('.clw-ei-note');
+    if(note) note.textContent=T.busy;
+    if(out) out.innerHTML='<div class="clw-ei-note">'+esc(T.busy)+'</div>';
+    clwPost({action:'emailintel', email:email}, 12000).then(function(d){
+      if(!d || d.ok===false){
+        if(note) note.textContent='';
+        if(out) out.innerHTML='<div class="clw-ei-note">'+esc(T.fail)+'</div>';
+        return;
+      }
+      if(note) note.textContent='';
+      var dn=d.dns||{}, lines=[];
+      function line(label,val){ lines.push('<div class="clw-drow"><span class="k">'+esc(label)+'</span><span class="v">'+esc(val)+'</span></div>'); }
+      var prov=dn.mailProvider || ((dn.mx&&dn.mx[0])?dn.mx[0].host:'');
+      line(T.provider, prov || (dn.acceptsMail===false?T.no:T.na));
+      line(T.spf, dn.spfOk?T.yes:T.no);
+      line(T.dmarc, dn.dmarcOk ? (T.yes + (dn.dmarcPolicy?' ('+dn.dmarcPolicy+')':'')) : T.no);
+      line(T.role, d.roleAccount?T.yes:T.no);
+      line(T.disp, d.disposable?T.yes:T.no);
+      line(T.grav, (d.gravatar&&d.gravatar.found) ? (d.gravatar.displayName||T.yes) : T.noGrav);
+      if(out) out.innerHTML='<div class="clw-deep">'+lines.join('')+'</div>';
+    });
+  }
+
+  document.addEventListener('click', function(ev){
+    var t=ev.target;
+    var btn = t && t.closest ? t.closest('[data-ei-btn]') : null;
+    if(!btn) return;
+    var holder = btn.closest('.clw-ei');
+    if(!holder) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    clEmailIntel(holder.getAttribute('data-ei'));
+  }, true);
+
   window.CLW={state:S, render:renderAll, openReport:openReport, filtered:filtered, lookup:lookup, cleanHost:cleanHost, emailIntel:runEmailIntel, sha256Hex:sha256Hex};
 })();
 </script>
