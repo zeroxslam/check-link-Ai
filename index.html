@@ -2455,7 +2455,7 @@ main [class*="opacity-"][class*="text-"] { opacity: 1 !important; }
 </style>
 <style id="clWatchAlign">
 /* The "مواقع مقلدة" card sits on the same line as the hero card: same full-page width,
-   same 32px inset on each side, same corner radius. Nothing else about it changes. */
+   same 16px inset on each side, same corner radius. Nothing else about it changes. */
 #clWatch{ border-radius:28px !important; }
 </style>
 </head>
@@ -14430,14 +14430,14 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
   else start();
   /* ===== Worker routes wired into the lookup box + email block (added 2026-12-18) ===== */
   var CLW8 = {
-    ar: { busy:'بنسأل المصادر…', fail:'غير متاح دلوقتي', provider:'مزوّد البريد', spf:'SPF', dmarc:'DMARC', role:'إيميل وظيفي', disp:'إيميل مؤقت', grav:'Gravatar', noGrav:'مفيش حساب', validUntil:'صالحة لحد', yes:'منشور', no:'مش منشور', na:'مش متاح' },
-    en: { busy:'asking the sources…', fail:'unavailable right now', provider:'Mail provider', spf:'SPF', dmarc:'DMARC', role:'Role address', disp:'Disposable address', grav:'Gravatar', noGrav:'no profile', validUntil:'valid until', yes:'published', no:'not published', na:'not available' },
-    de: { busy:'Quellen werden gefragt…', fail:'derzeit nicht verfügbar', provider:'Mail-Anbieter', spf:'SPF', dmarc:'DMARC', role:'Funktionsadresse', disp:'Wegwerfadresse', grav:'Gravatar', noGrav:'kein Profil', validUntil:'gültig bis', yes:'veröffentlicht', no:'nicht veröffentlicht', na:'nicht verfügbar' },
-    it: { busy:'sto chiedendo alle fonti…', fail:'non disponibile ora', provider:'Provider di posta', spf:'SPF', dmarc:'DMARC', role:'Indirizzo di ruolo', disp:'Indirizzo usa e getta', grav:'Gravatar', noGrav:'nessun profilo', validUntil:'valido fino al', yes:'pubblicato', no:'non pubblicato', na:'non disponibile' },
-    es: { busy:'consultando las fuentes…', fail:'no disponible ahora', provider:'Proveedor de correo', spf:'SPF', dmarc:'DMARC', role:'Dirección de rol', disp:'Dirección desechable', grav:'Gravatar', noGrav:'sin perfil', validUntil:'válido hasta', yes:'publicado', no:'no publicado', na:'no disponible' },
-    fr: { busy:'interrogation des sources…', fail:'indisponible pour le moment', provider:'Fournisseur de messagerie', spf:'SPF', dmarc:'DMARC', role:'Adresse de rôle', disp:'Adresse jetable', grav:'Gravatar', noGrav:'aucun profil', validUntil:'valable jusqu\'au', yes:'publié', no:'non publié', na:'indisponible' },
-    zh: { busy:'正在询问数据源…', fail:'暂时无法获取', provider:'邮件服务商', spf:'SPF', dmarc:'DMARC', role:'角色邮箱', disp:'一次性邮箱', grav:'Gravatar', noGrav:'没有资料', validUntil:'有效期至', yes:'已发布', no:'未发布', na:'不可用' },
-    hi: { busy:'स्रोतों से पूछ रहे हैं…', fail:'अभी उपलब्ध नहीं', provider:'मेल प्रदाता', spf:'SPF', dmarc:'DMARC', role:'भूमिका ईमेल', disp:'अस्थायी ईमेल', grav:'Gravatar', noGrav:'कोई प्रोफ़ाइल नहीं', validUntil:'इस तारीख तक मान्य', yes:'प्रकाशित', no:'प्रकाशित नहीं', na:'उपलब्ध नहीं' }
+    ar: { busy:'بنسأل المصادر…', fail:'غير متاح دلوقتي', provider:'مزوّد البريد', spf:'SPF', dmarc:'DMARC', role:'إيميل وظيفي', disp:'إيميل مؤقت', grav:'Gravatar', noGrav:'مفيش حساب', validUntil:'صالحة لحد', yes:'منشور', no:'مش منشور', y:'آه', n:'لأ', na:'مش متاح' },
+    en: { busy:'asking the sources…', fail:'unavailable right now', provider:'Mail provider', spf:'SPF', dmarc:'DMARC', role:'Role address', disp:'Disposable address', grav:'Gravatar', noGrav:'no profile', validUntil:'valid until', yes:'published', no:'not published', y:'yes', n:'no', na:'not available' },
+    de: { busy:'Quellen werden gefragt…', fail:'derzeit nicht verfügbar', provider:'Mail-Anbieter', spf:'SPF', dmarc:'DMARC', role:'Funktionsadresse', disp:'Wegwerfadresse', grav:'Gravatar', noGrav:'kein Profil', validUntil:'gültig bis', yes:'veröffentlicht', no:'nicht veröffentlicht', y:'ja', n:'nein', na:'nicht verfügbar' },
+    it: { busy:'sto chiedendo alle fonti…', fail:'non disponibile ora', provider:'Provider di posta', spf:'SPF', dmarc:'DMARC', role:'Indirizzo di ruolo', disp:'Indirizzo usa e getta', grav:'Gravatar', noGrav:'nessun profilo', validUntil:'valido fino al', yes:'pubblicato', no:'non pubblicato', y:'sì', n:'no', na:'non disponibile' },
+    es: { busy:'consultando las fuentes…', fail:'no disponible ahora', provider:'Proveedor de correo', spf:'SPF', dmarc:'DMARC', role:'Dirección de rol', disp:'Dirección desechable', grav:'Gravatar', noGrav:'sin perfil', validUntil:'válido hasta', yes:'publicado', no:'no publicado', y:'sí', n:'no', na:'no disponible' },
+    fr: { busy:'interrogation des sources…', fail:'indisponible pour le moment', provider:'Fournisseur de messagerie', spf:'SPF', dmarc:'DMARC', role:'Adresse de rôle', disp:'Adresse jetable', grav:'Gravatar', noGrav:'aucun profil', validUntil:'valable jusqu\'au', yes:'publié', no:'non publié', y:'oui', n:'non', na:'indisponible' },
+    zh: { busy:'正在询问数据源…', fail:'暂时无法获取', provider:'邮件服务商', spf:'SPF', dmarc:'DMARC', role:'角色邮箱', disp:'一次性邮箱', grav:'Gravatar', noGrav:'没有资料', validUntil:'有效期至', yes:'已发布', no:'未发布', y:'是', n:'否', na:'不可用' },
+    hi: { busy:'स्रोतों से पूछ रहे हैं…', fail:'अभी उपलब्ध नहीं', provider:'मेल प्रदाता', spf:'SPF', dmarc:'DMARC', role:'भूमिका ईमेल', disp:'अस्थायी ईमेल', grav:'Gravatar', noGrav:'कोई प्रोफ़ाइल नहीं', validUntil:'इस तारीख तक मान्य', yes:'प्रकाशित', no:'प्रकाशित नहीं', y:'हाँ', n:'नहीं', na:'उपलब्ध नहीं' }
   };
   function clwT(){ return CLW8[S.lang] || CLW8.en; }
   function clwPost(payload, ms){
@@ -14496,10 +14496,10 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
     });
   }
 
-  function clEmailIntel(email){
+  function clEmailIntel(email, holder){
     var T=clwT();
-    var box=null, all=document.querySelectorAll('.clw-ei'), i;
-    for(i=0;i<all.length;i++){ if(all[i].getAttribute('data-ei')===email) box=all[i]; }
+    var box=holder||null, all=document.querySelectorAll('.clw-ei'), i;
+    if(!box){ for(i=0;i<all.length;i++){ if(all[i].getAttribute('data-ei')===email) box=all[i]; } }
     if(!box) return;
     var out=box.querySelector('.clw-ei-out'), note=box.querySelector('.clw-ei-note');
     if(note) note.textContent=T.busy;
@@ -14517,9 +14517,9 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
       line(T.provider, prov || (dn.acceptsMail===false?T.no:T.na));
       line(T.spf, dn.spfOk?T.yes:T.no);
       line(T.dmarc, dn.dmarcOk ? (T.yes + (dn.dmarcPolicy?' ('+dn.dmarcPolicy+')':'')) : T.no);
-      line(T.role, d.roleAccount?T.yes:T.no);
-      line(T.disp, d.disposable?T.yes:T.no);
-      line(T.grav, (d.gravatar&&d.gravatar.found) ? (d.gravatar.displayName||T.yes) : T.noGrav);
+      line(T.role, d.roleAccount?T.y:T.n);
+      line(T.disp, d.disposable?T.y:T.n);
+      line(T.grav, (d.gravatar&&d.gravatar.found) ? (d.gravatar.displayName||T.y) : T.noGrav);
       if(out) out.innerHTML='<div class="clw-deep">'+lines.join('')+'</div>';
     });
   }
@@ -14532,7 +14532,7 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
     if(!holder) return;
     ev.preventDefault();
     ev.stopPropagation();
-    clEmailIntel(holder.getAttribute('data-ei'));
+    clEmailIntel(holder.getAttribute('data-ei'), holder);
   }, true);
 
   window.CLW={state:S, render:renderAll, openReport:openReport, filtered:filtered, lookup:lookup, cleanHost:cleanHost, emailIntel:runEmailIntel, sha256Hex:sha256Hex};
@@ -14550,15 +14550,15 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
     var vw = document.documentElement.clientWidth;
     h.style.width = 'auto';
     h.style.maxWidth = 'none';
-    h.style.marginLeft = (32 - left) + 'px';
-    h.style.marginRight = (32 - (vw - right)) + 'px';
+    h.style.marginLeft = (16 - left) + 'px';
+    h.style.marginRight = (16 - (vw - right)) + 'px';
     /* the lookalike card sits on the same line as the hero card */
     var sec = document.getElementById('clWatch');
     if(sec){
       sec.style.width = 'auto';
       sec.style.maxWidth = 'none';
-      sec.style.marginLeft = (32 - left) + 'px';
-      sec.style.marginRight = (32 - (vw - right)) + 'px';
+      sec.style.marginLeft = (16 - left) + 'px';
+      sec.style.marginRight = (16 - (vw - right)) + 'px';
     }
   }
   bleed();
