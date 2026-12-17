@@ -2455,7 +2455,7 @@ main [class*="opacity-"][class*="text-"] { opacity: 1 !important; }
 </style>
 <style id="clWatchAlign">
 /* The "مواقع مقلدة" card sits on the same line as the hero card: same full-page width,
-   same 16px inset on each side, same corner radius. Nothing else about it changes. */
+   same 32px inset on each side, same corner radius. Nothing else about it changes. */
 #clWatch{ border-radius:28px !important; }
 </style>
 </head>
@@ -14460,14 +14460,29 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
     var any=false;
     for(var k in map){ map[k].miss=null; map[k].v='…'; map[k].s=''; any=true; }
     if(!any) return;
+    try{
+      var lab={ar:'إيميلات منشورة على الموقع', en:'Emails the site publishes', de:'Von der Website veröffentlichte E-Mails', it:'Email pubblicate dal sito', es:'Correos publicados por el sitio', fr:'E-mails publiés par le site', zh:'网站公开的邮箱', hi:'साइट पर प्रकाशित ईमेल'};
+      for(var lg in lab){ if(DEEP[lg] && DEEP[lg].f && !DEEP[lg].f.published_emails) DEEP[lg].f.published_emails=lab[lg]; }
+    }catch(e){}
+    var eIdx=-1;
+    for(i=0;i<rows.length;i++){ if(rows[i].k==='security_txt') eIdx=i; }
+    var erow={g:'records', k:'published_emails', miss:null, v:'…', s:''};
+    if(eIdx>=0) rows.splice(eIdx+1,0,erow); else rows.push(erow);
     function paint(){ try{ box.innerHTML='<div class="clw-lk-head"><b>'+esc(host)+'</b></div><div class="clw-deep">'+rowsHTML(rows)+emailBlock(emailsInRows(rows))+'</div>'; }catch(e){} }
     paint();
     Promise.all([
       clwPost({action:'securitytxt', domain:host}, 9000),
       clwPost({action:'cert', host:host}, 9000),
-      clwPost({action:'webhistory', domain:host}, 9000)
+      clwPost({action:'webhistory', domain:host}, 9000),
+      clwPost({action:'domainemails', domain:host}, 9000)
     ]).then(function(res){
-      var sec=res[0], cert=res[1], hist=res[2];
+      var sec=res[0], cert=res[1], hist=res[2], dem=res[3];
+      if(erow){
+        if(dem && dem.ok && dem.count && dem.emails && dem.emails.length){
+          erow.v=dem.emails.slice(0,3).map(function(x){ return x.address + (x.source? ' ('+x.source+')' : ''); }).join(' · ');
+        } else if(dem && dem.ok===false){ erow.miss='lookup_failed'; }
+        else { erow.miss='not_published_by_domain'; }
+      }
       if(map.security_txt){
         if(sec && sec.ok && sec.found && sec.fields && sec.fields.contact && sec.fields.contact.length){
           map.security_txt.v=sec.fields.contact.slice(0,2).map(function(c){ return String(c).replace(/^mailto:/i,''); }).join(' · ');
@@ -14550,15 +14565,15 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
     var vw = document.documentElement.clientWidth;
     h.style.width = 'auto';
     h.style.maxWidth = 'none';
-    h.style.marginLeft = (16 - left) + 'px';
-    h.style.marginRight = (16 - (vw - right)) + 'px';
+    h.style.marginLeft = (32 - left) + 'px';
+    h.style.marginRight = (32 - (vw - right)) + 'px';
     /* the lookalike card sits on the same line as the hero card */
     var sec = document.getElementById('clWatch');
     if(sec){
       sec.style.width = 'auto';
       sec.style.maxWidth = 'none';
-      sec.style.marginLeft = (16 - left) + 'px';
-      sec.style.marginRight = (16 - (vw - right)) + 'px';
+      sec.style.marginLeft = (32 - left) + 'px';
+      sec.style.marginRight = (32 - (vw - right)) + 'px';
     }
   }
   bleed();
