@@ -2612,6 +2612,24 @@ document.addEventListener('ended',function(e){if(e.target&&e.target.tagName==='V
         </div>
       </div>
 
+      <!-- Domain intel from the Worker (added 2026-12-18): only fills after a scan -->
+      <div id="clIntelCard" class="glass-card p-6 sm:p-7 rounded-3xl hidden">
+        <div class="flex items-start justify-between gap-4 flex-wrap">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background:rgba(59,130,246,.14)">
+              <i data-lucide="radar" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 id="clIntelTitle" class="text-lg font-black"></h3>
+              <p id="clIntelSub" class="text-xs text-gray-400 mt-0.5"></p>
+            </div>
+          </div>
+          <button id="clIntelRetry" type="button" class="hidden text-xs font-bold px-3 py-1.5 rounded-lg" style="background:rgba(255,255,255,.06);border:1px solid var(--line)"></button>
+        </div>
+        <div id="clIntelBody" class="mt-4"></div>
+        <p id="clIntelFoot" class="text-[11px] text-gray-500 mt-3 leading-relaxed"></p>
+      </div>
+
       <!-- 2. Antivirus & Malware Engine -->
       <div id="antivirusContainerCard" class="glass-card p-6 sm:p-7 rounded-3xl border border-red-500/20">
         <div class="flex items-center gap-3 mb-4">
@@ -14484,6 +14502,318 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
   });
   window.__clDead = {lookup: lookup, cache: cache, paint: paint, settle: settle};
 })();
+</script>
+<script>
+/* CheckLink: domain intel card (Worker routes) - added 2026-12-18 */
+/* ===== Domain intel (added 2026-12-18) ==================================
+   يعرض بيانات الدومين اللي الـWorker بيرجعها، جوه نتيجة الفحص.
+   مفيش أي حاجة بتشتغل قبل فحص أو زرار. كل سطر بيفشل لوحده ويقول "غير متاح".
+   ======================================================================= */
+(function () {
+  'use strict';
+
+  var ENDPOINT = (window.__clTtsBase || 'https://flat-lake-493c.elmarakbyeyad.workers.dev');
+  var TIMEOUT_MS = 10000;
+
+  var TXT = {
+    ar: { title: 'معلومات إضافية عن الدومين', sub: 'من الأرشيف والشهادة وسجلات DNS وصفحات الموقع', loading: 'بنجيب المعلومات…', retry: 'حاول تاني', unavailable: 'غير متاح الآن', age: 'أول ظهور في أرشيف الإنترنت', noArchive: 'مفيش نسخة محفوظة في الأرشيف', cert: 'شهادة الأمان', noCert: 'مفيش شهادة متاحة', validTo: 'صالحة لحد', sec: 'security.txt', noSec: 'الموقع مش ناشر security.txt', emails: 'إيميلات منشورة', noEmails: 'مفيش إيميلات منشورة على الموقع', subs: 'ساب-دومينات معروفة', noSubs: 'مفيش ساب-دومينات معروفة', dns: 'سجلات DNS', http: 'ترويسات الحماية', present: 'موجود', absent: 'مش موجود', more: 'و {n} غيرهم', footer: 'كل سطر مكتوب جنبه مصدره. اللي مش مقدرناش نقراه بنقوله غير متاح، ومش بنخترع نتيجة.' },
+    en: { title: 'More about this domain', sub: 'From the archive, the certificate, DNS and the site\'s own pages', loading: 'Fetching the details…', retry: 'Try again', unavailable: 'Unavailable right now', age: 'First seen by the Internet Archive', noArchive: 'No archived copy found', cert: 'Security certificate', noCert: 'No certificate available', validTo: 'Valid until', sec: 'security.txt', noSec: 'The site publishes no security.txt', emails: 'Published emails', noEmails: 'No emails published on the site', subs: 'Known subdomains', noSubs: 'No known subdomains', dns: 'DNS records', http: 'Security headers', present: 'present', absent: 'missing', more: 'and {n} more', footer: 'Each line names its source. Anything we could not read is shown as unavailable, never as a clean result.' },
+    de: { title: 'Mehr über diese Domain', sub: 'Aus Archiv, Zertifikat, DNS und den Seiten der Website', loading: 'Details werden geladen…', retry: 'Erneut versuchen', unavailable: 'Derzeit nicht verfügbar', age: 'Zuerst im Internet Archive gesehen', noArchive: 'Keine archivierte Kopie gefunden', cert: 'Sicherheitszertifikat', noCert: 'Kein Zertifikat verfügbar', validTo: 'Gültig bis', sec: 'security.txt', noSec: 'Die Website veröffentlicht keine security.txt', emails: 'Veröffentlichte E-Mails', noEmails: 'Keine E-Mails auf der Website veröffentlicht', subs: 'Bekannte Subdomains', noSubs: 'Keine bekannten Subdomains', dns: 'DNS-Einträge', http: 'Sicherheits-Header', present: 'vorhanden', absent: 'fehlt', more: 'und {n} weitere', footer: 'Jede Zeile nennt ihre Quelle. Was wir nicht lesen konnten, steht als nicht verfügbar da, nie als sauberes Ergebnis.' },
+    it: { title: 'Altro su questo dominio', sub: 'Da archivio, certificato, DNS e dalle pagine del sito', loading: 'Recupero i dettagli…', retry: 'Riprova', unavailable: 'Non disponibile ora', age: 'Prima apparizione nell\'Internet Archive', noArchive: 'Nessuna copia archiviata trovata', cert: 'Certificato di sicurezza', noCert: 'Nessun certificato disponibile', validTo: 'Valido fino al', sec: 'security.txt', noSec: 'Il sito non pubblica security.txt', emails: 'Email pubblicate', noEmails: 'Nessuna email pubblicata sul sito', subs: 'Sottodomini noti', noSubs: 'Nessun sottodominio noto', dns: 'Record DNS', http: 'Header di sicurezza', present: 'presente', absent: 'assente', more: 'e altri {n}', footer: 'Ogni riga indica la sua fonte. Ciò che non siamo riusciti a leggere appare come non disponibile, mai come risultato pulito.' },
+    es: { title: 'Más sobre este dominio', sub: 'Del archivo, el certificado, el DNS y las páginas del sitio', loading: 'Obteniendo los datos…', retry: 'Intentar de nuevo', unavailable: 'No disponible ahora', age: 'Primera vez visto en Internet Archive', noArchive: 'No hay copia archivada', cert: 'Certificado de seguridad', noCert: 'No hay certificado disponible', validTo: 'Válido hasta', sec: 'security.txt', noSec: 'El sitio no publica security.txt', emails: 'Correos publicados', noEmails: 'No hay correos publicados en el sitio', subs: 'Subdominios conocidos', noSubs: 'No hay subdominios conocidos', dns: 'Registros DNS', http: 'Cabeceras de seguridad', present: 'presente', absent: 'falta', more: 'y {n} más', footer: 'Cada línea indica su fuente. Lo que no pudimos leer aparece como no disponible, nunca como un resultado limpio.' },
+    fr: { title: 'En savoir plus sur ce domaine', sub: 'Depuis l\'archive, le certificat, le DNS et les pages du site', loading: 'Récupération des informations…', retry: 'Réessayer', unavailable: 'Indisponible pour le moment', age: 'Première apparition dans Internet Archive', noArchive: 'Aucune copie archivée trouvée', cert: 'Certificat de sécurité', noCert: 'Aucun certificat disponible', validTo: 'Valable jusqu\'au', sec: 'security.txt', noSec: 'Le site ne publie pas de security.txt', emails: 'E-mails publiés', noEmails: 'Aucun e-mail publié sur le site', subs: 'Sous-domaines connus', noSubs: 'Aucun sous-domaine connu', dns: 'Enregistrements DNS', http: 'En-têtes de sécurité', present: 'présent', absent: 'absent', more: 'et {n} autres', footer: 'Chaque ligne indique sa source. Ce que nous n\'avons pas pu lire est affiché comme indisponible, jamais comme un résultat propre.' },
+    zh: { title: '关于此域名的更多信息', sub: '来自存档、证书、DNS 和网站自身页面', loading: '正在获取信息…', retry: '重试', unavailable: '暂时无法获取', age: 'Internet Archive 最早收录', noArchive: '没有找到存档副本', cert: '安全证书', noCert: '没有可用的证书', validTo: '有效期至', sec: 'security.txt', noSec: '该网站没有发布 security.txt', emails: '公开的邮箱', noEmails: '网站上没有公开的邮箱', subs: '已知子域名', noSubs: '没有已知子域名', dns: 'DNS 记录', http: '安全响应头', present: '存在', absent: '缺失', more: '另有 {n} 个', footer: '每一行都标注了来源。无法读取的内容会显示为不可用，绝不会显示成干净的结果。' },
+    hi: { title: 'इस डोमेन के बारे में और जानकारी', sub: 'आर्काइव, सर्टिफिकेट, DNS और साइट के अपने पेजों से', loading: 'जानकारी ला रहे हैं…', retry: 'फिर कोशिश करें', unavailable: 'अभी उपलब्ध नहीं', age: 'Internet Archive में पहली बार', noArchive: 'आर्काइव में कोई कॉपी नहीं मिली', cert: 'सुरक्षा सर्टिफिकेट', noCert: 'कोई सर्टिफिकेट उपलब्ध नहीं', validTo: 'इस तारीख तक मान्य', sec: 'security.txt', noSec: 'साइट कोई security.txt नहीं छापती', emails: 'सार्वजनिक ईमेल', noEmails: 'साइट पर कोई ईमेल सार्वजनिक नहीं', subs: 'ज्ञात सबडोमेन', noSubs: 'कोई ज्ञात सबडोमेन नहीं', dns: 'DNS रिकॉर्ड', http: 'सुरक्षा हेडर', present: 'मौजूद', absent: 'नहीं है', more: 'और {n} अन्य', footer: 'हर पंक्ति अपना स्रोत बताती है। जो हम नहीं पढ़ सके वह "उपलब्ध नहीं" दिखता है, कभी साफ़ नतीजे के रूप में नहीं।' }
+  };
+
+  function curLang() {
+    try { var s = document.getElementById('langSelector'); if (s && s.value) return s.value; } catch (e) {}
+    try { if (window.CL_LANG) return window.CL_LANG() || 'ar'; } catch (e) {}
+    return 'ar';
+  }
+  function T(k) { var d = TXT[curLang()] || TXT.en; var v = d[k]; return (v === undefined ? (TXT.en[k] || k) : v); }
+
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function hostOf(url) {
+    try {
+      var u = new URL(/^https?:\/\//i.test(String(url)) ? String(url) : 'http://' + String(url));
+      var h = (u.hostname || '').toLowerCase().replace(/\.$/, '');
+      if (!h || /^[0-9.]+$/.test(h) || h.indexOf('.') < 0) return '';
+      return h;
+    } catch (e) { return ''; }
+  }
+  function dateOnly(v) {
+    var s = String(v || '');
+    if (!s) return '';
+    var m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    return m ? m[1] + '-' + m[2] + '-' + m[3] : s.slice(0, 10);
+  }
+
+  function el(id) { return document.getElementById(id); }
+  var card, body, titleEl, subEl, footEl, retryBtn;
+  var state = { host: '', seq: 0, data: null, failed: false };
+
+  function ui() {
+    if (card) return true;
+    card = el('clIntelCard'); body = el('clIntelBody'); titleEl = el('clIntelTitle');
+    subEl = el('clIntelSub'); footEl = el('clIntelFoot'); retryBtn = el('clIntelRetry');
+    if (!card) return false;
+    if (retryBtn) retryBtn.addEventListener('click', function () { if (state.host) run(state.host); });
+    return true;
+  }
+
+  function icons() { try { if (window.lucide && window.lucide.createIcons) window.lucide.createIcons(); } catch (e) {} }
+
+  function row(icon, label, valueHtml, tone) {
+    var color = tone === 'none' ? 'var(--color-gray-500)' : '';
+    var bg = tone === 'ok' ? 'rgba(34,197,94,.14)' : (tone === 'warn' ? 'rgba(234,179,8,.14)' : 'rgba(255,255,255,.05)');
+    return '<div class="flex items-start gap-3 py-3" style="border-top:1px solid var(--line)">' +
+      '<div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style="background:' + bg + '"><i data-lucide="' + icon + '" class="w-4 h-4"></i></div>' +
+      '<div class="min-w-0 flex-1">' +
+      '<div class="text-[11px] text-gray-400">' + esc(label) + '</div>' +
+      '<div class="text-sm font-bold break-words" style="' + (color ? 'color:' + color : '') + '">' + valueHtml + '</div>' +
+      '</div></div>';
+  }
+  function plain(text) { return esc(text); }
+  function link(href, text) {
+    return '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer" style="color:#60a5fa;text-decoration:underline">' + esc(text) + '</a>';
+  }
+  function none(reason) { return '<span style="color:var(--color-gray-500);font-weight:500">' + esc(reason || T('unavailable')) + '</span>'; }
+
+  function setHead(host) {
+    if (!ui()) return;
+    titleEl.textContent = T('title');
+    subEl.textContent = host ? host : '';
+    footEl.textContent = T('footer');
+    if (retryBtn) { retryBtn.textContent = T('retry'); retryBtn.classList.add('hidden'); }
+  }
+  function showLoading(host) {
+    if (!ui()) return;
+    setHead(host);
+    card.classList.remove('hidden');
+    body.innerHTML = '<div class="flex items-center gap-3 py-3">' +
+      '<div class="spin" style="width:16px;height:16px;border-width:2px"></div>' +
+      '<span class="text-sm text-gray-400">' + esc(T('loading')) + '</span></div>';
+  }
+  function showFailed(host) {
+    if (!ui()) return;
+    setHead(host);
+    card.classList.remove('hidden');
+    state.failed = true;
+    body.innerHTML = '<div class="py-3 text-sm font-bold" style="color:var(--color-gray-400)">' + esc(T('unavailable')) + '</div>';
+    if (retryBtn) retryBtn.classList.remove('hidden');
+  }
+
+  function render(d, host) {
+    if (!ui()) return;
+    setHead(host);
+    card.classList.remove('hidden');
+    state.failed = false;
+    if (retryBtn) retryBtn.classList.add('hidden');
+    var out = '';
+
+    // 1) عمر الموقع في الأرشيف
+    var a = d.archive || {};
+    if (a.found && a.firstCapture) {
+      var when = dateOnly(a.firstCapture);
+      out += row('history', T('age'), plain(when) + (a.archiveUrl ? ' · ' + link(a.archiveUrl, 'archive') : ''), 'ok');
+    } else {
+      out += row('history', T('age'), none(T('noArchive')), 'none');
+    }
+
+    // 2) الشهادة
+    var c = d.certificate || {};
+    if (c.found) {
+      var line = esc(c.issuer || '') + (c.validTo ? ' · ' + esc(T('validTo')) + ' ' + esc(dateOnly(c.validTo)) : '');
+      out += row('shield-check', T('cert'), line, 'ok');
+    } else {
+      out += row('shield-off', T('cert'), none(T('noCert')), 'none');
+    }
+
+    // 3) security.txt
+    var s = d.securityTxt || {};
+    if (s.found && s.contacts && s.contacts.length) {
+      var parts = [];
+      for (var i = 0; i < Math.min(s.contacts.length, 3); i++) {
+        var ct = String(s.contacts[i]).replace(/^mailto:/i, '');
+        parts.push(/^https?:/i.test(ct) ? link(ct, ct) : (ct.indexOf('@') > 0 ? link('mailto:' + ct, ct) : esc(ct)));
+      }
+      out += row('file-text', T('sec'), parts.join(' · '), 'ok');
+    } else {
+      out += row('file-x', T('sec'), none(T('noSec')), 'none');
+    }
+
+    // 4) إيميلات منشورة
+    var e = d.emails || {};
+    if (e.count && e.list && e.list.length) {
+      var ml = [];
+      for (var j = 0; j < Math.min(e.list.length, 6); j++) {
+        var addr = e.list[j].address;
+        ml.push(link('mailto:' + addr, addr));
+      }
+      var extra = e.count > ml.length ? ' ' + esc(T('more').replace('{n}', e.count - ml.length)) : '';
+      out += row('mail', T('emails'), ml.join(' · ') + extra, 'ok');
+    } else {
+      out += row('mail-x', T('emails'), none(T('noEmails')), 'none');
+    }
+
+    // 5) ساب-دومينات
+    var sb = d.subdomains || {};
+    var sbSample = (sb.sample || []).filter(function (x) { return x && x !== host; });
+    var sbCount = Math.max(0, (sb.count || 0) - ((sb.sample || []).length - sbSample.length));
+    if (sbCount && sbSample.length) {
+      var chips = '';
+      for (var k = 0; k < Math.min(sbSample.length, 6); k++) {
+        chips += '<span class="text-[11px] px-2 py-1 rounded-md" style="background:rgba(255,255,255,.06);display:inline-block;margin:2px">' + esc(sbSample[k]) + '</span>';
+      }
+      var moreSubs = sbCount > Math.min(sbSample.length, 6) ? ' <span class="text-[11px] text-gray-400">' + esc(T('more').replace('{n}', sbCount - Math.min(sbSample.length, 6))) + '</span>' : '';
+      out += row('network', T('subs') + ' (' + sbCount + ')', chips + moreSubs, 'ok');
+    } else {
+      out += row('network', T('subs'), none(T('noSubs')), 'none');
+    }
+
+    // 6) DNS
+    var n = d.dns || {};
+    if (n.ok) {
+      var bits = [];
+      if (n.a && n.a.length) bits.push('A: ' + esc(n.a.slice(0, 2).join(', ')));
+      if (n.ns && n.ns.length) bits.push('NS: ' + esc(n.ns.slice(0, 2).join(', ')));
+      if (n.mx && n.mx.length) bits.push('MX: ' + esc(n.mx.slice(0, 2).join(', ')));
+      bits.push('SPF: ' + esc(n.spf ? T('present') : T('absent')));
+      bits.push('DMARC: ' + esc(n.dmarc ? (n.dmarcPolicy || T('present')) : T('absent')));
+      out += row('server', T('dns'), bits.join(' · '), n.spf && n.dmarc ? 'ok' : 'warn');
+    } else {
+      out += row('server', T('dns'), none(T('unavailable')), 'none');
+    }
+
+    // 7) ترويسات الحماية
+    var h = d.http || {};
+    if (h && h.status) {
+      var hs = [];
+      var hh = h.headers || {};
+      hs.push('HSTS: ' + esc(hh.hsts ? T('present') : T('absent')));
+      hs.push('CSP: ' + esc(hh.csp ? T('present') : T('absent')));
+      hs.push('X-Frame-Options: ' + esc(hh.xFrameOptions || T('absent')));
+      out += row('lock', T('http') + ' · HTTP ' + esc(h.status), hs.join(' · '), (hh.hsts && hh.csp) ? 'ok' : 'warn');
+    } else {
+      out += row('lock', T('http'), none(T('unavailable')), 'none');
+    }
+
+    body.innerHTML = out;
+    icons();
+  }
+
+  function post(payload, ms) {
+    return new Promise(function (resolve) {
+      var done = false, ctl = null, timer = null;
+      try { if (typeof AbortController !== 'undefined') ctl = new AbortController(); } catch (e) {}
+      timer = setTimeout(function () {
+        if (done) return;
+        done = true;
+        try { if (ctl) ctl.abort(); } catch (e) {}
+        resolve({ ok: false, error: 'timeout' });
+      }, ms || TIMEOUT_MS);
+      var opts = { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) };
+      if (ctl) opts.signal = ctl.signal;
+      fetch(ENDPOINT, opts).then(function (r) { return r.json(); }).then(function (d) {
+        if (done) return;
+        done = true; clearTimeout(timer); resolve(d || { ok: false, error: 'empty' });
+      }).catch(function () {
+        if (done) return;
+        done = true; clearTimeout(timer); resolve({ ok: false, error: 'network' });
+      });
+    });
+  }
+
+  function run(urlOrHost) {
+    var host = hostOf(urlOrHost);
+    if (!host) { try { if (ui()) card.classList.add('hidden'); } catch (e) {} return; }
+    state.host = host;
+    var my = ++state.seq;
+    showLoading(host);
+    post({ action: 'domainsummary', domain: host }, TIMEOUT_MS).then(function (d) {
+      if (my !== state.seq) return;
+      if (!d || d.ok === false) { showFailed(host); return; }
+      state.data = d;
+      render(d, host);
+    });
+  }
+
+  function rerender() {
+    if (!ui() || !state.host) return;
+    if (state.data && !state.failed) render(state.data, state.host);
+    else if (state.failed) showFailed(state.host);
+    else showLoading(state.host);
+  }
+
+  // hook: بعد أي فحص رابط، نجيب بيانات الدومين
+  function hook() {
+    if (window.__clIntelHooked) return;
+    var orig = window.__vtQuery;
+    if (typeof orig !== 'function') return;
+    window.__clIntelHooked = true;
+    window.__vtQuery = function (payload) {
+      var p = orig.apply(this, arguments);
+      try {
+        if (payload && payload.type !== 'hash' && payload.url) {
+          var go = function () { try { run(payload.url); } catch (e) {} };
+          if (p && typeof p.then === 'function') p.then(go, go); else setTimeout(go, 0);
+        }
+      } catch (e) {}
+      return p;
+    };
+  }
+
+  // hook: لو المستخدم غيّر اللغة، نعيد رسم الكارت باللغة الجديدة
+  function hookLang() {
+    if (window.__clIntelLangHooked) return;
+    var orig = window.switchLanguage;
+    if (typeof orig !== 'function') return;
+    window.__clIntelLangHooked = true;
+    window.switchLanguage = function (v) {
+      var r = orig.apply(this, arguments);
+      setTimeout(function () { try { rerender(); } catch (e) {} }, 60);
+      return r;
+    };
+  }
+
+  // safety net: if a scan started before the hook was installed, watch the verdict node instead
+  function observe() {
+    if (window.__clIntelObs) return;
+    var t = document.getElementById('statusTitle');
+    if (!t || !window.MutationObserver) return;
+    window.__clIntelObs = true;
+    var last = '';
+    var obs = new MutationObserver(function () {
+      var txt = (t.textContent || '').trim();
+      if (!txt || txt === last) return;
+      last = txt;
+      setTimeout(function () {
+        try {
+          var inp = document.getElementById('urlInput');
+          var u = inp && inp.value ? inp.value : '';
+          if (u && hostOf(u)) run(u);
+        } catch (e) {}
+      }, 400);
+    });
+    obs.observe(t, { childList: true, characterData: true, subtree: true });
+  }
+
+  function boot() {
+    ui(); hook(); hookLang(); observe();
+  }
+  try { boot(); } catch (e) {}
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  setTimeout(boot, 1200);
+  setTimeout(boot, 4000);
+
+  window.__clIntel = { run: run, hide: function () { if (ui()) card.classList.add('hidden'); } };
+})();
+
 </script>
 </body>
 </html>
