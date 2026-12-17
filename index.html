@@ -14141,7 +14141,7 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
         m.forEach(function(e){ e=e.toLowerCase(); if(!seen[e]){ seen[e]=1; out.push(e); } });
       });
     });
-    return out.slice(0,2);
+    return out.slice(0,4);
   }
   function eiLine(label, value, src){
     return '<div class="clw-drow"><span class="k">'+esc(label)+'</span><span class="v">'+esc(value)+
@@ -14149,7 +14149,7 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
   }
   function emailBlock(emails){
     if(!emails || !emails.length) return "";
-    var E=EI[S.lang]||EI.en, out='<div class="clw-eiblk"><div class="clw-dgh">'+esc(E.title)+'</div>';
+    var E=EI[S.lang]||EI.en, out='<div class="clw-eiblk'+(emails.length>1?' clw-multi':'')+'"><div class="clw-dgh">'+esc(E.title)+'</div>';
     emails.forEach(function(e){
       out += '<div class="clw-ei" data-ei="'+esc(e)+'">'+
         '<div class="clw-ei-h"><b dir="ltr">'+esc(e)+'</b>'+
@@ -14454,6 +14454,32 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
   }
   function clwDate(v){ var m=String(v||'').match(/^(\d{4})-(\d{2})-(\d{2})/); return m? m[1]+'-'+m[2]+'-'+m[3] : ''; }
 
+  var EICACHE={}, EIPEND={};
+  function eiAuto(box, rows){
+    try{
+      var T=clwT(), blocks=box.querySelectorAll('.clw-ei'), i, o, n, c;
+      for(i=0;i<blocks.length;i++){
+        var a=blocks[i].getAttribute('data-ei'); c=EICACHE[a];
+        o=blocks[i].querySelector('.clw-ei-out'); n=blocks[i].querySelector('.clw-ei-note');
+        if(c && c!=='__fail'){ if(o) o.innerHTML=c; if(n) n.textContent=''; }
+        else if(c==='__fail'){ if(n) n.textContent=''; if(o) o.innerHTML='<div class="clw-ei-note">'+esc(T.fail)+'</div>'; }
+      }
+      var q=[], addrs=emailsInRows(rows);
+      for(i=0;i<addrs.length;i++){ if(!EICACHE[addrs[i]] && !EIPEND[addrs[i]]) q.push(addrs[i]); }
+      var act=0;
+      function pump(){
+        while(act<2 && q.length){
+          var em=q.shift(); act++; EIPEND[em]=1;
+          (function(em){
+            var blk=null, bs=box.querySelectorAll('.clw-ei');
+            for(var j=0;j<bs.length;j++){ if(bs[j].getAttribute('data-ei')===em){ blk=bs[j]; break; } }
+            clEmailIntel(em, blk, function(){ act--; delete EIPEND[em]; pump(); });
+          })(em);
+        }
+      }
+      pump();
+    }catch(e){}
+  }
   function clWorkerFill(host, rows, box){
     var T=clwT(), map={}, i;
     for(i=0;i<rows.length;i++){ if(rows[i].k==='security_txt'||rows[i].k==='cert_issuer'||rows[i].k==='web_history') map[rows[i].k]=rows[i]; }
@@ -14468,7 +14494,7 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
     for(i=0;i<rows.length;i++){ if(rows[i].k==='security_txt') eIdx=i; }
     var erow={g:'records', k:'published_emails', miss:null, v:'…', s:''};
     if(eIdx>=0) rows.splice(eIdx+1,0,erow); else rows.push(erow);
-    function paint(){ try{ box.innerHTML='<div class="clw-lk-head"><b>'+esc(host)+'</b></div><div class="clw-deep">'+rowsHTML(rows)+emailBlock(emailsInRows(rows))+'</div>'; }catch(e){} }
+    function paint(){ try{ box.innerHTML='<div class="clw-lk-head"><b>'+esc(host)+'</b></div><div class="clw-deep">'+rowsHTML(rows)+emailBlock(emailsInRows(rows))+'</div>'; }catch(e){} eiAuto(box, rows); }
     paint();
     Promise.all([
       clwPost({action:'securitytxt', domain:host}, 9000),
@@ -14511,8 +14537,9 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
     });
   }
 
-  function clEmailIntel(email, holder){
+  function clEmailIntel(email, holder, done){
     var T=clwT();
+    var fin=function(){ if(done){ try{ done(); }catch(e){} } };
     var box=holder||null, all=document.querySelectorAll('.clw-ei'), i;
     if(!box){ for(i=0;i<all.length;i++){ if(all[i].getAttribute('data-ei')===email) box=all[i]; } }
     if(!box) return;
@@ -14521,9 +14548,10 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
     if(out) out.innerHTML='<div class="clw-ei-note">'+esc(T.busy)+'</div>';
     clwPost({action:'emailintel', email:email}, 12000).then(function(d){
       if(!d || d.ok===false){
+        EICACHE[email]='__fail';
         if(note) note.textContent='';
         if(out) out.innerHTML='<div class="clw-ei-note">'+esc(T.fail)+'</div>';
-        return;
+        fin(); return;
       }
       if(note) note.textContent='';
       var dn=d.dns||{}, lines=[];
@@ -14535,8 +14563,11 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
       line(T.role, d.roleAccount?T.y:T.n);
       line(T.disp, d.disposable?T.y:T.n);
       line(T.grav, (d.gravatar&&d.gravatar.found) ? (d.gravatar.displayName||T.y) : T.noGrav);
-      if(out) out.innerHTML='<div class="clw-deep">'+lines.join('')+'</div>';
-    });
+      var html='<div class="clw-deep">'+lines.join('')+'</div>';
+      EICACHE[email]=html;
+      if(out) out.innerHTML=html;
+      fin();
+    }).catch(function(){ fin(); });
   }
 
   document.addEventListener('click', function(ev){
@@ -15004,6 +15035,11 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
 .clw-ei-h .clw-btn { font-size: .78rem; padding: .34rem .66rem; }
 .clw-ei-note, .clw-ei-tool { font-size: .78rem; }
 .clw-ei-out .clw-drow .k, .clw-ei-out .clw-drow .v { font-size: .92rem; }
+/* compact when the lookup surfaces more than one address */
+.clw-eiblk.clw-multi .clw-ei { padding: .5rem .58rem; margin-top: .4rem; }
+.clw-eiblk.clw-multi .clw-ei-h b { font-size: .8rem; }
+.clw-eiblk.clw-multi .clw-ei-h .clw-btn { font-size: .72rem; padding: .28rem .56rem; }
+.clw-eiblk.clw-multi .clw-ei-out .clw-drow .k, .clw-eiblk.clw-multi .clw-ei-out .clw-drow .v { font-size: .84rem; }
 </style>
 </body>
 </html>
