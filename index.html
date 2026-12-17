@@ -2325,6 +2325,133 @@ main [class*="text-gray-"], main [class*="text-slate-"], main [class*="text-zinc
 main [class*="text-gray-5"], main [class*="text-gray-6"] { color: #d2ddf3 !important; }
 main [class*="opacity-"][class*="text-"] { opacity: 1 !important; }
   </style>
+<style id="clwStyle">
+/* ===== CheckLink birth watch (مواقع مقلدة) — scoped, uses the site's own tokens ===== */
+.cl-nav-link{display:inline-flex;align-items:center;gap:.4rem;padding:.45rem .8rem;border-radius:10px;
+  border:1px solid var(--line-2,#3a4a7a);background:var(--accent-soft,#121d45);color:var(--accent-text,#a9c6ff);
+  font-size:.82rem;font-weight:700;text-decoration:none;white-space:nowrap;transition:.15s}
+.cl-nav-link:hover{background:var(--accent-dark,#2a4fb4);color:#fff;text-decoration:none}
+.cl-nav-link .dot{width:7px;height:7px;border-radius:50%;background:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.18)}
+#clWatch{margin:2.2rem 0 1rem;padding:1.2rem;border:1px solid var(--line,#2a3a6a);border-radius:22px;
+  background:linear-gradient(180deg,var(--card,#0a1024),var(--inset,#060b1b))}
+#clWatch h2{margin:0 0 .35rem;font-size:1.25rem;font-weight:800;color:#eaf0ff}
+#clWatch .clw-sub{margin:0 0 1rem;color:var(--muted,#b4c0de);font-size:.85rem;line-height:1.8}
+.clw-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.9rem}
+.clw-chip{font-size:.72rem;padding:.25rem .6rem;border-radius:999px;border:1px solid var(--line-2,#3a4a7a);
+  color:var(--muted,#b4c0de);display:inline-flex;align-items:center;gap:.35rem}
+.clw-chip .d{width:6px;height:6px;border-radius:50%;background:var(--faint,#8d9bc4)}
+.clw-chip.ok .d{background:#10b981}.clw-chip.warn .d{background:#f59e0b}.clw-chip.bad .d{background:#ef4444}
+.clw-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.55rem;margin-bottom:1rem}
+.clw-stat{display:flex;flex-direction:column;justify-content:flex-start;min-height:6rem;background:var(--inset,#060b1b);border:1px solid var(--line,#2a3a6a);border-radius:14px;padding:.8rem .9rem}
+.clw-stat b{display:block;font-size:1.5rem;line-height:1.1;font-weight:800;color:#eaf0ff;font-variant-numeric:tabular-nums}
+.clw-stat span{font-size:.72rem;color:var(--muted,#b4c0de);display:block;margin-top:.25rem;line-height:1.55}
+.clw-stat i{display:block;margin-top:auto;padding-top:.4rem;border-top:1px solid rgba(148,163,184,.16);font-style:normal;font-size:.63rem;line-height:1.5;color:#8b98b8}
+.clw-stat.hi b{color:#fbbf24}
+.clw-stat.zero b{color:#9aa7c4}
+.clw-stat.zero.hi{background:rgba(148,163,184,.05)}
+.clw-stat.zero.hi b{color:#c2cddf}
+@media(max-width:1000px){.clw-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.clw-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}.clw-stat{min-height:0;padding:.65rem .7rem}.clw-stat b{font-size:1.25rem}.clw-stat i{display:none}}
+.clw-bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:.9rem}
+.clw-seg{display:inline-flex;background:var(--inset,#060b1b);border:1px solid var(--line,#2a3a6a);border-radius:999px;padding:3px}
+.clw-seg button{background:none;border:0;color:var(--muted,#b4c0de);font-family:inherit;font-size:.78rem;
+  padding:.35rem .8rem;border-radius:999px;cursor:pointer}
+.clw-seg button.on{background:var(--accent,#3b6fe8);color:#fff;font-weight:700}
+#clWatch select,#clWatch input[type=search]{background:var(--inset,#060b1b);border:1px solid var(--line-2,#3a4a7a);
+  color:#eaf0ff;font-family:inherit;font-size:.78rem;padding:.45rem .7rem;border-radius:10px;outline:none}
+#clWatch input[type=search]{min-width:180px}
+.clw-row{background:var(--inset,#060b1b);border:1px solid var(--line,#2a3a6a);border-radius:16px;padding:.85rem 1rem;margin-bottom:.6rem}
+.clw-row.listed{border-color:rgba(245,158,11,.4)}
+.clw-top{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between}
+.clw-dom{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.95rem;direction:ltr;unicode-bidi:embed;font-weight:700;color:#eaf0ff}
+.clw-badge{font-size:.68rem;padding:.18rem .55rem;border-radius:999px;font-weight:700;white-space:nowrap}
+.clw-badge.review{background:rgba(59,111,232,.16);color:var(--accent-text,#a9c6ff);border:1px solid rgba(59,111,232,.4)}
+.clw-badge.listed{background:rgba(245,158,11,.14);color:#fbbf24;border:1px solid rgba(245,158,11,.35)}
+.clw-badge.fresh-reg{background:rgba(16,185,129,.14);color:#34d399;border:1px solid rgba(16,185,129,.32)}
+.clw-badge.fresh-cert{background:rgba(56,189,248,.13);color:#7dd3fc;border:1px solid rgba(56,189,248,.32)}
+.clw-badge.stale{background:rgba(255,255,255,.05);color:var(--faint,#8d9bc4);border:1px solid var(--line,#2a3a6a)}
+.clw-meta{display:flex;flex-wrap:wrap;gap:.2rem 1rem;margin-top:.5rem;color:var(--muted,#b4c0de);font-size:.76rem}
+.clw-meta b{color:#eaf0ff;font-weight:600}
+.clw-tags{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.5rem}
+.clw-tag{font-size:.68rem;padding:.12rem .5rem;border-radius:7px;background:rgba(255,255,255,.05);
+  border:1px solid var(--line,#2a3a6a);color:var(--muted,#b4c0de)}
+.clw-tag.b{background:rgba(59,111,232,.16);color:#a9c6ff;border-color:rgba(59,111,232,.35)}
+.clw-acts{display:flex;gap:.4rem;margin-top:.65rem;flex-wrap:wrap}
+.clw-btn{font-family:inherit;font-size:.75rem;padding:.4rem .75rem;border-radius:9px;cursor:pointer;
+  border:1px solid var(--line-2,#3a4a7a);background:transparent;color:#eaf0ff}
+.clw-btn:hover{background:rgba(255,255,255,.06)}
+.clw-btn.p{background:var(--accent,#3b6fe8);border:0;color:#fff;font-weight:700}
+.clw-btn.w{border-color:rgba(245,158,11,.45);color:#fbbf24}
+.clw-ev{display:none;margin-top:.6rem;padding-top:.6rem;border-top:1px dashed var(--line,#2a3a6a);
+  font-size:.74rem;color:var(--muted,#b4c0de);line-height:1.9}
+.clw-ev.open{display:block}
+.clw-ev code{font-family:ui-monospace,monospace;color:var(--accent-text,#a9c6ff);direction:ltr;display:inline-block}
+.clw-ev a{color:#7ca0ff}
+.clw-empty{text-align:center;padding:1.6rem 1rem;border:1px dashed var(--line-2,#3a4a7a);border-radius:16px;color:var(--muted,#b4c0de)}
+.clw-empty b{display:block;color:#eaf0ff;margin-bottom:.3rem;font-size:.95rem}
+.clw-empty p{margin:0 auto;max-width:34rem;font-size:.8rem;line-height:1.9}
+.clw-foot{margin:.8rem 0 0;color:var(--faint,#8d9bc4);font-size:.72rem;line-height:1.9}
+#clwModal{position:fixed;inset:0;background:rgba(3,7,19,.82);display:none;align-items:center;justify-content:center;padding:1rem;z-index:9999}
+#clwModal.open{display:flex}
+#clwModal .sheet{background:linear-gradient(180deg,#0c1430,#060b1b);border:1px solid var(--line-2,#3a4a7a);
+  border-radius:18px;max-width:640px;width:100%;max-height:88vh;overflow:auto;padding:1.2rem}
+#clwModal h3{margin:0 0 .3rem;font-size:1.05rem;color:#eaf0ff}
+#clwModal .hint{color:var(--muted,#b4c0de);font-size:.76rem;margin:0 0 .8rem;line-height:1.9}
+.clw-kv{display:grid;grid-template-columns:130px 1fr;gap:.35rem .7rem;font-size:.76rem;margin-bottom:.8rem}
+.clw-kv .k{color:var(--faint,#8d9bc4)}
+.clw-kv .v{color:#eaf0ff;word-break:break-word}
+.clw-kv .v.miss{color:#fbbf24}
+#clwModal pre{background:#030713;border:1px solid var(--line,#2a3a6a);border-radius:10px;padding:.7rem;
+  font-size:.7rem;white-space:pre-wrap;direction:ltr;text-align:left;color:#c9d6f5;max-height:210px;overflow:auto;line-height:1.6}
+#clwModal .note{font-size:.7rem;color:var(--faint,#8d9bc4);line-height:1.8;margin:.5rem 0 0}
+@media(max-width:640px){.clw-kv{grid-template-columns:1fr}#clWatch{padding:.9rem}}
+
+.clw-head{display:flex;align-items:flex-start;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+.clw-toggle{font-family:inherit;font-size:.75rem;padding:.4rem .8rem;border-radius:9px;cursor:pointer;
+  border:1px solid var(--line-2,#3a4a7a);background:transparent;color:var(--accent-text,#a9c6ff);white-space:nowrap}
+.clw-toggle:hover{background:rgba(255,255,255,.06)}
+#clWatch.collapsed #clwBody{display:none}
+#clWatch.collapsed{padding-bottom:.9rem}
+
+.clw-deep{margin-top:.6rem;border-top:1px dashed rgba(148,163,184,.22);padding-top:.5rem}
+.clw-dgrp{margin:.5rem 0 0}
+.clw-dgh{font-size:.64rem;letter-spacing:.05em;text-transform:uppercase;color:#8b98b8;margin-bottom:.25rem}
+.clw-drow{display:grid;grid-template-columns:minmax(9.5rem,auto) 1fr;gap:.5rem;font-size:.72rem;line-height:1.65;color:#c9d6f5;padding:.08rem 0}
+.clw-drow .k{color:#9fb0d4}
+.clw-drow .v{overflow-wrap:anywhere}
+.clw-drow.miss .v{color:#8f9cb8}
+.clw-drow i{font-style:normal;color:#8b98b8}
+.clw-drow a{color:#7dd3fc;text-decoration:none}
+.clw-drow a:hover{text-decoration:underline}
+@media(max-width:620px){.clw-drow{grid-template-columns:1fr;gap:.05rem}}
+
+.clw-look{margin:.2rem 0 .9rem}
+.clw-look-lab{display:block;font-size:.72rem;color:#9fb0d4;margin-bottom:.3rem}
+.clw-look-row{display:flex;gap:.5rem}
+.clw-look-row input{flex:1;min-width:0;background:var(--inset,#060b1b);border:1px solid var(--line-2,#3a4a7a);border-radius:12px;padding:.55rem .75rem;color:#eaf0ff;font-size:.85rem}
+.clw-look-row input:focus{outline:2px solid #3b82f6;outline-offset:1px}
+.clw-lookout{margin-top:.7rem;border:1px solid var(--line,#2a3a6a);border-radius:14px;padding:.7rem .8rem;background:rgba(6,11,27,.6)}
+.clw-lk-head{display:flex;gap:.6rem;align-items:baseline;margin-bottom:.35rem}
+.clw-lk-head b{font-size:.9rem;color:#eaf0ff;overflow-wrap:anywhere}
+.clw-lk-busy{font-size:.72rem;color:#8b98b8}
+@media(max-width:620px){.clw-look-row{flex-direction:column}}
+
+.clw-eiblk{margin-top:.7rem;border-top:1px dashed rgba(148,163,184,.22);padding-top:.5rem}
+.clw-ei{border:1px solid var(--line,#2a3a6a);border-radius:12px;padding:.55rem .65rem;margin:.45rem 0;background:rgba(10,16,34,.5)}
+.clw-ei-h{display:flex;gap:.6rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.clw-ei-h b{font-size:.78rem;color:#eaf0ff;overflow-wrap:anywhere}
+.clw-ei-h .clw-btn{font-size:.7rem;padding:.3rem .6rem}
+.clw-ei-note{font-size:.7rem;color:#8b98b8;margin-top:.3rem;line-height:1.6}
+.clw-ei-tool{font-size:.7rem;color:#93a1bd;margin-top:.35rem;line-height:1.6}
+.clw-ei-out .clw-drow{grid-template-columns:minmax(8rem,auto) 1fr}
+</style>
+<style id="clHeroFix">
+/* The page body is a grid and .hero is one grid column. The old rule forced
+   width:min(80rem,-3rem+100vw) with a negative margin-inline inside that column, so the
+   card was pulled past the left edge and clipped. Keep it inside its column and let the
+   grid size it: no fixed width, no negative margins, nothing can leave the viewport. */
+.hero{ width:100% !important; max-width:100% !important; margin-inline:0 !important; box-sizing:border-box !important; }
+</style>
 </head>
 <body class="min-h-screen flex flex-col justify-between">
 
@@ -2352,6 +2479,7 @@ main [class*="opacity-"][class*="text-"] { opacity: 1 !important; }
             <option value="hi">हिन्दी</option>
           </select>
         </label>
+        <a class="cl-nav-link" id="clNavLink" href="#clWatch"><span class="dot"></span><span id="clNavText">مواقع مقلدة</span></a>
         <span class="engine-state">
           <i data-lucide="cpu"></i>
           <span id="engineBadgeText">Smart Analysis Engine Active</span>
@@ -2403,6 +2531,52 @@ document.addEventListener('ended',function(e){if(e.target&&e.target.tagName==='V
         <span class="pt"><i data-lucide="lock"></i><span id="badgeProtection">حماية تفاعلية 100%</span></span>
       </div>
     </section>
+<!-- ===== CheckLink birth watch: مواقع مقلدة ظهرت على شهادة جديدة ===== -->
+<section id="clWatch" aria-labelledby="clwTitle">
+  <div class="clw-head">
+    <h2 id="clwTitle">مواقع مقلدة ظهرت على شهادة جديدة</h2>
+    <button type="button" class="clw-toggle" id="clwToggle" aria-expanded="true" aria-controls="clwBody">إخفاء القسم</button>
+  </div>
+  <div id="clwBody">
+  <p class="clw-sub" id="clwSub">مش قايمة دومينات اتسجلت النهارده. الدومين بيدخل هنا لما شهادة إنترنت جديدة تطلع باسمه وهو حامل اسم علامة مصرية مع كلمة دفع أو استعجال. كل صف بيقول تاريخ التسجيل وأول شهادة شفناها، والدليل اللي بنى عليه — مش حكم.</p>
+  <div class="clw-chips" id="clwChips"></div>
+  <div class="clw-stats" id="clwStats"></div>
+  <div class="clw-look">
+    <label class="clw-look-lab" for="clwLook" id="clwLookLab"></label>
+    <div class="clw-look-row">
+      <input id="clwLook" type="search" autocomplete="off" spellcheck="false" dir="ltr" />
+      <button type="button" class="clw-btn p" id="clwLookBtn"></button>
+    </div>
+    <div id="clwLookOut" class="clw-lookout" hidden></div>
+  </div>
+  <div class="clw-bar">
+    <div class="clw-seg" id="clwSeg">
+      <button type="button" data-state="all" class="on">الكل</button>
+      <button type="button" data-state="listed">مُدرج</button>
+      <button type="button" data-state="review">للمراجعة</button>
+    </div>
+    <select id="clwBrand" aria-label="اختر العلامة"><option value="">كل العلامات</option></select>
+    <input type="search" id="clwQ" placeholder="دوّر على دومين أو كلمة…" aria-label="بحث">
+  </div>
+  <div id="clwList"></div>
+  <p class="clw-foot" id="clwFoot">لو دومينك ظهر هنا وانت شركة حقيقية، ابعتلنا من «تواصل معنا» وهنشيله ونسجّل السبب. اليوم اللي مفيش فيه دومين عدّى الدليل، القايمة بتفضل فاضية.</p>
+  </div>
+</section>
+<div id="clwModal" role="dialog" aria-modal="true" aria-labelledby="clwMTitle">
+  <div class="sheet">
+    <h3 id="clwMTitle">بلّغ وتابع</h3>
+    <p class="hint" id="clwMHint">ده مسار البلاغ للدومين ده. مفيش حاجة بتتبعت لوحدها: البلاغ بيتبعت من إيميل الموقع بعد مراجعة، والنتيجة بتتسجّل على الدومين.</p>
+    <div class="clw-kv" id="clwMKv"></div>
+    <pre id="clwMDraft"></pre>
+    <div class="clw-acts">
+      <button type="button" class="clw-btn p" id="clwMCopy">انسخ نص البلاغ</button>
+      <button type="button" class="clw-btn w" id="clwMMark">سجّل: اتبعت</button>
+      <button type="button" class="clw-btn" id="clwMClose">إغلاق</button>
+    </div>
+    <p class="note" id="clwMNote"></p>
+  </div>
+</div>
+
 
     <!-- شاشة التحميل -->
     <div id="loadingState" class="hidden loading">
@@ -9893,10 +10067,43 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
   };
 })();
 </script>
+<script id="clGuideTalk">
+/* Small talk and the site map, in all eight languages. Short answers, no stonewalling. */
+var CLG = {"ar": {"hi": "أهلاً! أنا مساعد CheckLink. اسألني عن أي حاجة في الموقع، أو الصق لينك ونفحصه.", "how": "أنا تمام، شكراً لسؤالك. أقدر أساعدك في إيه؟", "thanks": "العفو. لو حابب، أشرحلك آخر نتيجة بكلمات أبسط.", "bye": "خلي بالك من نفسك. أنا هنا وقت ما تحتاجني.", "who": "أنا مساعد CheckLink. بشرح الموقع وآخر نتيجة لك، وبجاوب بلغتك. مش ببحث في الويب ومش بفحص لوحدي.", "sitemap": "CheckLink فيه: خانة فحص اللينك (حكم ودرجة وأسباب وتقرير VirusTotal)، وفحص صورة من الشاشة يتقري على جهازك، وفحص ملف، والوضع المبسط، وجولة تجريبية، وخطة إنقاذ لو دوست على حاجة خطر، وقسم مواقع مقلدة بخانة فحص ومعلومات إيميل، وقسم التعلّم بدروسه وتمارينه واختباراته.", "learn": "قسم التعلّم فيه دروس قصيرة وتمارين واختبارات، وبيتسجل تقدمك على جهازك. بتكسب عملات، ولما تخلص كورس بيطلعلك شهادة.", "offtopic": "ده برّه اللي الموقع بيعمله، فمش هخمّن فيه. لو عايز، اسألني عن أي جزء في CheckLink أو الصق لينك ونفحصه."}, "en": {"hi": "Hi! I'm the CheckLink assistant. Ask me about any part of the site, or paste a link and I'll check it.", "how": "I'm doing well, thanks for asking. What can I help you with?", "thanks": "Any time. If you like, I can explain your last result in simpler words.", "bye": "Take care. I'm here whenever you need me.", "who": "I'm the CheckLink assistant. I explain the site and your last result, and I answer in your language. I don't search the web and I never scan on my own.", "sitemap": "CheckLink has: a link scan box (verdict, score, reasons and a VirusTotal report), a screenshot scan that reads an image on your device, a file check, easy mode, a demo tour, a rescue plan if you already clicked something bad, the lookalike section with its lookup box and email intel, and the Learning area with lessons, practice and quizzes.", "learn": "The Learning area has short lessons, practice questions and quizzes, and your progress is saved on your device. You earn coins, and finishing a course gives you a certificate.", "offtopic": "That is outside what this site does, so I won't guess at it. If you like, ask me about any part of CheckLink or paste a link and I'll check it."}, "de": {"hi": "Hallo! Ich bin der CheckLink-Assistent. Frag mich zu jedem Teil der Seite, oder füge einen Link ein und ich prüfe ihn.", "how": "Mir geht es gut, danke der Nachfrage. Womit kann ich helfen?", "thanks": "Gern. Wenn du willst, erkläre ich dir das letzte Ergebnis einfacher.", "bye": "Mach es gut. Ich bin da, wenn du mich brauchst.", "who": "Ich bin der CheckLink-Assistent. Ich erkläre die Seite und dein letztes Ergebnis und antworte in deiner Sprache. Ich suche nicht im Web und prüfe nichts von selbst.", "sitemap": "CheckLink hat: ein Feld zum Linkprüfen (Urteil, Punktzahl, Gründe und VirusTotal-Bericht), einen Screenshot-Scan, der ein Bild auf deinem Gerät liest, eine Dateiprüfung, den einfachen Modus, eine Demo-Tour, einen Rettungsplan, wenn du schon geklickt hast, den Bereich Nachahmer-Seiten mit Suchfeld und E-Mail-Infos, und den Lernbereich mit Lektionen, Übungen und Quiz.", "learn": "Der Lernbereich hat kurze Lektionen, Übungen und Quiz; dein Fortschritt wird auf deinem Gerät gespeichert. Du sammelst Münzen, und ein abgeschlossener Kurs gibt dir ein Zertifikat.", "offtopic": "Das liegt außerhalb dessen, was diese Seite macht, also rate ich nicht. Frag mich gern zu einem Teil von CheckLink, oder füge einen Link ein."}, "es": {"hi": "¡Hola! Soy el asistente de CheckLink. Pregúntame por cualquier parte del sitio o pega un enlace y lo reviso.", "how": "Estoy bien, gracias por preguntar. ¿En qué te ayudo?", "thanks": "De nada. Si quieres, te explico el último resultado con palabras más simples.", "bye": "Cuídate. Aquí estoy cuando me necesites.", "who": "Soy el asistente de CheckLink. Explico el sitio y tu último resultado, y respondo en tu idioma. No busco en la web y nunca analizo por mi cuenta.", "sitemap": "CheckLink tiene: un cuadro para revisar enlaces (veredicto, puntuación, motivos e informe de VirusTotal), un escaneo de captura que lee una imagen en tu dispositivo, revisión de archivos, modo fácil, un recorrido de demostración, un plan de rescate si ya hiciste clic, la sección de sitios imitadores con su cuadro de consulta y datos del correo, y el área de Aprendizaje con lecciones, prácticas y pruebas.", "learn": "El área de Aprendizaje tiene lecciones cortas, preguntas de práctica y pruebas; tu progreso se guarda en tu dispositivo. Ganas monedas y al terminar un curso obtienes un certificado.", "offtopic": "Eso está fuera de lo que hace este sitio, así que no voy a adivinar. Si quieres, pregúntame por cualquier parte de CheckLink o pega un enlace."}, "fr": {"hi": "Bonjour ! Je suis l'assistant CheckLink. Posez-moi une question sur n'importe quelle partie du site, ou collez un lien et je le vérifie.", "how": "Je vais bien, merci de demander. Comment puis-je aider ?", "thanks": "Avec plaisir. Si vous voulez, j'explique le dernier résultat plus simplement.", "bye": "Prenez soin de vous. Je suis là si besoin.", "who": "Je suis l'assistant CheckLink. J'explique le site et votre dernier résultat, et je réponds dans votre langue. Je ne cherche pas sur le web et je n'analyse rien tout seul.", "sitemap": "CheckLink propose : un champ pour vérifier un lien (verdict, score, raisons et rapport VirusTotal), un scan de capture qui lit une image sur votre appareil, une vérification de fichier, le mode facile, une visite de démonstration, un plan de secours si vous avez déjà cliqué, la section des sites imitateurs avec son champ de recherche et les infos sur l'adresse, et l'espace Apprentissage avec leçons, exercices et quiz.", "learn": "L'espace Apprentissage contient des leçons courtes, des exercices et des quiz ; votre progression est enregistrée sur votre appareil. Vous gagnez des pièces, et terminer un cours donne un certificat.", "offtopic": "Cela sort de ce que fait ce site, donc je ne vais pas deviner. Demandez-moi plutôt une partie de CheckLink, ou collez un lien."}, "it": {"hi": "Ciao! Sono l'assistente di CheckLink. Chiedimi di qualsiasi parte del sito, o incolla un link e lo controllo.", "how": "Sto bene, grazie. Come posso aiutarti?", "thanks": "Figurati. Se vuoi, ti spiego l'ultimo risultato in parole più semplici.", "bye": "Abbi cura di te. Sono qui quando ti serve.", "who": "Sono l'assistente di CheckLink. Spiego il sito e il tuo ultimo risultato, e rispondo nella tua lingua. Non cerco sul web e non analizzo nulla da solo.", "sitemap": "CheckLink ha: un campo per controllare un link (giudizio, punteggio, motivi e report VirusTotal), una scansione da immagine che legge un'immagine sul tuo dispositivo, il controllo dei file, la modalità facile, un tour dimostrativo, un piano di soccorso se hai già cliccato, la sezione siti imitatori con campo di ricerca e info sull'indirizzo, e l'area Apprendimento con lezioni, esercizi e quiz.", "learn": "L'area Apprendimento ha lezioni brevi, esercizi e quiz; i progressi sono salvati sul tuo dispositivo. Guadagni monete e completando un corso ottieni un certificato.", "offtopic": "Questo esce da ciò che fa il sito, quindi non tiro a indovinare. Chiedimi di una parte di CheckLink, oppure incolla un link."}, "hi": {"hi": "नमस्ते! मैं CheckLink सहायक हूँ। साइट के किसी भी हिस्से के बारे में पूछें, या लिंक चिपकाएँ और मैं जाँचता हूँ।", "how": "मैं ठीक हूँ, पूछने के लिए धन्यवाद। मैं किसमें मदद करूँ?", "thanks": "कोई बात नहीं। चाहें तो आख़िरी नतीजा आसान शब्दों में समझा दूँ।", "bye": "अपना ख़याल रखें। जब ज़रूरत हो, मैं यहीं हूँ।", "who": "मैं CheckLink सहायक हूँ। मैं साइट और आपका आख़िरी नतीजा समझाता हूँ और आपकी भाषा में जवाब देता हूँ। मैं वेब पर नहीं खोजता और ख़ुद जाँच नहीं करता।", "sitemap": "CheckLink में है: लिंक जाँचने का बॉक्स (फैसला, स्कोर, कारण और VirusTotal रिपोर्ट), स्क्रीनशॉट स्कैन जो तस्वीर आपके डिवाइस पर पढ़ता है, फ़ाइल जाँच, आसान मोड, डेमो टूर, अगर आपने क्लिक कर लिया हो तो बचाव योजना, नकली साइटें वाला हिस्सा उसके खोज बॉक्स और ईमेल जानकारी के साथ, और सीखने वाला हिस्सा जिसमें पाठ, अभ्यास और क्विज़ हैं।", "learn": "सीखने वाले हिस्से में छोटे पाठ, अभ्यास सवाल और क्विज़ हैं; आपकी प्रगति आपके डिवाइस पर सहेजी जाती है। आप सिक्के कमाते हैं और कोर्स पूरा करने पर प्रमाणपत्र मिलता है।", "offtopic": "यह इस साइट के काम से बाहर है, इसलिए मैं अंदाज़ा नहीं लगाऊँगा। चाहें तो CheckLink के किसी हिस्से के बारे में पूछें, या लिंक चिपकाएँ।"}, "zh": {"hi": "你好！我是 CheckLink 助手。可以问我网站的任何部分，或粘贴一个链接，我来检查。", "how": "我很好，谢谢关心。需要我帮什么？", "thanks": "不客气。需要的话，我可以用更简单的话解释上一次的结果。", "bye": "保重。需要时我都在。", "who": "我是 CheckLink 助手。我解释网站和你的上一次结果，并用你的语言回答。我不联网搜索，也不会自行检查。", "sitemap": "CheckLink 包括：链接检查框（结论、分数、原因和 VirusTotal 报告）、在你设备上读取图片的截图检查、文件检查、简易模式、演示导览、已经点过危险链接时的救援计划、带查询框和邮箱情报的仿冒网站部分，以及包含课程、练习和测验的学习区。", "learn": "学习区有短课程、练习题和测验，进度保存在你的设备上。你可以赚取硬币，完成课程后会得到证书。", "offtopic": "这超出了本站的范围，所以我不会乱猜。你可以问我 CheckLink 的任何部分，或粘贴一个链接。"}};
+function clNorm(x){
+  return String(x||'').toLowerCase()
+    .replace(/[\u00e0-\u00e5\u0101]/g,'a').replace(/[\u00e8-\u00eb\u0113]/g,'e')
+    .replace(/[\u00ec-\u00ef\u012b]/g,'i').replace(/[\u00f2-\u00f6\u014d]/g,'o')
+    .replace(/[\u00f9-\u00fc\u016b]/g,'u').replace(/\u00e7/g,'c').replace(/\u00f1/g,'n')
+    .replace(/[\u064b-\u0652\u0640]/g,'').replace(/[\u0623\u0625\u0622]/g,'\u0627')
+    .replace(/\u0649/g,'\u064a').replace(/\u0629/g,'\u0647').trim();
+}
+function clSmall(q){
+  var n = clNorm(q), lg = (document.documentElement.lang||'ar').slice(0,2), G = CLG[lg] || CLG.en;
+  if(!n) return null;
+  /* how are you first, so "你好吗" is not read as a bare hello */
+  /* "how's the weather" is not "how are you" */
+  if(/(weather|wetter|météo|meteo|मौसम|天气|الطقس|الجو|tiempo hace|quel temps|che tempo)/.test(n)) return G.offtopic;
+  if(/(how are you|how r u|how is it going|how's it going|wie geht|como estas|comment (ca )?va|come stai|कैसे हो|你好吗|كيف حالك|كيف الحال|عامل ايه|اخبارك)/.test(n)) return G.how;
+  if(/^(hi|hey|hello|yo|what'?s up|howdy|good (morning|evening|afternoon)|hallo|hola|bonjour|salut|bonsoir|ciao|salve|buongiorno|namaste)\b/.test(n)
+     || /^(اهلا|اهلين|السلام|سلام|هاي|هلا|صباح|مساء|مرحبا)/.test(n)
+     || /^(नमस्ते|हैलो|हाय)/.test(n) || /^(你好|您好|嗨|早上好|晚上好)/.test(n)) return G.hi;
+  if(/^(thanks|thank you|thx|ty|danke|merci|gracias|grazie|obrigado|धन्यवाद|शुक्रिया|谢谢|多谢|شكرا|متشكر|تسلم)/.test(n)) return G.thanks;
+  if(/^(bye|goodbye|see you|cya|tschuss|au revoir|adios|arrivederci|अलविदा|再见|拜拜|مع السلامة|باي|سلام)/.test(n)) return G.bye;
+  if(/(who are you|what are you|are you (a )?(robot|bot|human|ai)|your name|من انت|مين انت|انت مين|اسمك ايه|wer bist du|qui es-tu|quien eres|chi sei|तुम कौन|你是谁)/.test(n)) return G.who;
+  if(/(what (does|can) (the )?site (do|have|offer)|what sections|which sections|site map|what is on the site|was hat die seite|was gibt es hier|was kann die seite|welche bereiche|que tiene el sitio|que hay en el sitio|que secciones|qu'a le site|quelles sections|que fait le site|cosa ha il sito|cosa c'e|quali sezioni|साइट में क्या|कौन से हिस्से|网站有什么|有哪些部分|ايه الاقسام|اقسام الموقع|الموقع فيه ايه|بيعمل ايه الموقع)/.test(n)) return G.sitemap;
+  if(/(learn|learning|lernbereich|lernangebot|akademie|lesson|course|quiz|tutorial|aprendizaje|aprender|apprentissage|apprendimento|imparare|सीख|कोर्स|学习|课程|测验|تعلم|التعلم|اكاديميه|الاكاديمية|دروس|كورس|اختبار)/.test(n)) return G.learn;
+  return null;
+}
+</script>
 <script>
 /* CheckLink Smart Assistant — local only, no external API */
 var KBA={
 ar:{
+watch:"قسم «مواقع مقلدة» بيعرض دومينات ظهرت على شهادة إنترنت جديدة وحاملة اسم علامة مصرية مع كلمة دفع أو استعجال.\nكل صف بيتقال عليه إما «مُدرج» لو الدليل قوي، أو «للمراجعة» لو الدليل ناقص. مفيش صف معناه إننا اتأكدنا من صاحب الدومين.\nولو اليوم مفيش دومين عدّى الدليل، القايمة بتفضل فاضية.",
+lookup:"خانة الفحص بتاخد أي دومين أو لينك وتوريك نفس اللي بيظهر في الصف: مين المسجّل وإيميل بلاغاته، سجلات الدومين نفسه، الاستضافة والـASN، سيرفرات الأسماء، والشهادة.\nاللي مش متاح للمتصفح بيقول سببه بدل ما يفضل فاضي.",
+emaili:"معلومات الإيميل بتظهر تحت أي إيميل في الصفحة، ومبتتبعتش لأي جهة غير لما تدوس الزر، والزر بيقول اسم الخدمتين: api.xposedornot.com للتسريبات و gravatar.com للملف الشخصي.\nبعد كده بتشوف عدد التسريبات وأسماءها، وجود Gravatar، مزوّد البريد، وهل DMARC وSPF منشورين، وهل الإيميل وظيفي زي info أو مؤقت.\nاللي محتاج الأداة المحلية بيقول إنه محتاج الأداة، والموقع مش بيعمله.",
+behind:"سطور «مين ورا الدومين» بتقول مين ماسك الدومين حسب السجلات العامة، مش مين الشخص.\nالمسجّل هو الشركة اللي سجّلت الاسم، والاستضافة هي الشبكة اللي الموقع عليها، وسيرفرات الأسماء بتقول مين بيدير الـDNS.\nولو السجل مخفي بيانات المالك، بنقول إنها مخفية وبنحط أقرب تواصل عام مع مصدره.",
 what:"CheckLink AI أداة تفحص الروابط والملفات قبل أن تفتحها.\nتحلل الرابط داخل متصفحك وتعطيك حكماً (آمن أو مشبوه أو خطر) مع توضيح الأسباب، ثم تستعين بخدمة VirusTotal كطبقة حماية ثانية. وفيها أيضاً فحص للملفات حتى 50 ميجابايت، ومعاينة لشكل الموقع، وخطة إنقاذ إذا ضغطت على رابط خطر.",
 link:"لفحص رابط: الصق الرابط في خانة الفحص ثم اضغط زر الفحص.\nستظهر لك النتيجة ودرجة الخطورة والأسباب، وتقرير VirusTotal إن كان متاحاً.",
 file:"لفحص ملف: ارفعه في قسم فحص الملفات، والحد الأقصى 50 ميجابايت.\nيحسب الموقع بصمة الملف على جهازك ويسأل VirusTotal عنها، ويفحص محتواه على جهازك أيضاً. الملف نفسه لا يُرسل إلى أي مكان.",
@@ -9915,6 +10122,10 @@ no:"لم أجد في الموقع إجابة دقيقة عن هذا السؤال
 disc:"تنبيه: هذا شرح فقط، ولا يغني عن نتيجة الفحص."
 },
 en:{
+watch:"The lookalike section lists domains that appeared on a new certificate while carrying an Egyptian brand name plus a payment or urgency word.\nEach row is either \"Listed\" when the evidence is strong, or \"Under review\" when it is not. No row means we confirmed who owns the domain.\nOn a day with nothing that meets the bar, the list stays empty.",
+lookup:"The lookup box takes any domain or link and shows the same intel a row shows: the registrar and its abuse mailbox, the domain's own records, hosting and ASN, nameservers, and the certificate.\nWhatever the browser cannot read says why, instead of staying blank.",
+emaili:"Email intel appears under any address on the page, and nothing is sent until you press its button, which names both services: api.xposedornot.com for breaches and gravatar.com for the profile.\nThen you see the breach count and names, whether a Gravatar exists, the mailbox provider, whether DMARC and SPF are published, and whether the address is a role address like info@ or a disposable one.\nThe part that needs the local tool says so; the site does not do it.",
+behind:"The \"who is behind it\" lines say who holds the domain according to public records, not who the person is.\nThe registrar is the company that registered the name, hosting is the network the site sits on, and the nameservers say who runs its DNS.\nWhen the registry withholds the owner's details, the row says they are withheld and shows the next best public contact with its source.",
 what:"CheckLink AI checks links and files before you open them.\nIt analyses the link locally in your browser and gives a verdict (safe / suspicious / dangerous) with reasons, then asks VirusTotal as a second layer. It also scans files (up to 50 MB), previews pages as a screenshot, and offers a rescue plan if you clicked something dangerous.",
 link:"To check a link: paste it into the scan box and press the scan button.\nYou get the verdict, score and reasons, plus the VirusTotal report when available. I never scan anything on my own; you press the button.",
 file:"File scan: upload the file in the file scan section (limit 50 MB).\nThe site computes the SHA-256 fingerprint on your device and asks VirusTotal about it, and also inspects the content locally. The file itself is not uploaded.",
@@ -9933,6 +10144,10 @@ no:"I can't find anything on the site that answers that exactly, and I won't gue
 disc:"Note: this is an explanation only, not a substitute for the scan result."
 },
 fr:{
+watch:"La section des sites imitateurs montre des domaines apparus sur un nouveau certificat et portant une marque égyptienne plus un mot de paiement ou d'urgence.\nChaque ligne est \"Dans la liste\" si la preuve est solide, ou \"En examen\" sinon. Aucune ligne ne signifie que nous ayons confirmé le propriétaire du domaine.\nUn jour sans domaine qui passe la barre, la liste reste vide.",
+lookup:"Le champ de recherche accepte n'importe quel domaine ou lien et affiche la même chose qu'une ligne : le bureau d'enregistrement et son adresse d'abus, les enregistrements du domaine, l'hébergement et l'ASN, les serveurs de noms et le certificat.\nCe que le navigateur ne peut pas lire dit pourquoi, au lieu de rester vide.",
+emaili:"Les infos sur l'adresse apparaissent sous chaque adresse de la page, et rien n'est envoyé avant d'appuyer sur son bouton, qui nomme les deux services : api.xposedornot.com pour les fuites et gravatar.com pour le profil.\nEnsuite vous voyez le nombre de fuites et leurs noms, l'existence d'un Gravatar, le fournisseur mail, si DMARC et SPF sont publiés, et si l'adresse est de rôle comme info@ ou jetable.\nLa partie qui demande l'outil local le dit ; le site ne la fait pas.",
+behind:"Les lignes « qui est derrière » disent qui détient le domaine selon les registres publics, pas qui est la personne.\nLe bureau d'enregistrement est la société qui a enregistré le nom, l'hébergement est le réseau du site, et les serveurs de noms indiquent qui gère le DNS.\nQuand le registre masque les données du propriétaire, la ligne le dit et affiche le meilleur contact public suivant avec sa source.",
 what:"CheckLink AI vérifie les liens et fichiers avant que vous les ouvriez.\nIl analyse le lien localement dans votre navigateur (sûr / suspect / dangereux) avec les raisons, puis interroge VirusTotal. Il analyse aussi les fichiers (50 Mo max), montre un aperçu en capture d'écran et propose un plan de secours.",
 link:"Pour vérifier un lien : collez-le dans la zone d'analyse et appuyez sur le bouton.\nVous obtenez le verdict, le score, les raisons et le rapport VirusTotal si disponible. Je ne lance jamais d'analyse moi-même.",
 file:"Analyse de fichier : déposez le fichier dans la section dédiée (limite 50 Mo).\nLe site calcule l'empreinte SHA-256 sur votre appareil et interroge VirusTotal, et inspecte le contenu localement. Le fichier n'est pas envoyé.",
@@ -9951,6 +10166,10 @@ no:"Je ne trouve rien sur le site qui réponde exactement, et je ne devine pas. 
 disc:"Note : simple explication, pas un substitut au résultat de l'analyse."
 },
 de:{
+watch:"Der Bereich Nachahmer-Seiten zeigt Domains, die auf einem neuen Zertifikat erschienen und einen ägyptischen Markennamen plus ein Zahlungs- oder Dringlichkeitswort tragen.\nJede Zeile ist \"Gelistet\", wenn die Belege stark sind, oder \"In Prüfung\", wenn nicht. Keine Zeile bedeutet, dass wir den Inhaber bestätigt haben.\nAn einem Tag ohne Domain, die die Hürde nimmt, bleibt die Liste leer.",
+lookup:"Das Suchfeld nimmt jede Domain oder jeden Link und zeigt dieselben Angaben wie eine Zeile: Registrar und Abuse-Adresse, die eigenen Records, Hosting und ASN, Nameserver und Zertifikat.\nWas der Browser nicht lesen kann, sagt warum, statt leer zu bleiben.",
+emaili:"E-Mail-Infos erscheinen unter jeder Adresse auf der Seite, und nichts wird gesendet, bevor Sie die Schaltfläche drücken, die beide Dienste nennt: api.xposedornot.com für Lecks und gravatar.com für das Profil.\nDann sehen Sie die Zahl der Lecks und ihre Namen, ob ein Gravatar existiert, den Mail-Anbieter, ob DMARC und SPF veröffentlicht sind, und ob die Adresse eine Funktionsadresse wie info@ oder eine Wegwerfadresse ist.\nDer Teil, der das lokale Werkzeug braucht, sagt das; die Seite macht ihn nicht.",
+behind:"Die Zeilen \"wer dahinter steckt\" sagen, wer die Domain laut öffentlichen Registern hält, nicht wer die Person ist.\nDer Registrar ist die Firma, die den Namen registriert hat, Hosting ist das Netz der Seite, und die Nameserver zeigen, wer das DNS betreibt.\nWenn das Register die Daten des Inhabers zurückhält, sagt die Zeile das und zeigt den nächsten öffentlichen Kontakt mit seiner Quelle.",
 what:"CheckLink AI prüft Links und Dateien, bevor Sie sie öffnen.\nEs analysiert den Link lokal im Browser (sicher / verdächtig / gefährlich) mit Gründen und fragt dann VirusTotal ab. Es prüft auch Dateien (bis 50 MB), zeigt eine Screenshot-Vorschau und bietet einen Rettungsplan.",
 link:"Link prüfen: Link in das Scan-Feld einfügen und den Scan-Button drücken.\nSie erhalten Urteil, Punktzahl, Gründe und den VirusTotal-Bericht, falls verfügbar. Ich starte nie selbst einen Scan.",
 file:"Dateiprüfung: Datei im Bereich Dateiprüfung hochladen (Limit 50 MB).\nDie Seite berechnet den SHA-256-Fingerabdruck auf Ihrem Gerät, fragt VirusTotal ab und prüft den Inhalt lokal. Die Datei selbst wird nicht hochgeladen.",
@@ -9969,7 +10188,7 @@ no:"Dazu finde ich nichts Genaues auf der Seite und rate nicht. Fragen Sie zu: S
 disc:"Hinweis: nur eine Erklärung, kein Ersatz für das Scan-Ergebnis."
 }
 };
-KBA.it={
+KBA.it={watch:"La sezione siti imitatori elenca domini comparsi su un certificato nuovo e che portano il nome di un marchio egiziano insieme a una parola di pagamento o di urgenza.\nOgni riga è «In elenco» se le prove sono solide, oppure «In revisione» se non lo sono. Nessuna riga significa che abbiamo confermato chi possiede il dominio.\nSe in un giorno nulla supera il criterio, l'elenco resta vuoto.",lookup:"Il campo di ricerca accetta qualsiasi dominio o link e mostra gli stessi dati di una riga: il registrar e la sua casella per gli abusi, i record del dominio, l'hosting e l'ASN, i nameserver e il certificato.\nCiò che il browser non riesce a leggere dice il motivo, invece di restare vuoto.",emaili:"I dati sull'indirizzo compaiono sotto qualsiasi email nella pagina e nulla viene inviato finché non premi il suo pulsante, che nomina i due servizi: api.xposedornot.com per le violazioni e gravatar.com per il profilo.\nPoi vedi il numero e i nomi delle violazioni, se esiste un Gravatar, il provider della casella, se DMARC e SPF sono pubblicati e se l'indirizzo è di ruolo come info@ o temporaneo.\nLa parte che richiede lo strumento locale lo dice; il sito non la esegue.",behind:"Le righe «chi c'è dietro» dicono chi detiene il dominio secondo i registri pubblici, non chi è la persona.\nIl registrar è l'azienda che ha registrato il nome, l'hosting è la rete su cui sta il sito e i nameserver dicono chi gestisce il DNS.\nQuando il registro nasconde i dati del proprietario, la riga lo dice e mostra il contatto pubblico successivo con la sua fonte.",
 what:"CheckLink AI controlla link e file prima di aprirli.\nAnalizza il link localmente nel browser (sicuro / sospetto / pericoloso) con i motivi, poi interroga VirusTotal. Analizza anche file (max 50 MB), mostra un'anteprima screenshot e offre un piano di soccorso.",
 link:"Per controllare un link: incollalo nel campo di scansione e premi il pulsante.\nOttieni verdetto, punteggio, motivi e il report VirusTotal se disponibile. Non avvio mai scansioni da solo.",
 file:"Scansione file: carica il file nella sezione dedicata (limite 50 MB).\nIl sito calcola l'impronta SHA-256 sul tuo dispositivo, interroga VirusTotal e ispeziona il contenuto localmente. Il file non viene caricato.",
@@ -9987,7 +10206,7 @@ lastp:"Ultima scansione: ",
 no:"Non trovo nel sito nulla che risponda esattamente e non indovino. Prova a chiedere di: scansione, file, VirusTotal, modalità facile, privacy o ultimo risultato.",
 disc:"Nota: solo una spiegazione, non sostituisce il risultato della scansione."
 };
-KBA.es={
+KBA.es={watch:"La sección de sitios imitadores muestra dominios que aparecieron en un certificado nuevo y llevan el nombre de una marca egipcia junto con una palabra de pago o de urgencia.\nCada fila es «Listado» cuando la evidencia es fuerte, o «En revisión» cuando no lo es. Ninguna fila significa que hayamos confirmado quién es el dueño del dominio.\nSi un día nada cumple el criterio, la lista se queda vacía.",lookup:"El cuadro de consulta acepta cualquier dominio o enlace y muestra los mismos datos que una fila: el registrador y su correo para abusos, los registros del dominio, el alojamiento y el ASN, los servidores de nombres y el certificado.\nLo que el navegador no puede leer dice por qué, en lugar de quedarse en blanco.",emaili:"Los datos del correo aparecen bajo cualquier dirección de la página, y no se envía nada hasta que pulsas su botón, que nombra los dos servicios: api.xposedornot.com para filtraciones y gravatar.com para el perfil.\nDespués ves el número y los nombres de las filtraciones, si existe un Gravatar, el proveedor del buzón, si DMARC y SPF están publicados, y si la dirección es de rol como info@ o desechable.\nLa parte que necesita la herramienta local lo dice; el sitio no la hace.",behind:"Las líneas de «quién está detrás» dicen quién tiene el dominio según los registros públicos, no quién es la persona.\nEl registrador es la empresa que registró el nombre, el alojamiento es la red donde está el sitio, y los servidores de nombres dicen quién gestiona su DNS.\nCuando el registro oculta los datos del dueño, la fila lo dice y muestra el siguiente contacto público con su fuente.",
 what:"CheckLink AI revisa enlaces y archivos antes de abrirlos.\nAnaliza el enlace localmente en tu navegador (seguro / sospechoso / peligroso) con los motivos y luego consulta VirusTotal. También analiza archivos (hasta 50 MB), muestra una vista previa y ofrece un plan de rescate.",
 link:"Para revisar un enlace: pégalo en el cuadro de análisis y pulsa el botón.\nObtienes veredicto, puntuación, motivos y el informe de VirusTotal si está disponible. Nunca inicio análisis por mi cuenta.",
 file:"Análisis de archivos: sube el archivo en la sección correspondiente (límite 50 MB).\nEl sitio calcula la huella SHA-256 en tu dispositivo, consulta VirusTotal e inspecciona el contenido localmente. El archivo no se sube.",
@@ -10005,7 +10224,7 @@ lastp:"Último análisis: ",
 no:"No encuentro en el sitio nada que responda exactamente y no adivino. Prueba con: análisis, archivos, VirusTotal, modo fácil, privacidad o último resultado.",
 disc:"Nota: solo una explicación, no sustituye el resultado del análisis."
 };
-KBA.zh={
+KBA.zh={watch:"仿冒网站部分列出的是在新证书上出现、同时带有埃及品牌名和支付或催促类词语的域名。\n证据充分时每行标为“已列入”，证据不足时标为“待复核”。没有任何一行，表示我们并未确认域名归谁所有。\n如果某天没有符合标准的，列表保持为空。",lookup:"查询框可以输入任何域名或链接，显示与列表中相同的信息：注册商及其滥用投诉邮箱、域名自身的记录、主机和 ASN、名称服务器以及证书。\n浏览器读不到的部分会说明原因，而不是留空。",emaili:"邮箱信息出现在页面上任何地址的下方，在你按下它的按钮之前不会发送任何内容，按钮会写明两个服务：api.xposedornot.com 用于泄露查询，gravatar.com 用于头像资料。\n随后你会看到泄露的数量和名称、是否存在 Gravatar、邮箱服务商、DMARC 和 SPF 是否已发布，以及该地址是否为 info@ 这类角色地址或临时地址。\n需要本地工具的部分会说明需要工具，网站本身不做这件事。",behind:"“背后是谁”这几行说的是根据公开记录谁持有该域名，而不是那个人是谁。\n注册商是注册该名称的公司，主机是网站所在的网络，名称服务器说明谁在管理它的 DNS。\n当注册局隐藏所有者信息时，这一行会说明是隐藏的，并给出下一个公开联系方式及其来源。",
 what:"CheckLink AI 在你打开之前检查链接和文件。\n它先在浏览器本地分析链接（安全 / 可疑 / 危险）并给出原因，再查询 VirusTotal。还支持文件扫描（最大 50 MB）、网页截图预览，以及危险时的救援计划。",
 link:"检查链接：把链接粘贴到扫描框，点击扫描按钮。\n你会看到结论、分数、原因，以及可用时的 VirusTotal 报告。我不会自己发起扫描。",
 file:"文件扫描：在文件扫描区上传文件（上限 50 MB）。\n网站在你的设备上计算 SHA-256 指纹并查询 VirusTotal，同时在本地检查内容。文件本身不会上传。",
@@ -10023,7 +10242,7 @@ lastp:"最近一次扫描：",
 no:"网站里没有能准确回答这个问题的内容，我不会瞎猜。可以问：扫描、文件、VirusTotal、简易模式、隐私或最近结果。",
 disc:"提示：这只是说明，不能替代扫描结果。"
 };
-KBA.hi={
+KBA.hi={watch:"नकली साइट वाले हिस्से में वे डोमेन दिखते हैं जो किसी नए सर्टिफ़िकेट पर आए और जिनमें किसी मिस्र के ब्रांड का नाम भुगतान या जल्दबाज़ी वाले शब्द के साथ है।\nहर पंक्ति «सूची में» होती है जब सबूत मज़बूत हों, और «समीक्षा में» जब न हों। कोई पंक्ति न होने का मतलब है कि हमने डोमेन का मालिक कौन है, इसकी पुष्टि नहीं की।\nजिस दिन कुछ भी मानक पर खरा न उतरे, सूची खाली रहती है।",lookup:"खोज बॉक्स कोई भी डोमेन या लिंक लेता है और वही जानकारी दिखाता है जो एक पंक्ति में होती है: रजिस्ट्रार और उसका एब्यूज़ मेल, डोमेन के रिकॉर्ड, होस्टिंग और ASN, नेमसर्वर और सर्टिफ़िकेट।\nजो ब्राउज़र नहीं पढ़ सकता, वह खाली रहने के बजाय कारण बताता है।",emaili:"ईमेल की जानकारी पेज पर किसी भी पते के नीचे दिखती है, और जब तक आप उसका बटन नहीं दबाते कुछ नहीं भेजा जाता; बटन दोनों सेवाओं के नाम बताता है: लीक के लिए api.xposedornot.com और प्रोफ़ाइल के लिए gravatar.com।\nफिर आपको लीक की संख्या और नाम, Gravatar है या नहीं, मेलबॉक्स प्रोवाइडर, DMARC और SPF प्रकाशित हैं या नहीं, और पता info@ जैसा रोल पता है या अस्थायी — यह सब दिखता है।\nजो हिस्सा लोकल टूल चाहता है वह बता देता है; साइट वह नहीं करती।",behind:"«कौन है इसके पीछे» वाली पंक्तियाँ सार्वजनिक रिकॉर्ड के मुताबिक़ बताती हैं कि डोमेन किसके पास है, यह नहीं कि व्यक्ति कौन है।\nरजिस्ट्रार वह कंपनी है जिसने नाम दर्ज किया, होस्टिंग वह नेटवर्क है जिस पर साइट है, और नेमसर्वर बताते हैं कि DNS कौन चलाता है।\nजब रजिस्ट्री मालिक की जानकारी छिपाती है, पंक्ति यह बताती है और स्रोत के साथ अगला सार्वजनिक संपर्क दिखाती है।",
 what:"CheckLink AI लिंक और फ़ाइल खोलने से पहले उन्हें जाँचता है।\nयह लिंक को आपके ब्राउज़र में स्थानीय रूप से जाँचकर (सुरक्षित / संदिग्ध / ख़तरनाक) कारणों के साथ नतीजा देता है, फिर VirusTotal से पूछता है। फ़ाइल स्कैन (50 MB तक), स्क्रीनशॉट प्रीव्यू और बचाव योजना भी है।",
 link:"लिंक जाँचने के लिए: उसे स्कैन बॉक्स में पेस्ट करें और स्कैन बटन दबाएँ।\nआपको नतीजा, स्कोर, कारण और उपलब्ध होने पर VirusTotal रिपोर्ट मिलेगी। मैं ख़ुद कभी स्कैन शुरू नहीं करता।",
 file:"फ़ाइल स्कैन: फ़ाइल स्कैन वाले हिस्से में फ़ाइल अपलोड करें (सीमा 50 MB)।\nसाइट आपके डिवाइस पर SHA-256 फ़िंगरप्रिंट निकालकर VirusTotal से पूछती है और सामग्री को स्थानीय रूप से जाँचती है। फ़ाइल अपलोड नहीं होती।",
@@ -10042,8 +10261,9 @@ no:"साइट में इसका सटीक जवाब नहीं �
 disc:"नोट: यह सिर्फ़ समझाइश है, स्कैन नतीजे का विकल्प नहीं।"
 };
 var KWA={
+watch:"lookalike sites|look alike sites|lookalike section|lookalike list|the lookalike|fake egyptian|birth watch|new certificate|domains on a new certificate|قسم مواقع مقلدة|المواقع المقلدة|قائمة المواقع المقلدة|دومين مقلد|شهادة جديدة|مواقع مشابهة|مقلد|sites imitateurs|sites imitateur|nachahmer|nachahmer-seiten|sitios imitadores|siti imitatori|仿冒网站|仿冒|नकली साइट|नक़ली साइट|仿冒站点|仿冒网站部分",lookup:"lookup box|the lookup|look up a domain|check a domain|domain lookup|خانة الفحص|خانة البحث|خانة الدومين|افحص دومين|دومين معين|ابحث عن دومين|domain suchen|buscar dominio|cerca dominio|rechercher un domaine|查询域名|खोज बॉक्स|डोमेन खोज|डोमेन जाँच",emaili:"email intel|email check|breach|gravatar|معلومات الإيميل|فحص الإيميل|تسريب|تسريبات|fuite|violazione|filtración|泄露|लीक|ईमेल जानकारी|ईमेल जाँच|邮箱信息|邮箱查询|泄露",behind:"who is behind|who owns|owner of the domain|مين ورا الدومين|من ورا الدومين|صاحب الدومين|مالك الدومين|qui est derrière|wer steckt dahinter|wer steckt hinter|quién está detrás|chi c'è dietro|डोमेन के पीछे|डोमेन का मालिक|域名背后|域名归谁|背后是谁",
 what:"what is this|about the site|ايه ده|ايه الموقع|الموقع ده|بيعمل ايه|يعمل ايه|ما هذا|ما هو الموقع|qu'est-ce|à quoi sert|was ist|wofür|cos'è|a cosa serve|qué es|para qué sirve|什么是|是什么|这个网站|क्या है|यह साइट",
-link:"scan a link|check a link|url|افحص رابط|ازاي افحص|فحص الرابط|رابط|لينك|فحص لينك|vérifier un lien|analyser un lien|lien|link prüfen|link scannen|collegamento|controllare un link|enlace|revisar un enlace|检查链接|扫描链接|链接|लिंक|जाँच",
+link:"scan a link|check a link|url|افحص رابط|ازاي افحص|فحص الرابط|رابط|لينك|فحص لينك|vérifier un lien|analyser un lien|lien|link prüfen|link scannen|link|collegamento|controllare un link|enlace|revisar un enlace|检查链接|扫描链接|链接|लिंक|जाँच|जांच",
 file:"file|upload|sha|hash|ملف|ملفات|رفع|فحص ملف|fichier|datei|hochladen|file scan|archivo|subir|文件|上传|फ़ाइल|फाइल",
 vt:"virustotal|virus total|فيروس توتال|فيرس توتال|engines|محركات|moteurs|vt|病毒|引擎|वायरस",
 easy:"easy mode|simple mode|mode|مود|وضع|accessib|الوضع المبسط|وضع مبسط|مبسط|بسيط|mode facile|einfacher modus|modalità facile|modo fácil|简易|आसान मोड",
@@ -10061,7 +10281,11 @@ ar:{t:"مساعد CheckLink",ph:"اكتب سؤالك هنا",send:"إرسال",m
 en:{t:"CheckLink Assistant",ph:"Type your question...",send:"Send",mic:"Speak",live:"Live voice chat",listen:"Listen",clear:"Clear",hi:"Hi! I'm the CheckLink assistant. Ask me about the site's sections or your latest scan result, by text or voice.",think:"Thinking...",lst:"Listening...",spk:"Speaking...",nov:"This browser doesn't support speech recognition. Try Chrome or Edge, or type your question.",nos:"This browser doesn't support speech playback.",nov2:"No installed voice for this language on your device, so the default voice will be used.",err:"Voice problem: ",perm:"Microphone permission is needed.",stop:"Stop",chk:"Put this link in the scan box",you:"You",bot:"Assistant",lang:"en-US"},
 fr:{t:"Assistant CheckLink",ph:"Posez votre question...",send:"Envoyer",mic:"Parler",live:"Conversation vocale",listen:"Écouter",clear:"Effacer",hi:"Bonjour ! Je suis l'assistant CheckLink. Posez-moi des questions sur le site ou votre dernier résultat, par écrit ou à la voix.",think:"Je réfléchis...",lst:"J'écoute...",spk:"Je parle...",nov:"Ce navigateur ne gère pas la reconnaissance vocale. Essayez Chrome ou Edge, ou écrivez.",nos:"Ce navigateur ne gère pas la lecture vocale.",nov2:"Aucune voix installée pour cette langue, la voix par défaut sera utilisée.",err:"Problème vocal : ",perm:"L'autorisation du micro est nécessaire.",stop:"Arrêter",chk:"Mettre ce lien dans la zone d'analyse",you:"Vous",bot:"Assistant",lang:"fr-FR"},
 de:{t:"CheckLink-Assistent",ph:"Frage eingeben...",send:"Senden",mic:"Sprechen",live:"Sprachchat",listen:"Anhören",clear:"Löschen",hi:"Hallo! Ich bin der CheckLink-Assistent. Fragen Sie mich zu den Bereichen der Seite oder Ihrem letzten Ergebnis, per Text oder Sprache.",think:"Ich überlege...",lst:"Ich höre zu...",spk:"Ich spreche...",nov:"Dieser Browser unterstützt keine Spracherkennung. Nutzen Sie Chrome oder Edge oder tippen Sie.",nos:"Dieser Browser unterstützt keine Sprachausgabe.",nov2:"Keine installierte Stimme für diese Sprache, es wird die Standardstimme genutzt.",err:"Sprachproblem: ",perm:"Mikrofonerlaubnis erforderlich.",stop:"Stopp",chk:"Diesen Link ins Scan-Feld setzen",you:"Sie",bot:"Assistent",lang:"de-DE"},
-it:{t:"Assistente CheckLink",ph:"Scrivi la tua domanda...",send:"Invia",mic:"Parla",live:"Chat vocale",listen:"Ascolta",clear:"Cancella",hi:"Ciao! Sono l'assistente CheckLink. Chiedimi delle sezioni del sito o dell'ultimo risultato, a testo o a voce.",think:"Sto pensando...",lst:"Ti ascolto...",spk:"Sto parlando...",nov:"Questo browser non supporta il riconoscimento vocale. Prova Chrome o Edge, oppure scrivi.",nos:"Questo browser non supporta la lettura vocale.",nov2:"Nessuna voce installata per questa lingua, userò quella predefinita.",err:"Problema vocale: ",perm:"Serve il permesso del microfono.",stop:"Stop",chk:"Metti questo link nel campo di scansione",you:"Tu",bot:"Assistente",lang:"it-IT"},
+it:{
+watch:"La sezione dei siti imitatori elenca domini comparsi su un certificato nuovo e che portano un marchio egiziano più una parola di pagamento o di urgenza.\nOgni riga è \"In elenco\" se la prova è solida, oppure \"In esame\" se non lo è. Nessuna riga significa che abbiamo confermato chi possiede il dominio.\nIn un giorno senza domini che superano la soglia, l'elenco resta vuoto.",
+lookup:"Il campo di ricerca accetta qualsiasi dominio o link e mostra le stesse informazioni di una riga: il registrar e il suo indirizzo abuse, i record del dominio, hosting e ASN, i nameserver e il certificato.\nCiò che il browser non può leggere dice perché, invece di restare vuoto.",
+emaili:"Le info sull'indirizzo compaiono sotto ogni indirizzo della pagina, e nulla viene inviato finché non premi il suo pulsante, che nomina i due servizi: api.xposedornot.com per le violazioni e gravatar.com per il profilo.\nPoi vedi il numero di violazioni e i nomi, se esiste un Gravatar, il provider di posta, se DMARC e SPF sono pubblicati, e se l'indirizzo è di ruolo come info@ o usa e getta.\nLa parte che richiede lo strumento locale lo dice; il sito non la fa.",
+behind:"Le righe \"chi c'è dietro\" dicono chi detiene il dominio secondo i registri pubblici, non chi è la persona.\nIl registrar è la società che ha registrato il nome, l'hosting è la rete del sito e i nameserver dicono chi gestisce il DNS.\nQuando il registro nasconde i dati del proprietario, la riga lo dice e mostra il miglior contatto pubblico successivo con la sua fonte.",t:"Assistente CheckLink",ph:"Scrivi la tua domanda...",send:"Invia",mic:"Parla",live:"Chat vocale",listen:"Ascolta",clear:"Cancella",hi:"Ciao! Sono l'assistente CheckLink. Chiedimi delle sezioni del sito o dell'ultimo risultato, a testo o a voce.",think:"Sto pensando...",lst:"Ti ascolto...",spk:"Sto parlando...",nov:"Questo browser non supporta il riconoscimento vocale. Prova Chrome o Edge, oppure scrivi.",nos:"Questo browser non supporta la lettura vocale.",nov2:"Nessuna voce installata per questa lingua, userò quella predefinita.",err:"Problema vocale: ",perm:"Serve il permesso del microfono.",stop:"Stop",chk:"Metti questo link nel campo di scansione",you:"Tu",bot:"Assistente",lang:"it-IT"},
 es:{t:"Asistente CheckLink",ph:"Escribe tu pregunta...",send:"Enviar",mic:"Hablar",live:"Chat de voz",listen:"Escuchar",clear:"Borrar",hi:"¡Hola! Soy el asistente de CheckLink. Pregúntame por las secciones del sitio o tu último resultado, por texto o voz.",think:"Pensando...",lst:"Te escucho...",spk:"Hablando...",nov:"Este navegador no admite reconocimiento de voz. Prueba Chrome o Edge, o escribe.",nos:"Este navegador no admite lectura por voz.",nov2:"No hay voz instalada para este idioma, se usará la predeterminada.",err:"Problema de voz: ",perm:"Se necesita permiso del micrófono.",stop:"Detener",chk:"Poner este enlace en el cuadro de análisis",you:"Tú",bot:"Asistente",lang:"es-ES"},
 zh:{t:"CheckLink 助手",ph:"输入你的问题...",send:"发送",mic:"说话",live:"语音对话",listen:"朗读",clear:"清除",hi:"你好！我是 CheckLink 助手。可以用文字或语音问我网站各部分或最近的扫描结果。",think:"思考中...",lst:"正在听...",spk:"正在说...",nov:"此浏览器不支持语音识别。请用 Chrome 或 Edge，或直接输入。",nos:"此浏览器不支持语音朗读。",nov2:"设备上没有该语言的语音，将使用默认语音。",err:"语音问题：",perm:"需要麦克风权限。",stop:"停止",chk:"把此链接放入扫描框",you:"你",bot:"助手",lang:"zh-CN"},
 hi:{t:"CheckLink सहायक",ph:"अपना सवाल लिखें...",send:"भेजें",mic:"बोलें",live:"वॉइस चैट",listen:"सुनें",clear:"मिटाएँ",hi:"नमस्ते! मैं CheckLink सहायक हूँ। साइट के हिस्सों या आख़िरी स्कैन नतीजे के बारे में लिखकर या बोलकर पूछें।",think:"सोच रहा हूँ...",lst:"सुन रहा हूँ...",spk:"बोल रहा हूँ...",nov:"यह ब्राउज़र आवाज़ पहचान नहीं करता। Chrome या Edge आज़माएँ, या लिखें।",nos:"यह ब्राउज़र आवाज़ में पढ़ना नहीं करता।",nov2:"इस भाषा की आवाज़ इंस्टॉल नहीं है, डिफ़ॉल्ट आवाज़ इस्तेमाल होगी।",err:"आवाज़ की समस्या: ",perm:"माइक की अनुमति चाहिए।",stop:"रोकें",chk:"इस लिंक को स्कैन बॉक्स में डालें",you:"आप",bot:"सहायक",lang:"hi-IN"}
@@ -10135,23 +10359,43 @@ function lastText(){
 }
 
 function items(){var a=window.__ITEMS&&window.__ITEMS.guideItems;return a?a.filter(function(x){return x.key!=='kit'}):[]}
+/* Words that appear inside tool names but say nothing about what the visitor wants.
+   "ADN del engaño" used to match the Spanish question "... del fútbol" on the word
+   "del" and answer with the DNA tool. A match on one of these is not a match. */
+var CLSTOP={};
+("the and for with you your are was has have how what when where which this that its not but can does did from into one two all any own out get see use may our who why will than then they them there these those very just like make made more most some such only also over after before again other same both each few off per via site page "
++"der die das den dem des ein eine einer eines und oder ist sind war für mit von zu zum zur auf aus bei nach über unter nicht auch dass wie was wer wo wenn dann sie ihr ich du er es wir mein dein sein ihre ob als nur noch schon sehr kann kannst wird werden hat haben hatte im am an um so man "
++"el la los las un una unos unas del de y o que qué es son está esta este esto con por para en al se su sus mi tu te le les lo como cómo más muy pero si sí hay ha han fue ser estar cuando cuándo donde dónde quien quién todo todos otra otro "
++"le la les un une des du de et ou est sont que qui quoi comment pour par dans sur avec sans au aux ce cet cette ces mon ma mes ton ta tes son sa ses il elle ils elles on nous vous je tu ne pas plus très mais comme quand où être avoir fait faire peut tout tous "
++"il lo la i gli le un uno una di del della dei degli delle e o è sono che chi cosa come per con senza nel nella su da al alla ai alle questo questa questi queste mio mia tuo tua suo sua mi ti ci vi non più molto ma se quando dove essere avere fa fare può tutto tutti "
++"من في على عن الى الي مع هذا هذه ده دي هو هي هم انا انت احنا كان كانت يكون ايه إيه كيف ازاي ليه هل لا نعم او أو ثم قد كل بعض غير بين عند بعد قبل حتي حتى زي بس كده ال "
++"का की के को में है हैं और या पर से ने एक यह वह कि तो भी नहीं क्या कैसे कौन कब कहाँ हो कर करना साथ लिए जो था थी थे हूँ हूं "
++"什么 怎么 如何 这个 那个 可以 我的 你的 我是 你是 一个").split(/\s+/).forEach(function(w){if(w)CLSTOP[w]=1});
+/* Off-topic chit-chat: opinions, likes, jokes, weather, sport, general knowledge.
+   When the question is one of those and the tool match is only incidental, the
+   honest answer is the off-topic line, not a tool description. */
+var CLOPIN=/(what do you think|do you think|do you like|your favou?rite|tell me a joke|a joke|weather|who won|what'?s your opinion|how are you doing today|what'?s up|qué opinas|que opinas|qué piensas|que piensas|te gusta|te gustan|tu favorit|un chiste|el tiempo|quién ganó|was hältst du|was denkst du|magst du|gefällt dir|einen witz|das wetter|wer hat gewonnen|que penses-tu|qu'?est-ce que tu penses|tu aimes|tu préfères|une blague|la météo|qui a gagné|cosa pensi|cosa ne pensi|ti piace|ti piacciono|una barzelletta|il meteo|chi ha vinto|ايه رايك|إيه رأيك|رايك ايه|بتفكر|بتحب|تحب|نكته|نكتة|الطقس|الجو|مين كسب|كورة|كره القدم|क्या सोचते|तुम्हें कैसा|पसंद|मज़ाक|मजाक|मौसम|कौन जीता|क्रिकेट|फुटबॉल|你觉得|你怎么看|你认为|你喜欢|笑话|天气|谁赢了|足球)/;
+/* Words that really are about this site. A chit-chat question that contains one of
+   these is a site question and keeps its normal answer. */
+var CLSITE=/(scan|check|link|url|file|upload|email|e-mail|virustotal|virus total|domain|lookalike|look alike|learning|lesson|course|quiz|section|tool|qr|radar|breach|header|screenshot|privacy|easy mode|resc|فحص|رابط|لينك|ملف|ايميل|إيميل|فيروس|دومين|مقلد|التعلم|دروس|كورس|اختبار|قسم|شهادة|رادار|رسالة|تسريب|سكرين|خصوصية|prüf|scann|datei|e-mail|lernbereich|lektion|bereich|werkzeug|nachahmer|datenschutz|vérifi|analys|lien|fichier|domaine|imitateur|apprentissage|leçon|section|outil|confidentialité|revis|escane|analiz|enlace|archivo|correo|dominio|imitador|aprendizaje|lección|herramienta|privacidad|controll|scansion|analizz|dominio|imitat|apprendimento|lezione|strumento|riservatezza|जाँच|जांच|स्कैन|लिंक|फ़ाइल|फाइल|ईमेल|डोमेन|नकली|सीख|पाठ|क्विज़|टूल|गोपनीयता|检查|扫描|链接|文件|邮件|域名|仿冒|学习|课程|工具|隐私|二维码)/;
 function toolScore(q,it,l){
-  var nq=norm(q),s=0,names=[it[l]&&it[l].n,it.ar&&it.ar.n,it.en&&it.en.n];
+  var nq=norm(q),s=0,strong=0,names=[it[l]&&it[l].n,it.ar&&it.ar.n,it.en&&it.en.n];
   names.forEach(function(n){if(!n)return;var nn=norm(n);
-    if(nn.length>=3&&nq.indexOf(nn)>-1)s=Math.max(s,20);
-    if(it.key!=='link'&&it.key!=='upload')nn.split(/[\s\/\-«»“”()]+/).forEach(function(w){if(w.length>=3&&hit(nq,w)&&!/^(scan|link|file|check)$/.test(w))s=Math.max(s,6+w.length)});
-    if(/[㐀-鿿]/.test(nn)){for(var i=0;i<nn.length-1;i++){var g=nn.substr(i,2);if(nq.indexOf(g)>-1)s=Math.max(s,8)}}});
-  var kw=TOOLKW[it.key];if(kw)kw.split('|').forEach(function(w){w=norm(w);if(w&&hit(nq,w))s=Math.max(s,6+Math.min(w.length,8))});
-  return s;
+    if(nn.length>=3&&nq.indexOf(nn)>-1){s=Math.max(s,20);strong=1;}
+    if(it.key!=='link'&&it.key!=='upload')nn.split(/[\s\/\-«»“”()]+/).forEach(function(w){
+      if(w.length>=4&&!CLSTOP[w]&&hit(nq,w)&&!/^(scan|link|file|check)$/.test(w))s=Math.max(s,6+w.length)});
+    if(/[㐀-鿿]/.test(nn)){for(var i=0;i<nn.length-1;i++){var g=nn.substr(i,2);if(nq.indexOf(g)>-1&&!CLSTOP[g])s=Math.max(s,8)}}});
+  var kw=TOOLKW[it.key];if(kw)kw.split('|').forEach(function(w){w=norm(w);if(w&&!CLSTOP[w]&&hit(nq,w)){s=Math.max(s,6+Math.min(w.length,8));strong=1}});
+  return {s:s,strong:strong};
 }
 function toolAnswer(q){
-  var l=L(),best=null,bs=0;
-  items().forEach(function(it){var s=toolScore(q,it,l);if(s>bs){bs=s;best=it}});
+  var l=L(),best=null,bs=0,bstrong=0;
+  items().forEach(function(it){var r=toolScore(q,it,l);if(r.s>bs){bs=r.s;best=it;bstrong=r.strong}});
   if(!best||bs<8)return null;
   var d=best[l]||best.en;if(!d)return null;
   var t=d.n+' — '+d.w;
   if(!isEasy()&&d.s&&d.s.length)t+='\n'+UIB[l].steps+'\n'+d.s.map(function(x,i){return (i+1)+'. '+x}).join('\n');
-  return{t:t,score:bs};
+  return{t:t,score:bs,strong:!!bstrong};
 }
 function lvl(s){return s>=50?'d':s>=25?'m':'s'}
 function clean(x){return String(x==null?'':x).replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim()}
@@ -10179,10 +10423,32 @@ function scanIntent(q){
   if(/لينك|رابط|link|url|lien|lien|enlace|collegamento|链接|लिंक|نتيجة|result/.test(nq))return lastUrl();
   return null;
 }
+function guideHit(q){
+  var n=norm(q);
+  if(/lookalike sites|look alike sites|lookalike section|lookalike list|birth watch|new certificate|fake egyptian|المواقع المقلدة|قسم مواقع مقلدة|قائمة المواقع المقلدة|دومين مقلد|شهادة جديدة|sites imitateurs|nachahmer-seiten|sitios imitadores|siti imitatori|仿冒网站|仿冒站点|नकली साइट|नक़ली साइट/.test(n))return 'watch';
+  if(/lookup box|the lookup|look up a domain|خانة الفحص|خانة البحث|خانة الدومين|खोज बॉक्स|डोमेन खोज|डोमेन जाँच|查询框|域名查询/.test(n))return 'lookup';
+  if(/email intel|email check|breach|gravatar|معلومات الإيميل|فحص الإيميل|تسريب|تسريبات|ईमेल जानकारी|ईमेल जाँच|लीक|邮箱信息|邮箱查询|泄露/.test(n))return 'emaili';
+  if(/who is behind|who owns|owner of the domain|مين ورا الدومين|من ورا الدومين|صاحب الدومين|مالك الدومين|qui est derrière|wer steckt dahinter|wer steckt hinter|quién está detrás|chi c'è dietro|डोमेन के पीछे|डोमेन का मालिक|域名背后|域名归谁|背后是谁/.test(n))return 'behind';
+  return null;
+}
 function answer(q){
   var K=KBA[L()],t=topic(q);
+  var cs=(typeof clSmall==='function')?clSmall(q):null;
+  if(cs) return {t:cs};
+  /* An opinion, a like, a joke, the weather, sport: outside what this site does.
+     A tool word that happens to appear in such a question does not turn it into a
+     tool question, so this comes before any topic or tool matching. */
+  var _nq2=norm(q);
+  if(CLOPIN.test(_nq2)&&!CLSITE.test(_nq2)){
+    var _l4=(document.documentElement.lang||'ar').slice(0,2);
+    var _G4=(typeof CLG==='object'&&CLG)?(CLG[_l4]||CLG.en):null;
+    return {t:_G4?_G4.offtopic:K.no};
+  }
+  var gh=guideHit(q);
+  if(gh && K[gh]) return {t:K[gh]+'\n'+K.disc};
   var su=scanIntent(q);if(su)return{scan:su,t:UIB[L()].scanning};
-  var sx=sectionFromText(q,16);if(sx&&t!=='last')return{t:sectionAnswer(sx,q,false)};
+  var guide=(t==='watch'||t==='lookup'||t==='emaili'||t==='behind');
+  var sx=guide?null:sectionFromText(q,16);if(sx&&t!=='last')return{t:sectionAnswer(sx,q,false)};
   var s2=smallKind2(q),S2=SM2[L()];
   if(s2==='more')return{t:S2.more};
   if(s2==='tools')return{t:toolsList()};
@@ -10194,8 +10460,19 @@ function answer(q){
   if(sk==='greet'&&!t)return{t:S.greet};
   if(!t&&String(q).match(URLR))t='link';
   var ta=toolAnswer(q);
-  if(ta&&(!t||t==='link'||t==='file'||t==='what'||ta.score>=14)&&t!=='last')return{t:ta.t};
-  if(!t)return{t:K.no};
+  if(ta&&t!=='last'){
+    /* chit-chat that happens to contain a tool word ("¿qué opinas del fútbol?") gets the
+       off-topic line, unless the visitor really named a tool or a part of the site */
+    if(!t&&CLOPIN.test(norm(q))&&!ta.strong){
+      var _lg2=(document.documentElement.lang||'ar').slice(0,2);
+      var _G2=(typeof CLG==='object'&&CLG)?(CLG[_lg2]||CLG.en):null;
+      return {t:_G2?_G2.offtopic:K.no};
+    }
+    if(!t||t==='link'||t==='file'||t==='what'||ta.score>=14)return{t:ta.t};
+  }
+  if(!t){ var _lg=(document.documentElement.lang||'ar').slice(0,2);
+    var _G=(typeof CLG==='object'&&CLG)?(CLG[_lg]||CLG.en):null;
+    return {t:_G?_G.offtopic:K.no}; }
   if(t==='last'){var sm=summary();return{t:sm||lastText()}}
   var a=K[t]||K.no;
   if(isEasy())a=a.split('\n')[0];
@@ -10563,6 +10840,7 @@ var ctx={keys:null,topic:null,last:''};
 var answer0=answer;
 answer=function(q){
   var l=L(),F=FLX[l],nq=norm(q).trim();
+  if(typeof clSmall==='function'){var _cs=clSmall(q);if(_cs)return{t:_cs};}
   if(nq.length<=16&&fk(q,'ack')&&!fk(q,'more')&&!/[?؟]/.test(q))return{t:F.ack};
   if(fk(q,'simp')&&ctx.last){var fl=ctx.last.split('\n').filter(function(x){return x.trim()});var one=fl[0]+(fl[1]&&fl[0].length<70?' '+fl[1]:'');return{t:F.simp+one}}
   if(nq.length<=40&&fk(q,'more')){
@@ -12935,6 +13213,1277 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
   window.__jscMount = mount;
 })();
 
+</script>
+<script id="clwScript">
+/* ===== CheckLink birth watch (مواقع مقلدة) — reads watchlist.json next to index.html ===== */
+(function(){
+  var T = {
+    "ar": {
+      "nav": "مواقع مقلدة",
+      "who": "مين ورا الدومين",
+      "whoNone": "مفيش حاجة منشورة",
+      "hide": "إخفاء القسم",
+      "show": "إظهار القسم",
+      "note": "كل صف هنا مرشح للمراجعة، مش حكم على حد. التسجيل والاستضافة والتواصل بتقول مين ماسك الدومين، مش مين الشخص.",
+      "title": "مواقع مقلدة ظهرت على شهادة جديدة",
+      "sub": "مش قايمة دومينات اتسجلت النهارده. الدومين بيدخل هنا لما شهادة إنترنت جديدة تطلع باسمه وهو حامل اسم علامة مصرية مع كلمة دفع أو استعجال. كل صف بيقول تاريخ التسجيل وأول شهادة شفناها، والدليل اللي بنى عليه — مش حكم.",
+      "all": "الكل",
+      "listed": "مُدرج",
+      "review": "للمراجعة",
+      "allBrands": "كل العلامات",
+      "search": "دوّر على دومين أو كلمة…",
+      "certs": "شهادة اتفحصت",
+      "matches": "دومين مطابق لعلامة + كلمة دفع",
+      "recent": "منها اتسجل خلال ١٢٠ يوم",
+      "bCerts": "من سجلات شفافية الشهادات",
+      "bMatches": "براند + كلمة دفع",
+      "bRecent": "آخر ١٢٠ يوم",
+      "bPub": "كل الشروط اتحققت",
+      "bRev": "دليل ناقص أو تاريخ مش معروف",
+      "pub": "دخل القايمة بدليل قوي",
+      "rev": "تحت المراجعة",
+      "brands": "علامة مراقبة",
+      "brand": "العلامة",
+      "firstCert": "أول شهادة شفناها",
+      "entered": "دخل القايمة",
+      "reg": "تاريخ التسجيل",
+      "regUnknown": "غير معروف",
+      "regNA": "غير متاح (سجل .eg)",
+      "registrar": "المسجّل",
+      "host": "الاستضافة",
+      "age": "يوم",
+      "ev": "الدليل",
+      "report": "بلّغ وتابع",
+      "reasons": "سبب الحالة",
+      "ns": "سيرفرات الأسماء",
+      "asn": "ASN",
+      "archive": "أرشيف",
+      "route": "مسار البلاغ",
+      "gaps": "نواقص",
+      "none": "مفيش",
+      "cf": "خلف Cloudflare",
+      "freshReg": "تسجيل جديد",
+      "freshCert": "شهادة جديدة",
+      "freshCertEg": "شهادة جديدة · تاريخ التسجيل غير متاح",
+      "stale": "قديم — مش جديد",
+      "emptyT": "القايمة فاضية",
+      "emptyListed": "مفيش دومين عدّى الدليل النهارده. القايمة بتفضل فاضية لحد ما يجي واحد بدليل حقيقي.",
+      "emptyFilter": "مفيش صفوف مطابقة للفلتر ده.",
+      "noData": "مش قادر أقرا القايمة",
+      "noDataP": "ملف watchlist.json مش موجود جانب الصفحة. مفيش صفوف وهمية بدلًا منه.",
+      "foot": "لو دومينك ظهر هنا وانت شركة حقيقية، ابعتلنا من «تواصل معنا» وهنشيله ونسجّل السبب. اليوم اللي مفيش فيه دومين عدّى الدليل، القايمة بتفضل فاضية.",
+      "mTitle": "بلّغ وتابع",
+      "mHint": "ده مسار البلاغ للدومين ده. مفيش حاجة بتتبعت لوحدها: البلاغ بيتبعت من إيميل الموقع بعد مراجعة، والنتيجة بتتسجّل على الدومين.",
+      "copy": "انسخ نص البلاغ",
+      "copied": "اتنسخ",
+      "mark": "سجّل: اتبعت",
+      "close": "إغلاق",
+      "marked": "اتسجّل محليًا إنك بعت بلاغ للدومين ده. مش بيتبعت للسيرفر.",
+      "ready": "المسار كامل: فيه إيميل بلاغات.",
+      "notReady": "المسار ناقص: مفيش إيميل بلاغات في السجل.",
+      "gapMap": {
+        "no_abuse_contact_in_rdap": "السجل العام مش ناشر إيميل بلاغات",
+        "cloudflare_in_front_report_to_host_not_origin": "الموقع خلف Cloudflare، فالبلاغ بيروح للاستضافة مش للسيرفر الأصلي",
+        "hosting_asn_unknown": "شبكة الاستضافة مش معروفة",
+        "brand_security_txt_not_found": "العلامة نفسها مش ناشرة security.txt"
+      }
+    },
+    "en": {
+      "nav": "Lookalike sites",
+      "who": "Who is behind it",
+      "whoNone": "nothing published",
+      "hide": "Hide this section",
+      "show": "Show this section",
+      "note": "Every row here is a candidate for review, not a verdict on anyone. Registration, hosting and contact details say who holds the domain, not who the person is.",
+      "title": "Lookalike sites that appeared on a new certificate",
+      "sub": "This is not a list of domains registered today. A domain enters it when a new certificate appears with its name while it carries an Egyptian brand plus a payment or urgency word. Every row states the registration date and the first certificate we saw, with its evidence, not a verdict.",
+      "all": "All",
+      "listed": "Listed",
+      "review": "Under review",
+      "allBrands": "All brands",
+      "search": "Search a domain or a word…",
+      "certs": "certificates scanned",
+      "matches": "domains matching a brand + payment word",
+      "recent": "registered within 120 days",
+      "bCerts": "from certificate transparency logs",
+      "bMatches": "brand + payment word",
+      "bRecent": "within 120 days",
+      "bPub": "every condition met",
+      "bRev": "evidence missing or date unknown",
+      "pub": "published with strong evidence",
+      "rev": "under review",
+      "brands": "brands monitored",
+      "brand": "Brand",
+      "firstCert": "First certificate seen",
+      "entered": "Entered list",
+      "reg": "Registered",
+      "regUnknown": "unknown",
+      "regNA": "not available (.eg registry)",
+      "registrar": "Registrar",
+      "host": "Hosting",
+      "age": "days",
+      "ev": "Evidence",
+      "report": "Report & track",
+      "reasons": "Reasons",
+      "ns": "Nameservers",
+      "asn": "ASN",
+      "archive": "Archive",
+      "route": "Report route",
+      "gaps": "Gaps",
+      "none": "none",
+      "cf": "Behind Cloudflare",
+      "freshReg": "New registration",
+      "freshCert": "New certificate",
+      "freshCertEg": "New certificate · registration date unavailable",
+      "stale": "Old — not new",
+      "emptyT": "The list is empty",
+      "emptyListed": "No domain met the evidence bar today. The list stays empty until a real one does.",
+      "emptyFilter": "No rows match this filter.",
+      "noData": "Cannot read the list",
+      "noDataP": "watchlist.json is not next to the page. No rows are invented in its place.",
+      "foot": "If your domain appears here and you are a real business, write to us from the contact section and we will remove it and record why. On a day with nothing that meets the bar, the list stays empty.",
+      "mTitle": "Report & track",
+      "mHint": "This is the report route for this domain. Nothing is sent automatically: reports go out from the site mailbox after review, and the outcome is recorded on the domain.",
+      "copy": "Copy the report",
+      "copied": "Copied",
+      "mark": "Mark as sent",
+      "close": "Close",
+      "marked": "Recorded locally that you reported this domain. Nothing was sent to a server.",
+      "ready": "Route complete: an abuse email exists.",
+      "notReady": "Route incomplete: no abuse email in the record.",
+      "gapMap": {
+        "no_abuse_contact_in_rdap": "the public record lists no abuse email",
+        "cloudflare_in_front_report_to_host_not_origin": "the site is behind Cloudflare, so the report goes to the host, not the origin server",
+        "hosting_asn_unknown": "the hosting network is unknown",
+        "brand_security_txt_not_found": "the brand itself publishes no security.txt"
+      }
+    },
+    "de": {
+      "nav": "Nachahmer-Seiten",
+      "who": "Wer hinter der Domain steckt",
+      "whoNone": "nichts veröffentlicht",
+      "hide": "Bereich ausblenden",
+      "show": "Bereich einblenden",
+      "note": "Jede Zeile ist ein Kandidat zur Prüfung, kein Urteil über jemanden. Registrierung, Hosting und Kontaktangaben sagen, wer die Domain hält, nicht wer die Person ist.",
+      "title": "Nachahmer-Seiten, die auf einem neuen Zertifikat erschienen",
+      "sub": "Das ist keine Liste von heute registrierten Domains. Eine Domain kommt hierher, wenn ein neues Zertifikat mit ihrem Namen erscheint und sie einen ägyptischen Markennamen plus ein Zahlungs- oder Dringlichkeitswort trägt. Jede Zeile nennt das Registrierungsdatum und das erste gesehene Zertifikat, mit dem Beleg, kein Urteil.",
+      "all": "Alle",
+      "listed": "Gelistet",
+      "review": "In Prüfung",
+      "allBrands": "Alle Marken",
+      "search": "Domain oder Wort suchen …",
+      "certs": "geprüfte Zertifikate",
+      "matches": "Domains mit Marke und Zahlungswort",
+      "recent": "davon in 120 Tagen registriert",
+      "pub": "mit starker Evidenz veröffentlicht",
+      "rev": "in Prüfung",
+      "brands": "beobachtete Marken",
+      "brand": "Marke",
+      "firstCert": "Erstes Zertifikat gesehen",
+      "entered": "In die Liste aufgenommen",
+      "reg": "Registriert",
+      "regUnknown": "unbekannt",
+      "regNA": "nicht verfügbar (.eg-Register)",
+      "registrar": "Registrar",
+      "host": "Hosting",
+      "age": "Tage",
+      "ev": "Belege",
+      "report": "Melden und verfolgen",
+      "reasons": "Gründe",
+      "ns": "Nameserver",
+      "asn": "ASN",
+      "archive": "Archiv",
+      "route": "Meldeweg",
+      "gaps": "Lücken",
+      "none": "keine",
+      "cf": "Hinter Cloudflare",
+      "freshReg": "Neue Registrierung",
+      "freshCert": "Neues Zertifikat",
+      "freshCertEg": "Neues Zertifikat · Registrierungsdatum nicht verfügbar",
+      "stale": "Alt, nicht neu",
+      "emptyT": "Die Liste ist leer",
+      "emptyListed": "Heute hat keine Domain die Hürde genommen. Die Liste bleibt leer, bis eine echte kommt.",
+      "emptyFilter": "Keine Zeilen für diesen Filter.",
+      "noData": "Liste nicht lesbar",
+      "noDataP": "watchlist.json liegt nicht neben der Seite. Es werden keine Zeilen erfunden.",
+      "foot": "Wenn Ihre Domain hier steht und Sie ein echtes Unternehmen sind, schreiben Sie uns über den Kontaktbereich: wir entfernen sie und halten den Grund fest. An einem Tag ohne Domain, die die Hürde nimmt, bleibt die Liste leer.",
+      "mTitle": "Melden und verfolgen",
+      "mHint": "Das ist der Meldeweg für diese Domain. Nichts wird automatisch gesendet: Meldungen gehen nach Prüfung aus dem Postfach der Seite raus, und das Ergebnis wird an der Domain festgehalten.",
+      "copy": "Meldetext kopieren",
+      "copied": "Kopiert",
+      "mark": "Als gesendet markieren",
+      "close": "Schließen",
+      "marked": "Lokal vermerkt, dass Sie diese Domain gemeldet haben. Es wurde nichts an einen Server gesendet.",
+      "ready": "Weg vollständig: eine Abuse-Adresse ist vorhanden.",
+      "notReady": "Weg unvollständig: keine Abuse-Adresse im Eintrag.",
+      "bCerts": "aus den Zertifikats-Transparenz-Protokollen",
+      "bMatches": "Marke und Zahlungswort",
+      "bRecent": "innerhalb von 120 Tagen",
+      "bPub": "alle Bedingungen erfüllt",
+      "bRev": "Beleg fehlt oder Datum unbekannt",
+      "gapMap": {
+        "no_abuse_contact_in_rdap": "das öffentliche Register nennt keine Abuse-Adresse",
+        "cloudflare_in_front_report_to_host_not_origin": "die Seite liegt hinter Cloudflare, die Meldung geht an den Hoster, nicht an den Ursprungsserver",
+        "hosting_asn_unknown": "das Hosting-Netz ist unbekannt",
+        "brand_security_txt_not_found": "die Marke selbst veröffentlicht keine security.txt"
+      }
+    },
+    "es": {
+      "nav": "Sitios imitadores",
+      "who": "Quién está detrás del dominio",
+      "whoNone": "no hay nada publicado",
+      "hide": "Ocultar esta sección",
+      "show": "Mostrar esta sección",
+      "note": "Cada fila es un candidato a revisión, no un juicio sobre nadie. El registro, el alojamiento y los contactos dicen quién tiene el dominio, no quién es la persona.",
+      "title": "Sitios imitadores que aparecieron en un certificado nuevo",
+      "sub": "Esta no es una lista de dominios registrados hoy. Un dominio entra aquí cuando aparece un certificado nuevo con su nombre y lleva una marca egipcia más una palabra de pago o de urgencia. Cada fila indica la fecha de registro y el primer certificado que vimos, con su evidencia, no un veredicto.",
+      "all": "Todos",
+      "listed": "En la lista",
+      "review": "En revisión",
+      "allBrands": "Todas las marcas",
+      "search": "Buscar un dominio o una palabra…",
+      "certs": "certificados revisados",
+      "matches": "dominios con marca y palabra de pago",
+      "recent": "registrados en 120 días",
+      "pub": "publicados con evidencia fuerte",
+      "rev": "en revisión",
+      "brands": "marcas vigiladas",
+      "brand": "Marca",
+      "firstCert": "Primer certificado visto",
+      "entered": "Entró en la lista",
+      "reg": "Registrado",
+      "regUnknown": "desconocido",
+      "regNA": "no disponible (registro .eg)",
+      "registrar": "Registrador",
+      "host": "Alojamiento",
+      "age": "días",
+      "ev": "Evidencia",
+      "report": "Denunciar y seguir",
+      "reasons": "Motivos",
+      "ns": "Servidores de nombres",
+      "asn": "ASN",
+      "archive": "Archivo",
+      "route": "Ruta de denuncia",
+      "gaps": "Faltantes",
+      "none": "ninguno",
+      "cf": "Detrás de Cloudflare",
+      "freshReg": "Registro nuevo",
+      "freshCert": "Certificado nuevo",
+      "freshCertEg": "Certificado nuevo · fecha de registro no disponible",
+      "stale": "Antiguo, no es nuevo",
+      "emptyT": "La lista está vacía",
+      "emptyListed": "Hoy ningún dominio cumplió el listón. La lista sigue vacía hasta que llegue uno real.",
+      "emptyFilter": "Ninguna fila coincide con este filtro.",
+      "noData": "No se puede leer la lista",
+      "noDataP": "watchlist.json no está junto a la página. No se inventan filas en su lugar.",
+      "foot": "Si tu dominio aparece aquí y eres una empresa real, escríbenos desde la sección de contacto: lo quitaremos y dejaremos constancia del motivo. Un día sin ningún dominio que cumpla el listón, la lista sigue vacía.",
+      "mTitle": "Denunciar y seguir",
+      "mHint": "Esta es la ruta de denuncia de este dominio. No se envía nada solo: las denuncias salen del buzón del sitio después de revisarlas, y el resultado queda registrado en el dominio.",
+      "copy": "Copiar el texto",
+      "copied": "Copiado",
+      "mark": "Marcar como enviado",
+      "close": "Cerrar",
+      "marked": "Anotado en local que denunciaste este dominio. No se envió nada a ningún servidor.",
+      "ready": "Ruta completa: hay un correo de abuso.",
+      "notReady": "Ruta incompleta: no hay correo de abuso en el registro.",
+      "bCerts": "de los registros de transparencia de certificados",
+      "bMatches": "marca y palabra de pago",
+      "bRecent": "en 120 días",
+      "bPub": "se cumplen todas las condiciones",
+      "bRev": "falta evidencia o la fecha es desconocida",
+      "gapMap": {
+        "no_abuse_contact_in_rdap": "el registro público no publica correo de abuso",
+        "cloudflare_in_front_report_to_host_not_origin": "el sitio está detrás de Cloudflare, la denuncia va al alojamiento y no al servidor de origen",
+        "hosting_asn_unknown": "la red de alojamiento es desconocida",
+        "brand_security_txt_not_found": "la propia marca no publica security.txt"
+      }
+    },
+    "fr": {
+      "nav": "Sites imitateurs",
+      "who": "Qui est derrière le domaine",
+      "whoNone": "rien de publié",
+      "hide": "Masquer cette section",
+      "show": "Afficher cette section",
+      "note": "Chaque ligne est un candidat à l'examen, pas un jugement sur quelqu'un. L'enregistrement, l'hébergement et les contacts disent qui détient le domaine, pas qui est la personne.",
+      "title": "Sites imitateurs apparus sur un nouveau certificat",
+      "sub": "Ce n'est pas une liste de domaines enregistrés aujourd'hui. Un domaine entre ici quand un nouveau certificat apparaît à son nom et qu'il porte une marque égyptienne plus un mot de paiement ou d'urgence. Chaque ligne indique la date d'enregistrement et le premier certificat vu, avec sa preuve, pas un verdict.",
+      "all": "Tous",
+      "listed": "Dans la liste",
+      "review": "En examen",
+      "allBrands": "Toutes les marques",
+      "search": "Chercher un domaine ou un mot…",
+      "certs": "certificats examinés",
+      "matches": "domaines avec marque et mot de paiement",
+      "recent": "enregistrés en 120 jours",
+      "pub": "publiés avec preuve solide",
+      "rev": "en examen",
+      "brands": "marques surveillées",
+      "brand": "Marque",
+      "firstCert": "Premier certificat vu",
+      "entered": "Entré dans la liste",
+      "reg": "Enregistré",
+      "regUnknown": "inconnu",
+      "regNA": "non disponible (registre .eg)",
+      "registrar": "Bureau d'enregistrement",
+      "host": "Hébergement",
+      "age": "jours",
+      "ev": "Preuves",
+      "report": "Signaler et suivre",
+      "reasons": "Motifs",
+      "ns": "Serveurs de noms",
+      "asn": "ASN",
+      "archive": "Archive",
+      "route": "Voie de signalement",
+      "gaps": "Manques",
+      "none": "aucun",
+      "cf": "Derrière Cloudflare",
+      "freshReg": "Enregistrement récent",
+      "freshCert": "Certificat récent",
+      "freshCertEg": "Certificat récent · date d'enregistrement indisponible",
+      "stale": "Ancien, pas récent",
+      "emptyT": "La liste est vide",
+      "emptyListed": "Aucun domaine n'a passé la barre aujourd'hui. La liste reste vide jusqu'à ce qu'un vrai arrive.",
+      "emptyFilter": "Aucune ligne ne correspond à ce filtre.",
+      "noData": "Liste illisible",
+      "noDataP": "watchlist.json n'est pas à côté de la page. Aucune ligne n'est inventée à la place.",
+      "foot": "Si votre domaine figure ici et que vous êtes une vraie entreprise, écrivez-nous depuis la section contact : nous le retirerons et noterons pourquoi. Un jour sans domaine qui passe la barre, la liste reste vide.",
+      "mTitle": "Signaler et suivre",
+      "mHint": "C'est la voie de signalement de ce domaine. Rien n'est envoyé tout seul : les signalements partent de la boîte du site après vérification, et le résultat est noté sur le domaine.",
+      "copy": "Copier le texte",
+      "copied": "Copié",
+      "mark": "Marquer comme envoyé",
+      "close": "Fermer",
+      "marked": "Noté localement que vous avez signalé ce domaine. Rien n'a été envoyé à un serveur.",
+      "ready": "Voie complète : une adresse d'abus existe.",
+      "notReady": "Voie incomplète : pas d'adresse d'abus dans la fiche.",
+      "bCerts": "d'après les journaux de transparence des certificats",
+      "bMatches": "marque et mot de paiement",
+      "bRecent": "en 120 jours",
+      "bPub": "toutes les conditions réunies",
+      "bRev": "preuve manquante ou date inconnue",
+      "gapMap": {
+        "no_abuse_contact_in_rdap": "le registre public ne publie pas d'adresse d'abus",
+        "cloudflare_in_front_report_to_host_not_origin": "le site est derrière Cloudflare, le signalement va à l'hébergeur et non au serveur d'origine",
+        "hosting_asn_unknown": "le réseau d'hébergement est inconnu",
+        "brand_security_txt_not_found": "la marque elle-même ne publie pas de security.txt"
+      }
+    },
+    "it": {
+      "nav": "Siti imitatori",
+      "who": "Chi c'è dietro il dominio",
+      "whoNone": "niente di pubblicato",
+      "hide": "Nascondi questa sezione",
+      "show": "Mostra questa sezione",
+      "note": "Ogni riga è un candidato da esaminare, non un giudizio su qualcuno. Registrazione, hosting e contatti dicono chi tiene il dominio, non chi è la persona.",
+      "title": "Siti imitatori comparsi su un certificato nuovo",
+      "sub": "Non è un elenco di domini registrati oggi. Un dominio entra qui quando compare un certificato nuovo con il suo nome e porta un marchio egiziano più una parola di pagamento o di urgenza. Ogni riga indica la data di registrazione e il primo certificato visto, con la prova, non un giudizio.",
+      "all": "Tutti",
+      "listed": "In elenco",
+      "review": "In esame",
+      "allBrands": "Tutti i marchi",
+      "search": "Cerca un dominio o una parola…",
+      "certs": "certificati esaminati",
+      "matches": "domini con marchio e parola di pagamento",
+      "recent": "registrati entro 120 giorni",
+      "pub": "pubblicati con prova solida",
+      "rev": "in esame",
+      "brands": "marchi monitorati",
+      "brand": "Marchio",
+      "firstCert": "Primo certificato visto",
+      "entered": "Entrato in elenco",
+      "reg": "Registrato",
+      "regUnknown": "sconosciuto",
+      "regNA": "non disponibile (registro .eg)",
+      "registrar": "Registrar",
+      "host": "Hosting",
+      "age": "giorni",
+      "ev": "Prove",
+      "report": "Segnala e segui",
+      "reasons": "Motivi",
+      "ns": "Nameserver",
+      "asn": "ASN",
+      "archive": "Archivio",
+      "route": "Percorso di segnalazione",
+      "gaps": "Carenze",
+      "none": "nessuna",
+      "cf": "Dietro Cloudflare",
+      "freshReg": "Registrazione recente",
+      "freshCert": "Certificato recente",
+      "freshCertEg": "Certificato recente · data di registrazione non disponibile",
+      "stale": "Vecchio, non recente",
+      "emptyT": "L'elenco è vuoto",
+      "emptyListed": "Oggi nessun dominio ha superato la soglia. L'elenco resta vuoto finché non ne arriva uno vero.",
+      "emptyFilter": "Nessuna riga corrisponde a questo filtro.",
+      "noData": "Elenco non leggibile",
+      "noDataP": "watchlist.json non è accanto alla pagina. Nessuna riga viene inventata al suo posto.",
+      "foot": "Se il tuo dominio compare qui e sei un'azienda reale, scrivici dalla sezione contatti: lo toglieremo e annoteremo il motivo. In un giorno senza domini che superano la soglia, l'elenco resta vuoto.",
+      "mTitle": "Segnala e segui",
+      "mHint": "Questo è il percorso di segnalazione per il dominio. Nulla parte da solo: le segnalazioni escono dalla casella del sito dopo la verifica e l'esito viene annotato sul dominio.",
+      "copy": "Copia il testo",
+      "copied": "Copiato",
+      "mark": "Segna come inviato",
+      "close": "Chiudi",
+      "marked": "Annotato in locale che hai segnalato questo dominio. Non è stato inviato nulla a un server.",
+      "ready": "Percorso completo: esiste un indirizzo abuse.",
+      "notReady": "Percorso incompleto: nessun indirizzo abuse nella scheda.",
+      "bCerts": "dai registri di trasparenza dei certificati",
+      "bMatches": "marchio e parola di pagamento",
+      "bRecent": "entro 120 giorni",
+      "bPub": "tutte le condizioni soddisfatte",
+      "bRev": "prova mancante o data sconosciuta",
+      "gapMap": {
+        "no_abuse_contact_in_rdap": "il registro pubblico non pubblica un indirizzo abuse",
+        "cloudflare_in_front_report_to_host_not_origin": "il sito è dietro Cloudflare, la segnalazione va all'hosting e non al server di origine",
+        "hosting_asn_unknown": "la rete di hosting è sconosciuta",
+        "brand_security_txt_not_found": "il marchio stesso non pubblica security.txt"
+      }
+    },
+    "hi": {
+      "nav": "नकली साइटें",
+      "who": "डोमेन के पीछे कौन है",
+      "whoNone": "कुछ भी सार्वजनिक नहीं",
+      "hide": "यह हिस्सा छिपाएँ",
+      "show": "यह हिस्सा दिखाएँ",
+      "note": "हर पंक्ति समीक्षा के लिए एक उम्मीदवार है, किसी पर फैसला नहीं। रजिस्ट्रेशन, होस्टिंग और संपर्क बताते हैं कि डोमेन किसके पास है, यह नहीं कि व्यक्ति कौन है।",
+      "title": "नए प्रमाणपत्र पर दिखीं नकली साइटें",
+      "sub": "यह आज रजिस्टर हुए डोमेन की सूची नहीं है। कोई डोमेन तब यहाँ आता है जब उसके नाम पर नया प्रमाणपत्र दिखता है और उसमें मिस्री ब्रांड के साथ भुगतान या तात्कालिकता वाला शब्द हो। हर पंक्ति रजिस्ट्रेशन तिथि और हमारा देखा पहला प्रमाणपत्र बताती है, साथ में सबूत, फैसला नहीं।",
+      "all": "सभी",
+      "listed": "सूची में",
+      "review": "समीक्षा में",
+      "allBrands": "सभी ब्रांड",
+      "search": "डोमेन या शब्द खोजें…",
+      "certs": "प्रमाणपत्र जाँचे गए",
+      "matches": "ब्रांड और भुगतान शब्द वाले डोमेन",
+      "recent": "इनमें 120 दिन में रजिस्टर",
+      "pub": "मज़बूत सबूत के साथ सूचीबद्ध",
+      "rev": "समीक्षा में",
+      "brands": "निगरानी वाले ब्रांड",
+      "brand": "ब्रांड",
+      "firstCert": "पहला प्रमाणपत्र देखा",
+      "entered": "सूची में आया",
+      "reg": "रजिस्टर तिथि",
+      "regUnknown": "अज्ञात",
+      "regNA": "उपलब्ध नहीं (.eg रजिस्ट्री)",
+      "registrar": "रजिस्ट्रार",
+      "host": "होस्टिंग",
+      "age": "दिन",
+      "ev": "सबूत",
+      "report": "रिपोर्ट करें और देखें",
+      "reasons": "कारण",
+      "ns": "नेमसर्वर",
+      "asn": "ASN",
+      "archive": "आर्काइव",
+      "route": "रिपोर्ट का रास्ता",
+      "gaps": "कमियाँ",
+      "none": "कोई नहीं",
+      "cf": "Cloudflare के पीछे",
+      "freshReg": "नया रजिस्ट्रेशन",
+      "freshCert": "नया प्रमाणपत्र",
+      "freshCertEg": "नया प्रमाणपत्र · रजिस्ट्रेशन तिथि उपलब्ध नहीं",
+      "stale": "पुराना, नया नहीं",
+      "emptyT": "सूची खाली है",
+      "emptyListed": "आज कोई डोमेन मानक पर खरा नहीं उतरा। सूची तब तक खाली रहेगी जब तक कोई असली न आए।",
+      "emptyFilter": "इस फ़िल्टर से कोई पंक्ति नहीं मिली।",
+      "noData": "सूची पढ़ी नहीं जा सकी",
+      "noDataP": "watchlist.json पेज के पास नहीं है। उसकी जगह कोई पंक्ति नहीं बनाई जाती।",
+      "foot": "अगर आपका डोमेन यहाँ है और आप सच में कंपनी हैं, तो संपर्क अनुभाग से लिखें, हम उसे हटाकर कारण दर्ज करेंगे। जिस दिन कोई डोमेन मानक पर खरा न उतरे, सूची खाली रहती है।",
+      "mTitle": "रिपोर्ट करें और देखें",
+      "mHint": "यह इस डोमेन के रिपोर्ट का रास्ता है। कुछ भी अपने आप नहीं भेजा जाता: रिपोर्ट जाँच के बाद साइट के मेलबॉक्स से जाती है और नतीजा डोमेन पर दर्ज होता है।",
+      "copy": "रिपोर्ट टेक्स्ट कॉपी करें",
+      "copied": "कॉपी हो गया",
+      "mark": "भेजा गया दर्ज करें",
+      "close": "बंद करें",
+      "marked": "स्थानीय रूप से दर्ज कि आपने इस डोमेन की रिपोर्ट की। सर्वर पर कुछ नहीं भेजा गया।",
+      "ready": "रास्ता पूरा: एब्यूज़ ईमेल मौजूद है।",
+      "notReady": "रास्ता अधूरा: रिकॉर्ड में एब्यूज़ ईमेल नहीं है।",
+      "bCerts": "प्रमाणपत्र पारदर्शिता लॉग से",
+      "bMatches": "ब्रांड और भुगतान शब्द",
+      "bRecent": "120 दिन के भीतर",
+      "bPub": "सभी शर्तें पूरी",
+      "bRev": "सबूत कम या तिथि अज्ञात",
+      "gapMap": {
+        "no_abuse_contact_in_rdap": "सार्वजनिक रिकॉर्ड में एब्यूज़ ईमेल नहीं है",
+        "cloudflare_in_front_report_to_host_not_origin": "साइट Cloudflare के पीछे है, रिपोर्ट होस्टर को जाती है, मूल सर्वर को नहीं",
+        "hosting_asn_unknown": "होस्टिंग नेटवर्क अज्ञात है",
+        "brand_security_txt_not_found": "ब्रांड खुद security.txt नहीं छापता"
+      }
+    },
+    "zh": {
+      "nav": "仿冒网站",
+      "who": "域名背后是谁",
+      "whoNone": "没有任何公开信息",
+      "hide": "收起此部分",
+      "show": "展开此部分",
+      "note": "每一行都只是待核查的对象，不是对任何人的判定。注册、托管和联系方式说明谁持有该域名，而不是这个人是谁。",
+      "title": "在新证书上出现的仿冒网站",
+      "sub": "这不是今天注册的域名列表。当一个新证书出现、域名带有埃及品牌名加上支付或催促类词时，它才会进入这里。每一行都写明注册日期和我们看到的第一个证书，并附证据，而不是结论。",
+      "all": "全部",
+      "listed": "已列入",
+      "review": "核查中",
+      "allBrands": "全部品牌",
+      "search": "搜索域名或关键词…",
+      "certs": "已检查的证书",
+      "matches": "含品牌名和支付词的域名",
+      "recent": "其中 120 天内注册",
+      "pub": "证据充分，已列入",
+      "rev": "核查中",
+      "brands": "监测的品牌",
+      "brand": "品牌",
+      "firstCert": "首次看到的证书",
+      "entered": "进入列表",
+      "reg": "注册日期",
+      "regUnknown": "未知",
+      "regNA": "不可用（.eg 注册局）",
+      "registrar": "注册商",
+      "host": "托管",
+      "age": "天",
+      "ev": "证据",
+      "report": "举报并跟踪",
+      "reasons": "原因",
+      "ns": "域名服务器",
+      "asn": "ASN",
+      "archive": "存档",
+      "route": "举报路径",
+      "gaps": "缺项",
+      "none": "无",
+      "cf": "位于 Cloudflare 之后",
+      "freshReg": "新注册",
+      "freshCert": "新证书",
+      "freshCertEg": "新证书 · 注册日期不可用",
+      "stale": "较早，并非新近",
+      "emptyT": "列表为空",
+      "emptyListed": "今天没有域名达到证据门槛。在出现真实的域名之前，列表保持为空。",
+      "emptyFilter": "没有符合此筛选的行。",
+      "noData": "无法读取列表",
+      "noDataP": "页面旁边没有 watchlist.json。我们不会编造行来替代它。",
+      "foot": "如果你的域名出现在这里而你确实是正规企业，请通过联系栏目写信给我们，我们会移除并记录原因。没有域名达到门槛的日子，列表保持为空。",
+      "mTitle": "举报并跟踪",
+      "mHint": "这是该域名的举报路径。不会自动发送任何内容：举报在核查后由站点邮箱发出，结果会记录在该域名上。",
+      "copy": "复制举报内容",
+      "copied": "已复制",
+      "mark": "标记为已发送",
+      "close": "关闭",
+      "marked": "已在本地记录你举报了该域名。没有向服务器发送任何内容。",
+      "ready": "路径完整：存在滥用举报邮箱。",
+      "notReady": "路径不完整：记录中没有滥用举报邮箱。",
+      "bCerts": "来自证书透明度日志",
+      "bMatches": "品牌名加支付词",
+      "bRecent": "120 天内",
+      "bPub": "全部条件满足",
+      "bRev": "证据不足或日期未知",
+      "gapMap": {
+        "no_abuse_contact_in_rdap": "公开记录没有滥用举报邮箱",
+        "cloudflare_in_front_report_to_host_not_origin": "网站位于 Cloudflare 之后，举报发给托管方，而不是源服务器",
+        "hosting_asn_unknown": "托管网络未知",
+        "brand_security_txt_not_found": "品牌自身未发布 security.txt"
+      }
+    }
+  };
+  var S = { data:null, filter:"all", brand:"", q:"", lang:"ar", loaded:false };
+  var $ = function(id){ return document.getElementById(id); };
+  function L(){ return T[S.lang] || T.en; }
+  /* a gap we have no plain wording for keeps its raw token, so nothing is hidden */
+  function gapText(g){ var m=(L().gapMap||{}); return m[g]||g; }
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function num(n){ return (n==null? "—" : Number(n).toLocaleString(LOC[S.lang]||"en-GB")); }
+  function date(iso){ if(!iso) return "—"; try{ return new Date(iso+"T00:00:00Z").toLocaleDateString(LOC[S.lang]||"en-GB",{year:"numeric",month:"short",day:"numeric",timeZone:"UTC"}); }catch(e){ return iso; } }
+  function defang(d){ return esc(d).replace(/\./g, "<span style='opacity:.45'>.</span>"); }
+  var LANGS = ["ar","en","de","es","fr","hi","it","zh"];
+  var LOC = {ar:"ar-EG", en:"en-GB", de:"de-DE", es:"es-ES", fr:"fr-FR", hi:"hi-IN", it:"it-IT", zh:"zh-CN"};
+  function siteLang(){
+    var l = (document.documentElement.lang||"ar").slice(0,2).toLowerCase();
+    if(l==="ar" || l==="eg" || l==="sa") return "ar";   /* the site also offers eg and sa, both Arabic */
+    return LANGS.indexOf(l) >= 0 ? l : "en";
+  }
+  function healthChips(h){
+    var map = { ok:["ok", S.lang==="ar"?"سليم":"ok"], degraded:["warn", S.lang==="ar"?"ناقص":"partial"], down:["bad", S.lang==="ar"?"واقع":"down"] };
+    return Object.keys(h||{}).map(function(k){
+      var v=h[k]||{}, m=map[v.health]||["",""];
+      return '<span class="clw-chip '+m[0]+'"><span class="d"></span>'+esc(k)+' · '+m[1]+(v.names?(' · '+num(v.names)):'')+'</span>';
+    }).join("");
+  }
+  var PLACEHOLDER = /(@company\.com|@example\.|@domain\.com|@yourdomain|@email\.com|@site\.com)/i;
+  function ownerLines(e){
+    var o=e.owner||{}, out=[];
+    (o.lines||[]).forEach(function(l){ if(!PLACEHOLDER.test(l)) out.push(l); });
+    return out;
+  }
+  function ownerSummary(e){
+    var o=e.owner||{}, mail=(o.dns&&o.dns.emails)||[], site=(o.site&&o.site.emails)||[], ph=(o.site&&o.site.phones)||[];
+    var bits=[];
+    if(mail.length) bits.push(mail[0].value);
+    if(site.length && !PLACEHOLDER.test(site[0].value)) bits.push(site[0].value);
+    if(ph.length) bits.push(ph[0].value);
+    return bits.length ? bits.slice(0,2).join(" · ") : "";
+  }
+  function freshness(e){
+    if(e.recency_basis==="certificate") return {cls:"fresh-cert", txt:L().freshCertEg};
+    if(e.age_days!=null && e.age_days<=120) return {cls:"fresh-reg", txt:L().freshReg};
+    if(e.first_seen_ct && S.data && S.data.generated_at){
+      var d = Math.round((new Date(S.data.generated_at) - new Date(e.first_seen_ct+"T00:00:00Z"))/86400000);
+      if(d<=14) return {cls:"fresh-cert", txt:L().freshCert};
+    }
+    return {cls:"stale", txt:L().stale};
+  }
+  function renderStats(){
+    var d=S.data, f=(d.funnel||{}), c=(d.counts||{});
+    var recent=(d.entries||[]).filter(function(e){ return e.age_days!=null && e.age_days<=120; }).length;
+    var cells=[
+      {n:num(f.ct_names_seen||0), l:L().certs, h:L().bCerts, z:!(f.ct_names_seen||0)},
+      {n:num(f.brand_plus_lure||0), l:L().matches, h:L().bMatches, z:!(f.brand_plus_lure||0)},
+      {n:num(recent), l:L().recent, h:L().bRecent, hi:true, z:!recent},
+      {n:num(c.listed||0), l:L().pub, h:L().bPub, hi:true, z:!(c.listed||0)},
+      {n:num(c.review||0), l:L().rev, h:L().bRev, z:!(c.review||0)}
+    ];
+    $("clwStats").innerHTML = cells.map(function(x){
+      return '<div class="clw-stat'+(x.hi?' hi':'')+(x.z?' zero':'')+'"><b>'+x.n+'</b><span>'+esc(x.l)+'</span><i>'+esc(x.h)+'</i></div>';
+    }).join("");
+  }
+
+  /* ===== deep owner detail: every value with the record it came from ===== */
+  var DEEP = {"ar": {"g": {"registry": "سجل التسجيل", "records": "سجلات الدومين نفسه", "hosting": "الاستضافة", "nameservers": "سيرفرات الأسماء", "certificate": "الشهادة", "reverse": "فحوص عكسية", "names": "أسماء منشورة"}, "f": {"registrar": "المسجّل", "abuse_email": "إيميل البلاغات", "registrant_fields": "بيانات المالك", "country": "بلد التسجيل", "expires": "تاريخ الانتهاء", "domain_status": "حالة الدومين", "registry": "سجل التسجيل", "mx": "سيرفر البريد (MX)", "dmarc_rua": "DMARC rua", "dmarc_ruf": "DMARC ruf", "spf_includes": "SPF include", "security_txt": "security.txt", "hosting_org": "شبكة الاستضافة", "hosting_asn": "ASN", "hosting_abuse": "إيميل بلاغات الاستضافة", "proxy": "بروكسي أمام الموقع", "ns_pair": "زوج سيرفرات الأسماء", "ns_kind": "نوع الاستضافة", "ns_provider": "مزوّد سيرفرات الأسماء", "cert_issuer": "جهة إصدار الشهادة", "cert_valid": "صلاحية الشهادة", "cert_first_seen": "أول شهادة شفناها", "cert_siblings": "شهادات قريبة لنفس العلامة", "registrant_email_field": "إيميل مسجّل مع الدومين", "next_public_contact": "أقرب تواصل عام بديل", "email_intel": "معلومات الإيميل", "reverse_whois": "بحث عكسي عن الإيميل", "same_ns": "دومينات على نفس سيرفرات الأسماء", "published_name": "اسم منشور في سجل عام"}, "kind": {"parked": "موقوف للبيع (parked)", "free_host": "استضافة مجانية", "shared_reseller": "استضافة مشتركة", "proxy_dns": "DNS خلف بروكسي", "hosted_dns": "DNS مُدار", "own_or_unknown": "خاص أو غير معروف"}, "src": {"registrant_organisation": "سجل التسجيل", "imprint_organisation": "صفحة الناشر على الموقع"}, "miss": {"registry_no_endpoint": "السجل ماعندوش RDAP نقدر نوصله", "unreachable": "السجل ماردّش", "not_in_registry": "مش موجود في سجل التسجيل", "withheld": "السجل بيخفيها", "not_published_by_domain": "الدومين نفسه مش ناشرها", "no_abuse_route": "مفيش إيميل بلاغات في السجل", "not_recorded": "مش مسجّلة عندنا", "none_found": "ملقيناش حاجة", "no_free_source": "مفيش مصدر مجاني ليها", "privacy_relay": "ده إيميل خصوصية، مش إيميل المالك", "not_connected": "لسه مش متوصّل", "off_domain": "الصفحة خرجت برّه الدومين", "no_organisation_name": "الصفحة مش ناشرة اسم شركة", "needs_worker": "السجل ده مش متاح للمتصفح، محتاج مسار في الـWorker", "needs_our_data": "محتاج بيانات عندنا، مش متاح في المتصفح", "lookup_failed": "مش قادرين نقرا السجلات دلوقتي"}}, "en": {"g": {"registry": "Registration record", "records": "The domain's own records", "hosting": "Hosting", "nameservers": "Nameservers", "certificate": "Certificate", "reverse": "Reverse checks", "names": "Names a public record prints"}, "f": {"registrar": "Registrar", "abuse_email": "Abuse email", "registrant_fields": "Registrant fields", "country": "Registration country", "expires": "Expires", "domain_status": "Domain status", "registry": "Registration record", "mx": "Mail host (MX)", "dmarc_rua": "DMARC rua", "dmarc_ruf": "DMARC ruf", "spf_includes": "SPF include", "security_txt": "security.txt", "hosting_org": "Hosting network", "hosting_asn": "ASN", "hosting_abuse": "Hosting abuse email", "proxy": "Proxy in front", "ns_pair": "Nameserver pair", "ns_kind": "Footing", "ns_provider": "Nameserver provider", "cert_issuer": "Certificate issuer", "cert_valid": "Certificate validity", "cert_first_seen": "First certificate seen", "cert_siblings": "Nearby certificates for the same brand", "registrant_email_field": "Email registered with the domain", "next_public_contact": "Next best public contact", "email_intel": "Email intel", "reverse_whois": "Reverse WHOIS on the email", "same_ns": "Domains on the same nameserver pair", "published_name": "Name printed in a public record"}, "kind": {"parked": "parked", "free_host": "free host", "shared_reseller": "shared host", "proxy_dns": "DNS behind a proxy", "hosted_dns": "managed DNS", "own_or_unknown": "own or unknown"}, "src": {"registrant_organisation": "registry record", "imprint_organisation": "the site's own imprint page"}, "miss": {"registry_no_endpoint": "the registry has no RDAP endpoint we can reach", "unreachable": "the registry did not answer", "not_in_registry": "not in the registry record", "withheld": "withheld by the registry", "not_published_by_domain": "the domain itself publishes none", "no_abuse_route": "no abuse email in the record", "not_recorded": "not recorded in our pull", "none_found": "none found", "no_free_source": "no free source for it", "privacy_relay": "this is a privacy relay, not the registrant's mailbox", "not_connected": "not connected yet", "off_domain": "the page left the domain", "no_organisation_name": "the page printed no organisation name", "needs_worker": "this record cannot be read from the browser, it needs a Worker route", "needs_our_data": "this needs our own data, not available in the browser", "lookup_failed": "we could not read the records right now"}}, "de": {"g": {"registry": "Registrierungsdatensatz", "records": "Eigene Records der Domain", "hosting": "Hosting", "nameservers": "Nameserver", "certificate": "Zertifikat", "reverse": "Gegenprüfungen", "names": "Namen aus öffentlichen Registern"}, "f": {"registrar": "Registrar", "abuse_email": "Abuse-Adresse", "registrant_fields": "Registrant-Felder", "country": "Registrierungsland", "expires": "Läuft ab", "domain_status": "Domain-Status", "registry": "Registrierungsdatensatz", "mx": "Mailserver (MX)", "dmarc_rua": "DMARC rua", "dmarc_ruf": "DMARC ruf", "spf_includes": "SPF include", "security_txt": "security.txt", "hosting_org": "Hosting-Netz", "hosting_asn": "ASN", "hosting_abuse": "Abuse-Adresse des Hosters", "proxy": "Proxy davor", "ns_pair": "Nameserver-Paar", "ns_kind": "Fundament", "ns_provider": "Nameserver-Anbieter", "cert_issuer": "Zertifikatsaussteller", "cert_valid": "Gültigkeit", "cert_first_seen": "Erstes Zertifikat gesehen", "cert_siblings": "Nahe Zertifikate derselben Marke", "registrant_email_field": "Bei der Domain hinterlegte E-Mail", "next_public_contact": "Nächster öffentlicher Kontakt", "email_intel": "E-Mail-Infos", "reverse_whois": "Reverse-WHOIS zur E-Mail", "same_ns": "Domains auf demselben Nameserver-Paar", "published_name": "Name in einem öffentlichen Register"}, "kind": {"parked": "geparkt", "free_host": "kostenloses Hosting", "shared_reseller": "Shared Hosting", "proxy_dns": "DNS hinter einem Proxy", "hosted_dns": "verwaltetes DNS", "own_or_unknown": "eigen oder unbekannt"}, "src": {"registrant_organisation": "Registrierungsdatensatz", "imprint_organisation": "Impressum der Seite"}, "miss": {"registry_no_endpoint": "das Register hat keinen erreichbaren RDAP-Endpunkt", "unreachable": "das Register antwortet nicht", "not_in_registry": "nicht im Registrierungsdatensatz", "withheld": "vom Register zurückgehalten", "not_published_by_domain": "die Domain selbst veröffentlicht nichts", "no_abuse_route": "keine Abuse-Adresse im Datensatz", "not_recorded": "in unserem Lauf nicht erfasst", "none_found": "nichts gefunden", "no_free_source": "keine kostenlose Quelle", "privacy_relay": "das ist eine Datenschutz-Weiterleitung, nicht das Postfach des Registranten", "not_connected": "noch nicht angebunden", "off_domain": "die Seite hat die Domain verlassen", "no_organisation_name": "die Seite nennt keinen Firmennamen", "needs_worker": "dieser Datensatz ist im Browser nicht lesbar, dafür braucht es eine Worker-Route", "needs_our_data": "dafür brauchen wir eigene Daten, im Browser nicht verfügbar", "lookup_failed": "die Register waren gerade nicht lesbar"}}, "es": {"g": {"registry": "Registro de registro", "records": "Registros propios del dominio", "hosting": "Alojamiento", "nameservers": "Servidores de nombres", "certificate": "Certificado", "reverse": "Comprobaciones inversas", "names": "Nombres en registros públicos"}, "f": {"registrar": "Registrador", "abuse_email": "Correo de abuso", "registrant_fields": "Datos del titular", "country": "País de registro", "expires": "Caduca", "domain_status": "Estado del dominio", "registry": "Registro de registro", "mx": "Servidor de correo (MX)", "dmarc_rua": "DMARC rua", "dmarc_ruf": "DMARC ruf", "spf_includes": "SPF include", "security_txt": "security.txt", "hosting_org": "Red de alojamiento", "hosting_asn": "ASN", "hosting_abuse": "Correo de abuso del alojamiento", "proxy": "Proxy delante", "ns_pair": "Par de servidores de nombres", "ns_kind": "Base", "ns_provider": "Proveedor de DNS", "cert_issuer": "Emisor del certificado", "cert_valid": "Validez del certificado", "cert_first_seen": "Primer certificado visto", "cert_siblings": "Certificados cercanos de la misma marca", "registrant_email_field": "Correo registrado con el dominio", "next_public_contact": "Siguiente contacto público", "email_intel": "Datos del correo", "reverse_whois": "WHOIS inverso del correo", "same_ns": "Dominios en el mismo par de servidores", "published_name": "Nombre en un registro público"}, "kind": {"parked": "aparcado", "free_host": "alojamiento gratuito", "shared_reseller": "alojamiento compartido", "proxy_dns": "DNS tras un proxy", "hosted_dns": "DNS gestionado", "own_or_unknown": "propio o desconocido"}, "src": {"registrant_organisation": "registro de registro", "imprint_organisation": "página legal del sitio"}, "miss": {"registry_no_endpoint": "el registro no tiene un punto RDAP accesible", "unreachable": "el registro no respondió", "not_in_registry": "no está en el registro", "withheld": "oculto por el registro", "not_published_by_domain": "el propio dominio no publica nada", "no_abuse_route": "no hay correo de abuso en el registro", "not_recorded": "no registrado en nuestra consulta", "none_found": "no se encontró nada", "no_free_source": "no hay fuente gratuita", "privacy_relay": "es un relé de privacidad, no el buzón del titular", "not_connected": "aún no conectado", "off_domain": "la página salió del dominio", "no_organisation_name": "la página no indica ningún nombre de empresa", "needs_worker": "este registro no se puede leer desde el navegador, necesita una ruta en el Worker", "needs_our_data": "esto necesita nuestros propios datos, no está en el navegador", "lookup_failed": "no pudimos leer los registros ahora"}}, "fr": {"g": {"registry": "Registre d'enregistrement", "records": "Enregistrements du domaine", "hosting": "Hébergement", "nameservers": "Serveurs de noms", "certificate": "Certificat", "reverse": "Vérifications inverses", "names": "Noms dans les registres publics"}, "f": {"registrar": "Bureau d'enregistrement", "abuse_email": "Adresse d'abus", "registrant_fields": "Champs du titulaire", "country": "Pays d'enregistrement", "expires": "Expire", "domain_status": "Statut du domaine", "registry": "Registre d'enregistrement", "mx": "Serveur mail (MX)", "dmarc_rua": "DMARC rua", "dmarc_ruf": "DMARC ruf", "spf_includes": "SPF include", "security_txt": "security.txt", "hosting_org": "Réseau d'hébergement", "hosting_asn": "ASN", "hosting_abuse": "Adresse d'abus de l'hébergeur", "proxy": "Proxy devant", "ns_pair": "Paire de serveurs de noms", "ns_kind": "Base", "ns_provider": "Fournisseur DNS", "cert_issuer": "Émetteur du certificat", "cert_valid": "Validité du certificat", "cert_first_seen": "Premier certificat vu", "cert_siblings": "Certificats proches pour la même marque", "registrant_email_field": "Adresse enregistrée avec le domaine", "next_public_contact": "Contact public suivant", "email_intel": "Infos sur l'adresse", "reverse_whois": "WHOIS inversé de l'adresse", "same_ns": "Domaines sur la même paire de serveurs", "published_name": "Nom publié dans un registre"}, "kind": {"parked": "parqué", "free_host": "hébergement gratuit", "shared_reseller": "hébergement mutualisé", "proxy_dns": "DNS derrière un proxy", "hosted_dns": "DNS géré", "own_or_unknown": "propre ou inconnu"}, "src": {"registrant_organisation": "registre d'enregistrement", "imprint_organisation": "page légale du site"}, "miss": {"registry_no_endpoint": "le registre n'a pas de point RDAP joignable", "unreachable": "le registre n'a pas répondu", "not_in_registry": "absent du registre", "withheld": "masqué par le registre", "not_published_by_domain": "le domaine lui-même ne publie rien", "no_abuse_route": "pas d'adresse d'abus dans la fiche", "not_recorded": "non relevé dans notre passe", "none_found": "rien trouvé", "no_free_source": "pas de source gratuite", "privacy_relay": "c'est un relais de confidentialité, pas la boîte du titulaire", "not_connected": "pas encore connecté", "off_domain": "la page a quitté le domaine", "no_organisation_name": "la page n'indique aucun nom de société", "needs_worker": "cet enregistrement n'est pas lisible depuis le navigateur, il faut une route Worker", "needs_our_data": "cela demande nos propres données, indisponibles dans le navigateur", "lookup_failed": "les registres sont illisibles pour le moment"}}, "it": {"g": {"registry": "Record di registrazione", "records": "Record del dominio stesso", "hosting": "Hosting", "nameservers": "Nameserver", "certificate": "Certificato", "reverse": "Controlli inversi", "names": "Nomi in registri pubblici"}, "f": {"registrar": "Registrar", "abuse_email": "Indirizzo abuse", "registrant_fields": "Campi del titolare", "country": "Paese di registrazione", "expires": "Scade", "domain_status": "Stato del dominio", "registry": "Record di registrazione", "mx": "Server di posta (MX)", "dmarc_rua": "DMARC rua", "dmarc_ruf": "DMARC ruf", "spf_includes": "SPF include", "security_txt": "security.txt", "hosting_org": "Rete di hosting", "hosting_asn": "ASN", "hosting_abuse": "Indirizzo abuse dell'hosting", "proxy": "Proxy davanti", "ns_pair": "Coppia di nameserver", "ns_kind": "Base", "ns_provider": "Fornitore DNS", "cert_issuer": "Emittente del certificato", "cert_valid": "Validità del certificato", "cert_first_seen": "Primo certificato visto", "cert_siblings": "Certificati vicini per lo stesso marchio", "registrant_email_field": "Email registrata con il dominio", "next_public_contact": "Contatto pubblico successivo", "email_intel": "Info sull'email", "reverse_whois": "WHOIS inverso sull'email", "same_ns": "Domini sulla stessa coppia di nameserver", "published_name": "Nome in un registro pubblico"}, "kind": {"parked": "parcheggiato", "free_host": "hosting gratuito", "shared_reseller": "hosting condiviso", "proxy_dns": "DNS dietro un proxy", "hosted_dns": "DNS gestito", "own_or_unknown": "proprio o sconosciuto"}, "src": {"registrant_organisation": "record di registrazione", "imprint_organisation": "pagina legale del sito"}, "miss": {"registry_no_endpoint": "il registro non ha un endpoint RDAP raggiungibile", "unreachable": "il registro non ha risposto", "not_in_registry": "non presente nel record", "withheld": "nascosto dal registro", "not_published_by_domain": "il dominio stesso non pubblica nulla", "no_abuse_route": "nessun indirizzo abuse nel record", "not_recorded": "non rilevato nella nostra passata", "none_found": "non trovato", "no_free_source": "nessuna fonte gratuita", "privacy_relay": "è un relay di privacy, non la casella del titolare", "not_connected": "non ancora collegato", "off_domain": "la pagina ha lasciato il dominio", "no_organisation_name": "la pagina non indica un nome aziendale", "needs_worker": "questo record non è leggibile dal browser, serve una rotta Worker", "needs_our_data": "serve un nostro dato, non disponibile nel browser", "lookup_failed": "non siamo riusciti a leggere i registri ora"}}, "hi": {"g": {"registry": "रजिस्ट्रेशन रिकॉर्ड", "records": "डोमेन के अपने रिकॉर्ड", "hosting": "होस्टिंग", "nameservers": "नेमसर्वर", "certificate": "प्रमाणपत्र", "reverse": "उल्टी जाँच", "names": "सार्वजनिक रिकॉर्ड में नाम"}, "f": {"registrar": "रजिस्ट्रार", "abuse_email": "एब्यूज़ ईमेल", "registrant_fields": "रजिस्ट्रेंट फ़ील्ड", "country": "रजिस्ट्रेशन देश", "expires": "समाप्ति", "domain_status": "डोमेन स्थिति", "registry": "रजिस्ट्रेशन रिकॉर्ड", "mx": "मेल होस्ट (MX)", "dmarc_rua": "DMARC rua", "dmarc_ruf": "DMARC ruf", "spf_includes": "SPF include", "security_txt": "security.txt", "hosting_org": "होस्टिंग नेटवर्क", "hosting_asn": "ASN", "hosting_abuse": "होस्टिंग एब्यूज़ ईमेल", "proxy": "आगे प्रॉक्सी", "ns_pair": "नेमसर्वर जोड़ी", "ns_kind": "आधार", "ns_provider": "नेमसर्वर प्रदाता", "cert_issuer": "प्रमाणपत्र जारीकर्ता", "cert_valid": "प्रमाणपत्र वैधता", "cert_first_seen": "पहला प्रमाणपत्र देखा", "cert_siblings": "उसी ब्रांड के नज़दीकी प्रमाणपत्र", "registrant_email_field": "डोमेन के साथ रजिस्टर ईमेल", "next_public_contact": "अगला सार्वजनिक संपर्क", "email_intel": "ईमेल जानकारी", "reverse_whois": "ईमेल पर रिवर्स WHOIS", "same_ns": "उसी नेमसर्वर जोड़ी पर डोमेन", "published_name": "सार्वजनिक रिकॉर्ड में छपा नाम"}, "kind": {"parked": "पार्क किया हुआ", "free_host": "मुफ़्त होस्ट", "shared_reseller": "साझा होस्टिंग", "proxy_dns": "प्रॉक्सी के पीछे DNS", "hosted_dns": "प्रबंधित DNS", "own_or_unknown": "अपना या अज्ञात"}, "src": {"registrant_organisation": "रजिस्ट्रेशन रिकॉर्ड", "imprint_organisation": "साइट का इम्प्रिंट पेज"}, "miss": {"registry_no_endpoint": "रजिस्ट्री का कोई पहुँचने योग्य RDAP नहीं", "unreachable": "रजिस्ट्री ने जवाब नहीं दिया", "not_in_registry": "रिकॉर्ड में नहीं है", "withheld": "रजिस्ट्री ने छिपाया", "not_published_by_domain": "डोमेन खुद कुछ नहीं छापता", "no_abuse_route": "रिकॉर्ड में एब्यूज़ ईमेल नहीं", "not_recorded": "हमारे रन में दर्ज नहीं", "none_found": "कुछ नहीं मिला", "no_free_source": "इसका मुफ़्त स्रोत नहीं", "privacy_relay": "यह प्राइवेसी रिले है, मालिक का मेलबॉक्स नहीं", "not_connected": "अभी जुड़ा नहीं", "off_domain": "पेज डोमेन से बाहर चला गया", "no_organisation_name": "पेज पर कंपनी का नाम नहीं", "needs_worker": "यह रिकॉर्ड ब्राउज़र से नहीं पढ़ा जा सकता, इसके लिए Worker रूट चाहिए", "needs_our_data": "इसके लिए हमारा अपना डेटा चाहिए, ब्राउज़र में उपलब्ध नहीं", "lookup_failed": "अभी रिकॉर्ड नहीं पढ़े जा सके"}}, "zh": {"g": {"registry": "注册记录", "records": "域名自身的记录", "hosting": "托管", "nameservers": "域名服务器", "certificate": "证书", "reverse": "反向核查", "names": "公开记录中的名称"}, "f": {"registrar": "注册商", "abuse_email": "滥用举报邮箱", "registrant_fields": "注册人字段", "country": "注册国家", "expires": "到期", "domain_status": "域名状态", "registry": "注册记录", "mx": "邮件主机（MX）", "dmarc_rua": "DMARC rua", "dmarc_ruf": "DMARC ruf", "spf_includes": "SPF include", "security_txt": "security.txt", "hosting_org": "托管网络", "hosting_asn": "ASN", "hosting_abuse": "托管方滥用邮箱", "proxy": "前置代理", "ns_pair": "域名服务器对", "ns_kind": "基础类型", "ns_provider": "DNS 提供商", "cert_issuer": "证书签发者", "cert_valid": "证书有效期", "cert_first_seen": "首次看到的证书", "cert_siblings": "同一品牌附近的证书", "registrant_email_field": "域名注册邮箱", "next_public_contact": "下一个公开联系方式", "email_intel": "邮箱情报", "reverse_whois": "邮箱反向 WHOIS", "same_ns": "同一域名服务器对上的域名", "published_name": "公开记录中印出的名称"}, "kind": {"parked": "停放", "free_host": "免费托管", "shared_reseller": "共享托管", "proxy_dns": "代理后的 DNS", "hosted_dns": "托管 DNS", "own_or_unknown": "自有或未知"}, "src": {"registrant_organisation": "注册记录", "imprint_organisation": "网站自身的法律页面"}, "miss": {"registry_no_endpoint": "注册局没有可访问的 RDAP", "unreachable": "注册局未响应", "not_in_registry": "不在注册记录中", "withheld": "注册局未公开", "not_published_by_domain": "域名自身未发布", "no_abuse_route": "记录中没有滥用举报邮箱", "not_recorded": "我们的抓取中没有记录", "none_found": "没有找到", "no_free_source": "没有免费来源", "privacy_relay": "这是隐私转发地址，不是注册人的邮箱", "not_connected": "尚未接入", "off_domain": "页面离开了该域名", "no_organisation_name": "页面没有印出公司名称", "needs_worker": "该记录无法在浏览器中读取，需要 Worker 路由", "needs_our_data": "这需要我们自己的数据，浏览器中不可用", "lookup_failed": "现在无法读取记录"}}};
+  var MISS = {"needs_worker":"needs_worker","needs_our_data":"needs_our_data","lookup_failed":"lookup_failed","no_rdap_for_tld": "registry_no_endpoint", "registry_http_error": "unreachable", "registry_unreachable": "unreachable", "no_registrar_in_rdap": "not_in_registry", "no_abuse_email_in_rdap": "no_abuse_route", "registrant_fields_withheld": "withheld", "country_not_published": "withheld", "no_mx_record": "not_published_by_domain", "no_dmarc_record": "not_published_by_domain", "dmarc_has_no_rua": "not_published_by_domain", "no_spf_include": "not_published_by_domain", "no_security_txt": "not_published_by_domain", "security_txt_no_contact": "not_published_by_domain", "no_asn": "not_recorded", "registry_unknown": "not_recorded", "autnum_http_error": "unreachable", "autnum_unreachable": "unreachable", "no_abuse_email_in_autnum": "no_abuse_route", "no_proxy_detected": "none_found", "no_nameservers": "not_published_by_domain", "provider_unknown": "none_found", "tls_no_certificate": "unreachable", "tls_unreachable": "unreachable", "no_ct_data": "not_recorded", "issuer_not_recorded_in_pull": "not_recorded", "no_sibling_certificate": "none_found", "registrant_email_not_published": "withheld", "registrant_email_is_privacy_relay": "privacy_relay", "no_free_reverse_whois": "no_free_source", "no_same_nameserver_domain": "none_found", "no_published_name": "none_found", "page_redirected_off_domain": "off_domain", "page_read_no_organisation_name": "no_organisation_name", "no_imprint_or_contact_page": "not_published_by_domain", "email_intel_not_connected": "not_connected"};
+  function srcShort(s){
+    if(!s) return "";
+    if(/^https?:\/\//i.test(s)) return s.replace(/^https?:\/\//i,"").split("/")[0];
+    return String(s);
+  }
+
+  /* reason codes the pipeline emits, said in plain words in every language */
+  var REASONS = {"ar": {"only_context": "المطابقة جت من كلمات سياق بس، مش من كلمة دفع", "reg_unknown": "تاريخ التسجيل مش معروف", "reg_old": "اتسجل قبل {n} يوم، برّه نافذة ١٢٠ يوم", "web_since": "الموقع متسجّل في الأرشيف من {d}", "free_host": "استضافة مجانية ({p})", "common_word": "العلامة كلمة شائعة ومفيش كلمة دفع معاها", "commerce": "كلمة تجارية في الاسم: {p}"}, "en": {"only_context": "the match came from context words only, no payment word", "reg_unknown": "registration date unknown", "reg_old": "registered {n} days ago, outside the 120-day window", "web_since": "the site is archived since {d}", "free_host": "free hosting platform ({p})", "common_word": "the brand is a common word with no payment word beside it", "commerce": "commerce word in the name: {p}"}, "de": {"only_context": "die Übereinstimmung kam nur aus Kontextwörtern, kein Zahlungswort", "reg_unknown": "Registrierungsdatum unbekannt", "reg_old": "vor {n} Tagen registriert, außerhalb des 120-Tage-Fensters", "web_since": "die Seite ist seit {d} archiviert", "free_host": "kostenlose Hosting-Plattform ({p})", "common_word": "die Marke ist ein Alltagswort ohne Zahlungswort daneben", "commerce": "Handelswort im Namen: {p}"}, "es": {"only_context": "la coincidencia vino solo de palabras de contexto, sin palabra de pago", "reg_unknown": "fecha de registro desconocida", "reg_old": "registrado hace {n} días, fuera de la ventana de 120 días", "web_since": "el sitio está archivado desde {d}", "free_host": "plataforma de alojamiento gratuita ({p})", "common_word": "la marca es una palabra común sin palabra de pago al lado", "commerce": "palabra comercial en el nombre: {p}"}, "fr": {"only_context": "la correspondance vient de mots de contexte seulement, sans mot de paiement", "reg_unknown": "date d'enregistrement inconnue", "reg_old": "enregistré il y a {n} jours, hors de la fenêtre de 120 jours", "web_since": "le site est archivé depuis {d}", "free_host": "plateforme d'hébergement gratuite ({p})", "common_word": "la marque est un mot courant sans mot de paiement à côté", "commerce": "mot commercial dans le nom : {p}"}, "it": {"only_context": "la corrispondenza viene solo da parole di contesto, senza parola di pagamento", "reg_unknown": "data di registrazione sconosciuta", "reg_old": "registrato {n} giorni fa, fuori dalla finestra di 120 giorni", "web_since": "il sito è archiviato dal {d}", "free_host": "piattaforma di hosting gratuita ({p})", "common_word": "il marchio è una parola comune senza parola di pagamento accanto", "commerce": "parola commerciale nel nome: {p}"}, "hi": {"only_context": "मिलान सिर्फ संदर्भ शब्दों से आया, भुगतान शब्द नहीं", "reg_unknown": "रजिस्ट्रेशन तिथि अज्ञात", "reg_old": "{n} दिन पहले रजिस्टर, 120 दिन की सीमा से बाहर", "web_since": "साइट {d} से आर्काइव में है", "free_host": "मुफ़्त होस्टिंग प्लेटफ़ॉर्म ({p})", "common_word": "ब्रांड एक आम शब्द है और साथ में भुगतान शब्द नहीं", "commerce": "नाम में व्यापारिक शब्द: {p}"}, "zh": {"only_context": "匹配只来自上下文词，没有支付词", "reg_unknown": "注册日期未知", "reg_old": "{n} 天前注册，超出 120 天窗口", "web_since": "网站自 {d} 起有存档", "free_host": "免费托管平台（{p}）", "common_word": "品牌是常见词，旁边没有支付词", "commerce": "名称中的商业词：{p}"}};
+  function reasonText(code){
+    var R=REASONS[S.lang]||REASONS.en, m;
+    if(code==="only_context_tokens") return R.only_context;
+    if(code==="registration_date_unknown") return R.reg_unknown;
+    if(code==="common_word_brand_without_lure") return R.common_word;
+    if((m=/^registered_(\d+)_days_ago_outside_120d_window$/.exec(code))) return R.reg_old.replace("{n}", num(parseInt(m[1],10)));
+    if((m=/^web_history_since_(.+)$/.exec(code))) return R.web_since.replace("{d}", date(m[1]));
+    if((m=/^free_hosting_platform:(.+)$/.exec(code))) return R.free_host.replace("{p}", m[1]);
+    if((m=/^commerce_word:(.+)$/.exec(code))) return R.commerce.replace("{p}", m[1]);
+    return code;   /* an unknown code stays visible rather than disappearing */
+  }
+
+  function rowsHTML(rows){
+    if(!rows||!rows.length) return "";
+    var D=DEEP[S.lang]||DEEP.en, out="", last="";
+    rows.forEach(function(r){
+      if(r.g!==last){ if(last) out+="</div>"; out+='<div class="clw-dgrp"><div class="clw-dgh">'+esc(((D.g||{})[r.g])||r.g)+"</div>"; last=r.g; }
+      var label=esc(((D.f||{})[r.k])||r.k), val, cls="clw-drow";
+      if(r.k==="web_history") label=esc(WEB_LABEL[S.lang]||WEB_LABEL.en);
+      var link = r.s ? (' · <a href="'+esc(r.s)+'" target="_blank" rel="noopener">'+esc(srcShort(r.s))+"</a>") : "";
+      if(r.miss){
+        cls += " miss";
+        var cat = MISS[r.miss] || ((D.miss||{})[r.miss] ? r.miss : "none_found");
+        val = esc(((D.miss||{})[cat])||"") + (r.note?(" · "+esc(String(r.note))):"") + link;
+      } else {
+        var v = Object.prototype.toString.call(r.v)==="[object Array]"
+          ? r.v.map(function(x){ return esc(String(x)); }).join(" · ") : esc(String(r.v));
+        if(r.k==="ns_kind") v = esc(((D.kind||{})[r.v])||r.v);
+        if(r.k==="published_name" && r.note) v += ' <i>'+esc(((D.src||{})[r.note])||r.note)+"</i>";
+        else if(r.note) v += " ("+esc(String(r.note))+")";
+        val = v + link;
+      }
+      out += '<div class="'+cls+'"><span class="k">'+label+'</span><span class="v">'+val+"</span></div>";
+    });
+    if(last) out += "</div>";
+    return out;
+  }
+  function deepHTML(e){
+    var d=e.deep, rows=d&&d.rows; if(!rows||!rows.length) return "";
+    return '<div class="clw-deep">'+rowsHTML(rows)+emailBlock(emailsInRows(rows))+"</div>";
+  }
+
+  /* ===== live lookup: only what the browser itself can read, nothing it cannot ===== */
+  var LOOK = {"ar": {"ph": "اكتب دومين أو لينك…", "btn": "افحص", "busy": "بنجيب البيانات من السجلات…", "bad": "ده مش دومين صالح", "title": "نتيجة الفحص", "clear": "مسح", "lab": "افحص أي دومين"}, "en": {"ph": "Type a domain or a link…", "btn": "Look up", "busy": "Reading the public records…", "bad": "That is not a valid domain", "title": "Lookup result", "clear": "Clear", "lab": "Check any domain"}, "de": {"ph": "Domain oder Link eingeben…", "btn": "Prüfen", "busy": "Öffentliche Register werden gelesen…", "bad": "Das ist keine gültige Domain", "title": "Ergebnis", "clear": "Leeren", "lab": "Beliebige Domain prüfen"}, "es": {"ph": "Escribe un dominio o un enlace…", "btn": "Consultar", "busy": "Leyendo los registros públicos…", "bad": "Eso no es un dominio válido", "title": "Resultado", "clear": "Borrar", "lab": "Consultar cualquier dominio"}, "fr": {"ph": "Saisissez un domaine ou un lien…", "btn": "Vérifier", "busy": "Lecture des registres publics…", "bad": "Ce n'est pas un domaine valide", "title": "Résultat", "clear": "Effacer", "lab": "Vérifier n'importe quel domaine"}, "hi": {"ph": "डोमेन या लिंक लिखें…", "btn": "जाँचें", "busy": "सार्वजनिक रिकॉर्ड पढ़े जा रहे हैं…", "bad": "यह मान्य डोमेन नहीं है", "title": "परिणाम", "clear": "साफ़ करें", "lab": "कोई भी डोमेन जाँचें"}, "it": {"ph": "Scrivi un dominio o un link…", "btn": "Verifica", "busy": "Lettura dei registri pubblici…", "bad": "Non è un dominio valido", "title": "Risultato", "clear": "Cancella", "lab": "Verifica qualsiasi dominio"}, "zh": {"ph": "输入域名或链接…", "btn": "查询", "busy": "正在读取公开记录…", "bad": "这不是有效域名", "title": "查询结果", "clear": "清除", "lab": "查询任意域名"}};
+  var LOOK_MISS = {"ar": {"needs_worker": "السجل ده مش متاح للمتصفح، محتاج مسار في الـWorker", "needs_our_data": "محتاج بيانات عندنا، مش متاح في المتصفح", "lookup_failed": "مش قادرين نقرا السجلات دلوقتي"}, "en": {"needs_worker": "this record cannot be read from the browser, it needs a Worker route", "needs_our_data": "this needs our own data, not available in the browser", "lookup_failed": "we could not read the records right now"}, "de": {"needs_worker": "dieser Datensatz ist im Browser nicht lesbar, dafür braucht es eine Worker-Route", "needs_our_data": "dafür brauchen wir eigene Daten, im Browser nicht verfügbar", "lookup_failed": "die Register waren gerade nicht lesbar"}, "es": {"needs_worker": "este registro no se puede leer desde el navegador, necesita una ruta en el Worker", "needs_our_data": "esto necesita nuestros propios datos, no está en el navegador", "lookup_failed": "no pudimos leer los registros ahora"}, "fr": {"needs_worker": "cet enregistrement n'est pas lisible depuis le navigateur, il faut une route Worker", "needs_our_data": "cela demande nos propres données, indisponibles dans le navigateur", "lookup_failed": "les registres sont illisibles pour le moment"}, "hi": {"needs_worker": "यह रिकॉर्ड ब्राउज़र से नहीं पढ़ा जा सकता, इसके लिए Worker रूट चाहिए", "needs_our_data": "इसके लिए हमारा अपना डेटा चाहिए, ब्राउज़र में उपलब्ध नहीं", "lookup_failed": "अभी रिकॉर्ड नहीं पढ़े जा सके"}, "it": {"needs_worker": "questo record non è leggibile dal browser, serve una rotta Worker", "needs_our_data": "serve un nostro dato, non disponibile nel browser", "lookup_failed": "non siamo riusciti a leggere i registri ora"}, "zh": {"needs_worker": "该记录无法在浏览器中读取，需要 Worker 路由", "needs_our_data": "这需要我们自己的数据，浏览器中不可用", "lookup_failed": "现在无法读取记录"}};
+  var WEB_LABEL = {"ar": "سجل الويب (أرشيف)", "en": "Web history", "de": "Web-Verlauf", "es": "Historial web", "fr": "Historique web", "hi": "वेब इतिहास", "it": "Storico web", "zh": "网站历史"};
+  var PROVIDERS = [["cloudflare","Cloudflare","proxy_dns"],["awsdns","AWS Route 53","hosted_dns"],
+    ["googledomains","Google Cloud DNS","hosted_dns"],["hostinger","Hostinger","shared_reseller"],
+    ["domaincontrol","GoDaddy","shared_reseller"],["registrar-servers","Namecheap","shared_reseller"],
+    ["namecheap","Namecheap","shared_reseller"],["ionos","IONOS","shared_reseller"],
+    ["hetzner","Hetzner","hosted_dns"],["ovh","OVH","shared_reseller"],["gandi","Gandi","hosted_dns"],
+    ["squarespace","Squarespace","shared_reseller"],["wix","Wix","shared_reseller"],
+    ["shopify","Shopify","shared_reseller"],["netlify","Netlify","free_host"],
+    ["vercel","Vercel","free_host"],["pages.dev","Cloudflare Pages","free_host"],
+    ["github.io","GitHub Pages","free_host"],["sedoparking","Sedo","parked"],
+    ["parkingcrew","ParkingCrew","parked"],["bodis","Bodis","parked"]];
+
+  /* a domain only, never the raw text someone typed */
+  function cleanHost(raw){
+    var s=String(raw==null?"":raw).trim();
+    if(!s) return null;
+    s=s.replace(/^[a-z][a-z0-9+.\-]*:\/\//i,"");
+    s=s.split("#")[0].split("?")[0].split("/")[0];
+    if(s.indexOf("@")>=0) s=s.split("@").pop();
+    s=s.replace(/:\d+$/,"").replace(/\.$/,"").toLowerCase();
+    if(s.indexOf("www.")===0) s=s.slice(4);   /* a link usually carries www.; the records live on the domain */
+    if(!s || s.length>253) return null;
+    if(!/^(?=.{1,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(s)) return null;
+    if(/(^|\.)\d+(\.\d+){3}$/.test(s)) return null;
+    return s;
+  }
+
+  /* every network call in this section goes through here: its own timeout, no page-load calls */
+  function jfetch(url, opts, ms){
+    opts = opts || {};
+    var ctl = (typeof AbortController!=="undefined") ? new AbortController() : null;
+    var timer = setTimeout(function(){ if(ctl) ctl.abort(); }, ms || 8000);
+    if(ctl) opts.signal = ctl.signal;
+    return fetch(url, opts).then(function(r){ clearTimeout(timer); return r; },
+                                 function(e){ clearTimeout(timer); throw e; });
+  }
+
+  function doh(name, type){
+    return jfetch("https://dns.google/resolve?name="+encodeURIComponent(name)+"&type="+type, {cache:"no-store"}, 7000)
+      .then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; });
+  }
+  function ans(j, type){
+    return ((j && j.Answer) || []).filter(function(a){ return a.type===type; })
+      .map(function(a){ return String(a.data).replace(/^"|"$/g,"").replace(/\.$/,""); });
+  }
+  var BOOT=null;
+  function bootstrap(){
+    if(BOOT) return Promise.resolve(BOOT);
+    return jfetch("https://data.iana.org/rdap/dns.json", {cache:"force-cache"}, 8000)
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){ BOOT=d; return d; }).catch(function(){ return null; });
+  }
+  function rdapBase(tld){
+    return bootstrap().then(function(d){
+      if(!d) return null;
+      var svc=(d.services||[]).filter(function(s){ return s[0] && s[0].indexOf(tld)>=0; })[0];
+      if(!svc) return null;
+      var urls=(svc[1]||[]).filter(function(u){ return /^https:/.test(u); });
+      return urls.length ? urls[0].replace(/\/$/,"") : null;
+    });
+  }
+  function entEmails(ent){
+    var out=[], vc=ent&&ent.vcardArray;
+    if(vc && vc[1]) vc[1].forEach(function(i){
+      if(i && i[0]==="email" && i[3]) out.push(String(i[3]).replace(/^mailto:/,""));
+    });
+    return out;
+  }
+  function walkEnts(ents, acc, depth){
+    (ents||[]).forEach(function(e){
+      var roles=e.roles||[], emails=entEmails(e), vc=(e.vcardArray&&e.vcardArray[1])||[];
+      var fn=null; vc.forEach(function(i){ if(i && i[0]==="fn" && i[3]) fn=String(i[3]); });
+      if(roles.indexOf("registrar")>=0 && !acc.registrar){ acc.registrar=fn; }
+      if(roles.indexOf("abuse")>=0 && !acc.abuse_email && emails.length){ acc.abuse_email=emails[0]; }
+      if(roles.indexOf("registrant")>=0){
+        if(!acc.registrant_name && fn) acc.registrant_name=fn;
+        if(!acc.registrant_email && emails.length) acc.registrant_email=emails[0];
+      }
+      if(e.entities && depth<3) walkEnts(e.entities, acc, depth+1);
+    });
+    return acc;
+  }
+  function rdapRows(host){
+    var tld=host.split(".").pop();
+    return rdapBase(tld).then(function(base){
+      if(!base) return [{g:"registry",k:"registry",miss:"registry_no_endpoint"}];
+      return jfetch(base+"/domain/"+encodeURIComponent(host), {headers:{Accept:"application/rdap+json"}, cache:"no-store"}, 9000)
+        .then(function(r){
+          if(r.status===404) return [{g:"registry",k:"registry",miss:"not_in_registry"}];
+          if(!r.ok) return [{g:"registry",k:"registry",miss:"registry_unreachable",s:base+"/domain/"+host}];
+          return r.json().then(function(d){
+            var acc=walkEnts(d.entities||[], {}, 0), rows=[], src=base+"/domain/"+host;
+            rows.push(acc.registrar ? {g:"registry",k:"registrar",v:acc.registrar,s:src}
+                                    : {g:"registry",k:"registrar",miss:"no_registrar_in_rdap",s:src});
+            rows.push(acc.abuse_email ? {g:"registry",k:"abuse_email",v:acc.abuse_email,s:src}
+                                      : {g:"registry",k:"abuse_email",miss:"no_abuse_email_in_rdap",s:src});
+            if(acc.registrant_email) rows.push({g:"reverse",k:"registrant_email_field",v:acc.registrant_email,s:src});
+            else rows.push({g:"reverse",k:"registrant_email_field",miss:"registrant_email_not_published",s:src});
+            var remark="";
+            (d.remarks||[]).forEach(function(rm){ (rm.description||[]).forEach(function(t){ remark=remark||String(t); }); });
+            if(!acc.registrant_name && !acc.registrant_email)
+              rows.push({g:"registry",k:"registrant_fields",miss:"registrant_fields_withheld",note:remark||null,s:src});
+            else if(acc.registrant_name)
+              rows.push({g:"names",k:"published_name",v:acc.registrant_name,note:"registrant_organisation",s:src});
+            var exp="", st=(d.status||[]);
+            (d.events||[]).forEach(function(ev){ if(String(ev.eventAction||"").toLowerCase()==="expiration") exp=String(ev.eventDate||"").slice(0,10); });
+            if(exp) rows.push({g:"registry",k:"expires",v:exp,s:src});
+            if(st.length) rows.push({g:"registry",k:"domain_status",v:st.slice(0,4).join(", "),s:src});
+            return rows;
+          });
+        }).catch(function(){ return [{g:"registry",k:"registry",miss:"registry_unreachable",s:base+"/domain/"+host}]; });
+    });
+  }
+  function nsProvider(ns){
+    var joined=(ns||[]).join(" ").toLowerCase();
+    for(var i=0;i<PROVIDERS.length;i++){ if(joined.indexOf(PROVIDERS[i][0])>=0) return {name:PROVIDERS[i][1],kind:PROVIDERS[i][2]}; }
+    return null;
+  }
+  function lookup(raw){
+    var L8=LOOK[S.lang]||LOOK.en, box=$("clwLookOut");
+    if(!box) return;
+    var host=cleanHost(raw);
+    box.hidden=false;
+    if(!host){ box.innerHTML='<div class="clw-empty"><b>'+esc(L8.bad)+'</b></div>'; return; }
+    box.innerHTML='<div class="clw-lk-head"><b>'+esc(host)+'</b><span class="clw-lk-busy">'+esc(L8.busy)+'</span></div>';
+    var rows=[];
+    Promise.all([doh(host,"NS"), doh(host,"A"), doh(host,"MX"), doh(host,"TXT"), doh("_dmarc."+host,"TXT")])
+      .then(function(res){
+        var ns=ans(res[0],2), a=ans(res[1],1), mx=ans(res[2],15), txt=ans(res[3],16), dm=ans(res[4],16);
+        var spf=txt.filter(function(t){ return /^v=spf1/i.test(t); })[0]||"";
+        var dmarc=dm.filter(function(t){ return /^v=DMARC1/i.test(t); })[0]||"";
+        rows.push({g:"records",k:"mx",v:mx.length?mx.map(function(x){return x.split(" ").pop();}):null,
+                   s:"DNS MX", miss: mx.length?null:"no_mx_record"});
+        var rua=(dmarc.match(/rua=([^;]+)/i)||[])[1];
+        rows.push({g:"records",k:"dmarc_rua", v: rua?rua.replace(/mailto:/gi,"").trim():null,
+                   s:"DNS TXT _dmarc."+host, miss: dmarc? (rua?null:"dmarc_has_no_rua") : "no_dmarc_record"});
+        var inc=(spf.match(/include:([^\s]+)/gi)||[]).map(function(x){ return x.split(":")[1]; });
+        rows.push({g:"records",k:"spf_includes", v: inc.length?inc:null, s:"DNS TXT SPF", miss: inc.length?null:"no_spf_include"});
+        rows.push({g:"records",k:"security_txt", miss:"needs_worker"});
+        rows.push({g:"nameservers",k:"ns_pair", v: ns.length?ns:null, s:"DNS NS", miss: ns.length?null:"no_nameservers"});
+        var prov=nsProvider(ns);
+        if(prov){ rows.push({g:"nameservers",k:"ns_kind",v:prov.kind,s:"DNS NS"});
+                  rows.push({g:"nameservers",k:"ns_provider",v:prov.name,s:"DNS NS"}); }
+        else if(ns.length) rows.push({g:"nameservers",k:"ns_provider",miss:"provider_unknown",s:"DNS NS"});
+        rows.push({g:"certificate",k:"cert_issuer", miss:"needs_worker"});
+        rows.push({g:"certificate",k:"web_history", miss:"needs_worker"});
+        rows.push({g:"reverse",k:"same_ns", miss:"needs_our_data"});
+        rows.push({g:"reverse",k:"reverse_whois", miss:"needs_our_data"});
+        if(!a.length) return rows;
+        var ip=a[0];
+        if(!/^\d+\.\d+\.\d+\.\d+$/.test(ip)) return rows;
+        var rev=ip.split(".").reverse().join(".")+".origin.asn.cymru.com";
+        return doh(rev,"TXT").then(function(j){
+          var line=ans(j,16)[0]||"";
+          var parts=line.split("|").map(function(x){ return x.trim(); });
+          var asn=parts[0]?parts[0].split(" ")[0]:null, registry=(parts[2]||"").toLowerCase();
+          rows.push(asn?{g:"hosting",k:"hosting_asn",v:"AS"+asn,s:"Team Cymru ASN lookup"}
+                       :{g:"hosting",k:"hosting_asn",miss:"no_asn"});
+          var orgJ = asn ? doh("AS"+asn+".asn.cymru.com","TXT") : Promise.resolve(null);
+          return orgJ.then(function(oj){
+            var org=(ans(oj,16)[0]||"").split("|").pop().trim();
+            rows.push(org?{g:"hosting",k:"hosting_org",v:org,s:"Team Cymru ASN lookup"}
+                         :{g:"hosting",k:"hosting_org",miss:"hosting_org_unknown"});
+            var bases={arin:"https://rdap.arin.net/registry/autnum/",ripencc:"https://rdap.db.ripe.net/autnum/",
+                       apnic:"https://rdap.apnic.net/autnum/",lacnic:"https://rdap.lacnic.net/rdap/autnum/",
+                       afrinic:"https://rdap.afrinic.net/rdap/autnum/"};
+            var base=bases[registry]; if(!base) return rows;
+            return jfetch(base+asn,{headers:{Accept:"application/rdap+json"},cache:"no-store"}, 8000)
+              .then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; })
+              .then(function(ad){
+                if(!ad){ rows.push({g:"hosting",k:"hosting_abuse",miss:"autnum_unreachable",s:base+asn}); return rows; }
+                var acc=walkEnts(ad.entities||[],{},0);
+                rows.push(acc.abuse_email?{g:"hosting",k:"hosting_abuse",v:acc.abuse_email,s:base+asn}
+                                         :{g:"hosting",k:"hosting_abuse",miss:"no_abuse_email_in_autnum",s:base+asn});
+                return rows;
+              });
+          });
+        });
+      })
+      .then(function(all){
+        return rdapRows(host).then(function(reg){ return reg.concat(all); });
+      })
+      .then(function(all){
+        var order=["registry","records","hosting","nameservers","certificate","reverse","names"];
+        all.sort(function(x,y){ return order.indexOf(x.g)-order.indexOf(y.g); });
+        box.innerHTML='<div class="clw-lk-head"><b>'+esc(host)+'</b></div><div class="clw-deep">'+rowsHTML(all)+emailBlock(emailsInRows(all))+'</div>';
+      })
+      .catch(function(){
+        box.innerHTML='<div class="clw-lk-head"><b>'+esc(host)+'</b></div><div class="clw-empty"><b>'+esc((LOOK_MISS[S.lang]||LOOK_MISS.en).lookup_failed)+'</b></div>';
+      });
+  }
+
+
+  /* ===== email intel: only what a static page can read, and only when asked ===== */
+  var EI = {"ar": {"title": "معلومات الإيميل", "notChecked": "لسه متفحصش. الفحص بيبعت الإيميل لـ api.xposedornot.com و gravatar.com.", "btn": "افحص {e} على api.xposedornot.com و gravatar.com", "busy": "بنفحص…", "breach": "تسريبات", "breachNone": "مفيش تسريب في الخدمة", "breachSome": "ظهر في {n} تسريب: {list}", "grav": "Gravatar", "gravYes": "فيه حساب: {name}", "gravNo": "مفيش حساب", "provider": "مزوّد البريد (MX)", "dmarc": "DMARC", "spf": "SPF", "yes": "منشور", "no": "مش منشور", "role": "إيميل وظيفي (info، admin، abuse)", "isRole": "آه، إيميل وظيفي", "notRole": "لأ، مش وظيفي", "disp": "إيميل مؤقت (disposable)", "isDisp": "آه، من مزوّد إيميل مؤقت", "notDisp": "لأ، مش مؤقت", "tool": "التعداد الأعمق (على أي مواقع الإيميل ده مسجّل) محتاج الأداة المحلية، الموقع مش بيعمله.", "fail": "الخدمة ماردّتش، فمفيش نتيجة", "srcLocal": "قايمة محلية في الصفحة"}, "en": {"title": "Email intel", "notChecked": "not checked yet. Checking sends the address to api.xposedornot.com and gravatar.com.", "btn": "Check {e} against api.xposedornot.com and gravatar.com", "busy": "checking…", "breach": "Breaches", "breachNone": "no breach found in the service", "breachSome": "appears in {n} breaches: {list}", "grav": "Gravatar", "gravYes": "profile found: {name}", "gravNo": "no profile", "provider": "Mailbox provider (MX)", "dmarc": "DMARC", "spf": "SPF", "yes": "published", "no": "not published", "role": "Role address (info, admin, abuse)", "isRole": "yes, a role address", "notRole": "no, not a role address", "disp": "Disposable address", "isDisp": "yes, a disposable provider", "notDisp": "no, not disposable", "tool": "Deeper enumeration (which sites this address is registered on) needs the local tool; the site does not do it.", "fail": "the service did not answer, so there is no result", "srcLocal": "local list in this page"}, "de": {"title": "E-Mail-Infos", "notChecked": "noch nicht geprüft. Beim Prüfen geht die Adresse an api.xposedornot.com und gravatar.com.", "btn": "{e} bei api.xposedornot.com und gravatar.com prüfen", "busy": "wird geprüft…", "breach": "Datenlecks", "breachNone": "kein Leck im Dienst gefunden", "breachSome": "in {n} Lecks: {list}", "grav": "Gravatar", "gravYes": "Profil gefunden: {name}", "gravNo": "kein Profil", "provider": "Mail-Anbieter (MX)", "dmarc": "DMARC", "spf": "SPF", "yes": "veröffentlicht", "no": "nicht veröffentlicht", "role": "Funktionsadresse (info, admin, abuse)", "isRole": "ja, eine Funktionsadresse", "notRole": "nein, keine Funktionsadresse", "disp": "Wegwerf-Adresse", "isDisp": "ja, ein Wegwerf-Anbieter", "notDisp": "nein, nicht wegwerfbar", "tool": "Tiefergehende Suche (auf welchen Seiten die Adresse registriert ist) braucht das lokale Werkzeug; die Seite macht das nicht.", "fail": "der Dienst hat nicht geantwortet, daher kein Ergebnis", "srcLocal": "lokale Liste dieser Seite"}, "es": {"title": "Datos del correo", "notChecked": "sin comprobar todavía. Al comprobar, la dirección va a api.xposedornot.com y gravatar.com.", "btn": "Comprobar {e} en api.xposedornot.com y gravatar.com", "busy": "comprobando…", "breach": "Filtraciones", "breachNone": "no se encontró filtración en el servicio", "breachSome": "aparece en {n} filtraciones: {list}", "grav": "Gravatar", "gravYes": "perfil encontrado: {name}", "gravNo": "sin perfil", "provider": "Proveedor de correo (MX)", "dmarc": "DMARC", "spf": "SPF", "yes": "publicado", "no": "no publicado", "role": "Dirección de rol (info, admin, abuse)", "isRole": "sí, es de rol", "notRole": "no, no es de rol", "disp": "Dirección desechable", "isDisp": "sí, proveedor desechable", "notDisp": "no, no es desechable", "tool": "La enumeración más profunda (en qué sitios está registrada) necesita la herramienta local; el sitio no lo hace.", "fail": "el servicio no respondió, así que no hay resultado", "srcLocal": "lista local de esta página"}, "fr": {"title": "Infos sur l'adresse", "notChecked": "pas encore vérifié. La vérification envoie l'adresse à api.xposedornot.com et gravatar.com.", "btn": "Vérifier {e} sur api.xposedornot.com et gravatar.com", "busy": "vérification…", "breach": "Fuites", "breachNone": "aucune fuite trouvée dans le service", "breachSome": "apparaît dans {n} fuites : {list}", "grav": "Gravatar", "gravYes": "profil trouvé : {name}", "gravNo": "aucun profil", "provider": "Fournisseur mail (MX)", "dmarc": "DMARC", "spf": "SPF", "yes": "publié", "no": "non publié", "role": "Adresse de rôle (info, admin, abuse)", "isRole": "oui, adresse de rôle", "notRole": "non, pas une adresse de rôle", "disp": "Adresse jetable", "isDisp": "oui, fournisseur jetable", "notDisp": "non, pas jetable", "tool": "L'énumération plus poussée (sur quels sites l'adresse est enregistrée) demande l'outil local ; le site ne le fait pas.", "fail": "le service n'a pas répondu, donc pas de résultat", "srcLocal": "liste locale de cette page"}, "hi": {"title": "ईमेल जानकारी", "notChecked": "अभी जाँचा नहीं गया। जाँचने पर पता api.xposedornot.com और gravatar.com को जाता है।", "btn": "{e} को api.xposedornot.com और gravatar.com पर जाँचें", "busy": "जाँच हो रही है…", "breach": "लीक", "breachNone": "सेवा में कोई लीक नहीं मिला", "breachSome": "{n} लीक में मिला: {list}", "grav": "Gravatar", "gravYes": "प्रोफ़ाइल मिली: {name}", "gravNo": "कोई प्रोफ़ाइल नहीं", "provider": "मेल प्रदाता (MX)", "dmarc": "DMARC", "spf": "SPF", "yes": "प्रकाशित", "no": "प्रकाशित नहीं", "role": "भूमिका पता (info, admin, abuse)", "isRole": "हाँ, भूमिका पता", "notRole": "नहीं, भूमिका पता नहीं", "disp": "डिस्पोज़ेबल पता", "isDisp": "हाँ, डिस्पोज़ेबल प्रदाता", "notDisp": "नहीं, डिस्पोज़ेबल नहीं", "tool": "गहरी गणना (पता किन साइटों पर रजिस्टर है) के लिए स्थानीय टूल चाहिए; साइट यह नहीं करती।", "fail": "सेवा ने जवाब नहीं दिया, इसलिए कोई नतीजा नहीं", "srcLocal": "इस पेज की स्थानीय सूची"}, "it": {"title": "Info sull'indirizzo", "notChecked": "non ancora verificato. La verifica invia l'indirizzo a api.xposedornot.com e gravatar.com.", "btn": "Verifica {e} su api.xposedornot.com e gravatar.com", "busy": "verifica…", "breach": "Violazioni", "breachNone": "nessuna violazione trovata nel servizio", "breachSome": "compare in {n} violazioni: {list}", "grav": "Gravatar", "gravYes": "profilo trovato: {name}", "gravNo": "nessun profilo", "provider": "Provider di posta (MX)", "dmarc": "DMARC", "spf": "SPF", "yes": "pubblicato", "no": "non pubblicato", "role": "Indirizzo di ruolo (info, admin, abuse)", "isRole": "sì, indirizzo di ruolo", "notRole": "no, non è di ruolo", "disp": "Indirizzo usa e getta", "isDisp": "sì, provider usa e getta", "notDisp": "no, non usa e getta", "tool": "L'enumerazione più profonda (su quali siti l'indirizzo è registrato) richiede lo strumento locale; il sito non lo fa.", "fail": "il servizio non ha risposto, quindi nessun risultato", "srcLocal": "elenco locale di questa pagina"}, "zh": {"title": "邮箱情报", "notChecked": "尚未核查。核查会把地址发送到 api.xposedornot.com 和 gravatar.com。", "btn": "在 api.xposedornot.com 和 gravatar.com 上核查 {e}", "busy": "核查中…", "breach": "泄露", "breachNone": "该服务中未发现泄露", "breachSome": "出现在 {n} 次泄露中：{list}", "grav": "Gravatar", "gravYes": "找到资料：{name}", "gravNo": "没有资料", "provider": "邮箱服务商（MX）", "dmarc": "DMARC", "spf": "SPF", "yes": "已发布", "no": "未发布", "role": "角色邮箱（info、admin、abuse）", "isRole": "是角色邮箱", "notRole": "不是角色邮箱", "disp": "一次性邮箱", "isDisp": "是，一次性服务商", "notDisp": "不是一次性", "tool": "更深入的枚举（该地址注册在哪些网站）需要本地工具，网站不做这一步。", "fail": "服务没有响应，因此没有结果", "srcLocal": "本页本地列表"}};
+  var ROLE_LOCAL = ["info","admin","administrator","abuse","support","sales","postmaster","noreply","no-reply",
+    "contact","help","billing","webmaster","security","privacy","legal","office","mail","team","hello","jobs"];
+  var DISPOSABLE = ["mailinator.com","guerrillamail.com","10minutemail.com","tempmail.com","temp-mail.org",
+    "yopmail.com","sharklasers.com","getnada.com","dispostable.com","trashmail.com","maildrop.cc",
+    "throwawaymail.com","mytemp.email","moakt.com","emailondeck.com","fakeinbox.com","spam4.me",
+    "mailnesia.com","tempr.email","discard.email","mailcatch.com","mintemail.com","inboxkitten.com"];
+
+  /* Gravatar's v3 profile endpoint takes a SHA-256 of the lowercased address; the browser has it */
+  function sha256Hex(s){
+    if(!(window.crypto && window.crypto.subtle && window.TextEncoder)) return Promise.resolve(null);
+    var buf = new TextEncoder().encode(s);
+    return window.crypto.subtle.digest("SHA-256", buf).then(function(h){
+      return Array.prototype.map.call(new Uint8Array(h), function(b){ return ("0"+b.toString(16)).slice(-2); }).join("");
+    }).catch(function(){ return null; });
+  }
+
+  function emailsInRows(rows){
+    var seen={}, out=[];
+    (rows||[]).forEach(function(r){
+      var vals = Object.prototype.toString.call(r.v)==="[object Array]" ? r.v : [r.v];
+      vals.forEach(function(v){
+        var m = String(v==null?"":v).match(/[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}/g) || [];
+        m.forEach(function(e){ e=e.toLowerCase(); if(!seen[e]){ seen[e]=1; out.push(e); } });
+      });
+    });
+    return out.slice(0,2);
+  }
+  function eiLine(label, value, src){
+    return '<div class="clw-drow"><span class="k">'+esc(label)+'</span><span class="v">'+esc(value)+
+           (src?(' · <i>'+esc(src)+'</i>'):"")+'</span></div>';
+  }
+  function emailBlock(emails){
+    if(!emails || !emails.length) return "";
+    var E=EI[S.lang]||EI.en, out='<div class="clw-eiblk"><div class="clw-dgh">'+esc(E.title)+'</div>';
+    emails.forEach(function(e){
+      out += '<div class="clw-ei" data-ei="'+esc(e)+'">'+
+        '<div class="clw-ei-h"><b dir="ltr">'+esc(e)+'</b>'+
+        '<button type="button" class="clw-btn" data-ei-btn="1">'+esc(E.btn.replace("{e}", e))+'</button></div>'+
+        '<div class="clw-ei-note">'+esc(E.notChecked)+'</div>'+
+        '<div class="clw-ei-out"></div></div>';
+    });
+    return out+'</div>';
+  }
+  function runEmailIntel(email){
+    var E=EI[S.lang]||EI.en;
+    var box=null, all=document.querySelectorAll('.clw-ei');
+    for(var i=0;i<all.length;i++){ if(all[i].getAttribute('data-ei')===email) box=all[i]; }
+    if(!box) return;
+    var out=box.querySelector('.clw-ei-out'), note=box.querySelector('.clw-ei-note');
+    if(note) note.textContent=E.busy;
+    var dom=email.split("@").pop();
+    var breachP = jfetch("https://api.xposedornot.com/v1/breach-analytics?email="+encodeURIComponent(email), {cache:"no-store"}, 12000)
+      .then(function(r){ return r.ok ? r.json() : {__status:r.status}; }).catch(function(){ return {__status:"timeout"}; });
+    var gravP = sha256Hex(email).then(function(h){
+      if(!h) return {__status:"no_sha256"};
+      return jfetch("https://api.gravatar.com/v3/profiles/"+h, {cache:"no-store"}, 8000)
+        .then(function(r){ return r.ok ? r.json() : {__status:r.status}; }).catch(function(){ return {__status:"timeout"}; });
+    });
+    Promise.all([breachP, gravP, doh(dom,"MX"), doh("_dmarc."+dom,"TXT"), doh(dom,"TXT")])
+      .then(function(res){
+        var html="";
+        var b=res[0];
+        var answered = b && (b.BreachesSummary !== undefined || b.ExposedBreaches !== undefined || b.PastesSummary !== undefined || b.__status===404);
+        if(answered){
+          var names=(((b.ExposedBreaches||{}).breaches_details)||[]).map(function(x){ return x && x.breach; }).filter(Boolean);
+          html += eiLine(E.breach, names.length? E.breachSome.replace("{n}", names.length).replace("{list}", names.slice(0,6).join(", ")) : E.breachNone, "api.xposedornot.com");
+        } else {
+          html += eiLine(E.breach, E.fail + " (" + (b && b.__status ? b.__status : "no answer") + ")", "api.xposedornot.com");
+        }
+        var g=res[1];
+        if(g && (g.display_name || g.hash)){
+          var nm=g.display_name || (g.name && g.name.formatted) || "—";
+          html += eiLine(E.grav, E.gravYes.replace("{name}", nm), "gravatar.com");
+        } else if(g && g.__status===404){
+          html += eiLine(E.grav, E.gravNo, "gravatar.com");
+        } else {
+          html += eiLine(E.grav, E.fail + " (" + (g && g.__status ? g.__status : "no answer") + ")", "gravatar.com");
+        }
+        var mx=ans(res[2],15).map(function(x){ return x.split(" ").pop(); }).filter(function(x){ return x && x!=="."; });
+        html += eiLine(E.provider, mx.length? mx.join(", ") : (DEEP[S.lang]||DEEP.en).miss.not_published_by_domain, "DNS MX");
+        var dm=ans(res[3],16).filter(function(t){ return /^v=DMARC1/i.test(t); });
+        html += eiLine(E.dmarc, dm.length? E.yes : E.no, "DNS TXT _dmarc."+dom);
+        var spf=ans(res[4],16).filter(function(t){ return /^v=spf1/i.test(t); });
+        html += eiLine(E.spf, spf.length? E.yes : E.no, "DNS TXT SPF");
+        var local=(email.split("@")[0]||"").toLowerCase();
+        html += eiLine(E.role, ROLE_LOCAL.indexOf(local)>=0? E.isRole : E.notRole, E.srcLocal);
+        html += eiLine(E.disp, DISPOSABLE.indexOf(dom)>=0? E.isDisp : E.notDisp, E.srcLocal);
+        html += '<div class="clw-ei-tool">'+esc(E.tool)+'</div>';
+        if(out) out.innerHTML=html;
+        if(note) note.textContent="";
+      })
+      .catch(function(){ if(out) out.innerHTML='<div class="clw-drow miss"><span class="k"></span><span class="v">'+esc(E.fail)+'</span></div>'; });
+  }
+
+  function rowHTML(e){
+    var t=e.takedown||{}, fr=freshness(e), l=L();
+    var lures=(e.lures||[]).map(function(x){ return '<span class="clw-tag">'+esc(x)+'</span>'; }).join("");
+    return '<div class="clw-row '+esc(e.state)+'">'+
+      '<div class="clw-top"><div class="clw-dom">'+defang(e.domain)+'</div>'+
+      '<span class="clw-badge '+esc(e.state)+'">'+(e.state==="listed"?l.listed:l.review)+'</span>'+
+      '<span class="clw-badge '+fr.cls+'">'+esc(fr.txt)+'</span></div>'+
+      '<div class="clw-meta">'+
+        '<span>'+esc(l.brand)+': <b>'+esc(e.brand||"—")+'</b></span>'+
+        '<span>'+esc(l.firstCert)+': <b>'+(e.first_seen_ct?date(e.first_seen_ct):"—")+'</b></span>'+
+        '<span>'+esc(l.entered)+': <b>'+date(e.found_at)+'</b></span>'+
+        '<span>'+esc(l.reg)+': <b>'+(e.registered?date(e.registered):(e.recency_basis==="certificate"?esc(l.regNA):esc(l.regUnknown)))+'</b>'+(e.age_days!=null?(' ('+num(e.age_days)+' '+esc(l.age)+')'):'')+'</span>'+
+        '<span>'+esc(l.registrar)+': <b>'+esc(e.registrar||"—")+'</b></span>'+
+        '<span>'+esc(l.host)+': <b>'+esc(e.hosting_org||"—")+'</b></span>'+
+        (ownerSummary(e)?('<span>'+esc(l.who)+': <b>'+esc(ownerSummary(e))+'</b></span>'):'')+
+      '</div>'+
+      '<div class="clw-tags"><span class="clw-tag b">'+esc(e.brand_token||"")+(e.brand_match==="typo"?" ("+esc(S.lang==="ar"?"تشابه":"typo")+")":"")+'</span>'+lures+
+        (e.cloudflare?('<span class="clw-tag">'+esc(l.cf)+'</span>'):'')+
+        (e.family_id?('<span class="clw-tag">'+esc(e.family_id)+'</span>'):'')+'</div>'+
+      '<div class="clw-ev" id="clwEv-'+esc(e.domain)+'">'+
+        '<div>'+esc(l.reasons)+': '+(e.reasons||[]).map(function(r){ return '<span>'+esc(reasonText(r))+'</span>'; }).join(" · ")+'</div>'+
+        '<div>'+esc(l.ns)+': <code>'+esc((e.ns||[]).join(", ")||"—")+'</code></div>'+
+        '<div>'+esc(l.asn)+': <code>'+esc(e.asn||"—")+'</code> · '+esc(l.archive)+': <code>'+esc(e.wayback_first||"—")+'</code></div>'+
+        '<div><a href="'+esc((e.evidence||{}).rdap||"#")+'" target="_blank" rel="noopener">RDAP</a> · <a href="'+esc((e.evidence||{}).ct_search||"#")+'" target="_blank" rel="noopener">crt.sh</a></div>'+
+        '<div><b>'+esc(l.who)+'</b></div>'+(ownerLines(e).length?ownerLines(e).map(function(x){return '<div>· '+esc(x)+'</div>';}).join(''):('<div>· '+esc(l.whoNone)+'</div>'))+
+        '<div>'+esc(l.route)+': '+esc(t.registrar_abuse_email||"—")+' · '+esc(t.hosting_org||"—")+(t.behind_cloudflare?" · Cloudflare":"")+((t.gaps||[]).length?(' · '+esc(l.gaps)+': '+esc(t.gaps.map(gapText).join(" · "))):'')+'</div>'+
+        deepHTML(e)+
+      '</div>'+
+      '<div class="clw-acts">'+
+        '<button type="button" class="clw-btn" data-ev="'+esc(e.domain)+'">'+esc(l.ev)+'</button>'+
+        '<button type="button" class="clw-btn '+(t.ready_to_report?"w":"")+'" data-report="'+esc(e.domain)+'">'+esc(l.report)+'</button>'+
+      '</div></div>';
+  }
+  function filtered(){
+    if(!S.data) return [];
+    return (S.data.entries||[]).filter(function(e){
+      if(e.state==="cleared"||e.state==="dead") return false;
+      if(S.filter!=="all" && e.state!==S.filter) return false;
+      if(S.brand && (e.brand_id||"")!==S.brand) return false;
+      if(S.q){
+        var hay=(e.domain+" "+(e.brand||"")+" "+(e.lures||[]).join(" ")).toLowerCase();
+        if(hay.indexOf(S.q.toLowerCase())<0) return false;
+      }
+      return true;
+    });
+  }
+  function renderList(){
+    var box=$("clwList"); if(!box) return;
+    var l=L();
+    if(!S.data){
+      box.innerHTML='<div class="clw-empty"><b>'+esc(l.noData)+'</b><p>'+esc(l.noDataP)+'</p></div>';
+      return;
+    }
+    var rows=filtered();
+    if(!rows.length){
+      var why = S.filter==="listed" ? l.emptyListed : l.emptyFilter;
+      box.innerHTML='<div class="clw-empty"><b>'+esc(l.emptyT)+'</b><p>'+esc(why)+'</p></div>';
+      return;
+    }
+    rows.sort(function(a,b){
+      var d=(b.found_at||"").localeCompare(a.found_at||"");
+      if(d) return d;
+      return (b.age_days==null?1e9:b.age_days)-(a.age_days==null?1e9:a.age_days);
+    });
+    box.innerHTML=rows.map(rowHTML).join("");
+  }
+  function renderBrands(){
+    var sel=$("clwBrand"); if(!sel) return;
+    var seen={}, opts=['<option value="">'+esc(L().allBrands)+'</option>'];
+    (S.data.entries||[]).forEach(function(e){
+      if(!e.brand_id||seen[e.brand_id]) return; seen[e.brand_id]=1;
+      opts.push('<option value="'+esc(e.brand_id)+'">'+esc(e.brand||e.brand_id)+'</option>');
+    });
+    sel.innerHTML=opts.join("");
+  }
+  function renderAll(){
+    if(!S.data) { renderList(); return; }
+    var l=L();
+    var nav=document.getElementById("clNavText"); if(nav) nav.textContent=l.nav;
+    applyCollapsed();
+    $("clwTitle").textContent=l.title;
+    $("clwSub").textContent=l.sub;
+    $("clwFoot").textContent=l.foot + " " + l.note;
+    $("clwQ").placeholder=l.search;
+    var L8=LOOK[S.lang]||LOOK.en;
+    var lab=$("clwLookLab"), li=$("clwLook"), lb=$("clwLookBtn");
+    if(lab) lab.textContent=L8.lab;
+    if(li) li.placeholder=L8.ph;
+    if(lb) lb.textContent=L8.btn;
+    var seg=$("clwSeg").querySelectorAll("button");
+    var labels=[l.all,l.listed,l.review];
+    for(var i=0;i<seg.length;i++){ seg[i].textContent=labels[i]; seg[i].classList.toggle("on", seg[i].getAttribute("data-state")===S.filter); }
+    var chipBrands = (S.data.brands_covered? '<span class="clw-chip ok"><span class="d"></span>'+num(S.data.brands_covered)+' '+esc(l.brands)+'</span>' : '');
+    $("clwChips").innerHTML = healthChips(S.data.source_health)+chipBrands;
+    renderStats(); renderBrands(); renderList();
+  }
+  function openReport(domain){
+    var e=(S.data.entries||[]).filter(function(x){ return x.domain===domain; })[0];
+    if(!e) return;
+    var t=e.takedown||{}, l=L();
+    $("clwMTitle").textContent=l.mTitle+" — "+domain;
+    /* every word in the modal follows the page language, including the static bits */
+    $("clwMHint").textContent=l.mHint;
+    $("clwMCopy").textContent=l.copy;
+    $("clwMMark").textContent=l.mark;
+    $("clwMClose").textContent=l.close;
+    var kv=[
+      [l.registrar, t.registrar||"—"],
+      [S.lang==="ar"?"إيميل البلاغات":"Abuse email", t.registrar_abuse_email||(S.lang==="ar"?"مش موجود في السجل":"not in the record")],
+      [l.host, (t.hosting_org||"—")+(t.hosting_asn?(" (AS"+t.hosting_asn+")"):"")],
+      ["Cloudflare", t.behind_cloudflare?(S.lang==="ar"?"آه":"yes"):(S.lang==="ar"?"لأ":"no")],
+      ["Safe Browsing", t.safe_browsing_report?(S.lang==="ar"?"لينك جاهز":"link ready"):"—"],
+      [l.gaps, (t.gaps||[]).map(gapText).join(" · ")||l.none]
+    ];
+    $("clwMKv").innerHTML=kv.map(function(x){
+      var miss = (x[1]==="—" || /^مش /.test(x[1]) || x[1]==="not in the record");
+      return '<div class="k">'+esc(x[0])+'</div><div class="v'+(miss?" miss":"")+'">'+esc(x[1])+'</div>';
+    }).join("");
+    var draft="To: "+(t.registrar_abuse_email||"[registrar abuse contact]")+"\nSubject: Phishing/fraud domain registration — "+e.domain+"\n\n"+
+      "We are CheckLink (teamchecklinkai@gmail.com), a link-safety project for Egyptian users.\n\n"+
+      "Domain: "+e.domain+"\nRegistered: "+(e.registered||"unknown")+"\nRegistrar: "+(t.registrar||"unknown")+"\n"+
+      "Brand imitated: "+(e.brand||"")+" (matched token: "+(e.brand_token||"")+")\n"+
+      "Lure words in the name: "+((e.lures||[]).join(", ")||"none")+"\nFirst certificate seen: "+(e.first_seen_ct||"unknown")+"\n\n"+
+      "The domain combines a protected brand name with a payment/urgency word. We ask you to review it under your acceptable-use policy and suspend it if it has no legitimate purpose.\n\n"+
+      "Evidence: "+((e.evidence||{}).rdap||"")+"\n\nThank you,\nCheckLink team";
+    $("clwMDraft").textContent=draft;
+    $("clwMNote").textContent = t.ready_to_report ? l.ready : l.notReady;
+    $("clwMCopy").onclick=function(){
+      if(navigator.clipboard) navigator.clipboard.writeText(draft).then(function(){ $("clwMCopy").textContent=l.copied; });
+    };
+    $("clwMMark").onclick=function(){
+      try{
+        var k="checklink_reported", cur=JSON.parse(localStorage.getItem(k)||"{}");
+        cur[e.domain]={at:new Date().toISOString(), channel:t.registrar_abuse_email||"host"};
+        localStorage.setItem(k, JSON.stringify(cur));
+      }catch(err){}
+      $("clwMNote").textContent=l.marked;
+    };
+    $("clwModal").classList.add("open");
+  }
+  function applyCollapsed(){
+    var w=document.getElementById("clWatch"), b=document.getElementById("clwToggle");
+    if(!w||!b) return;
+    var col = localStorage.getItem("clw_collapsed")==="1";
+    w.classList.toggle("collapsed", col);
+    b.setAttribute("aria-expanded", col ? "false" : "true");
+    b.textContent = col ? L().show : L().hide;
+  }
+  function bindToggle(){
+    var b=document.getElementById("clwToggle");
+    if(!b) return;
+    b.addEventListener("click", function(){
+      var w=document.getElementById("clWatch");
+      var col = !(w && w.classList.contains("collapsed"));
+      try{ localStorage.setItem("clw_collapsed", col ? "1":"0"); }catch(e){}
+      applyCollapsed();
+    });
+  }
+  function load(){
+    if(S.loaded) return; S.loaded=true;
+    fetch("watchlist.json", {cache:"no-store"}).then(function(r){
+      if(!r.ok) throw new Error("http "+r.status);
+      return r.json();
+    }).then(function(d){
+      S.data=d; renderAll();
+    }).catch(function(){
+      S.data=null; renderList();
+    });
+  }
+  function bind(){
+    var seg=$("clwSeg");
+    if(seg) seg.addEventListener("click", function(ev){
+      var b=ev.target.closest?ev.target.closest("button[data-state]"):null;
+      if(!b) return;
+      S.filter=b.getAttribute("data-state");
+      var all=seg.querySelectorAll("button");
+      for(var i=0;i<all.length;i++) all[i].classList.toggle("on", all[i]===b);
+      renderList();
+    });
+    var br=$("clwBrand"); if(br) br.addEventListener("change", function(){ S.brand=br.value; renderList(); });
+    var wsec=document.getElementById("clWatch");
+    if(wsec) wsec.addEventListener("click", function(ev){
+      var t=ev.target;
+      var btn = t && t.closest ? t.closest("[data-ei-btn]") : null;
+      if(btn){ var host=btn.closest(".clw-ei"); if(host) runEmailIntel(host.getAttribute("data-ei")); }
+    });
+    var lk=$("clwLookBtn"), lq=$("clwLook");
+    if(lk) lk.addEventListener("click", function(){ lookup(lq?lq.value:""); });
+    if(lq) lq.addEventListener("keydown", function(ev){ if(ev.key==="Enter"){ ev.preventDefault(); lookup(lq.value); } });
+    var q=$("clwQ"); if(q) q.addEventListener("input", function(){ S.q=q.value; renderList(); });
+    var list=$("clwList");
+    if(list) list.addEventListener("click", function(ev){
+      var t=ev.target;
+      if(t && t.getAttribute && t.getAttribute("data-ev")){
+        var el=document.getElementById("clwEv-"+t.getAttribute("data-ev"));
+        if(el) el.classList.toggle("open");
+      } else if(t && t.getAttribute && t.getAttribute("data-report")){
+        openReport(t.getAttribute("data-report"));
+      }
+    });
+    var m=$("clwModal");
+    if(m) m.addEventListener("click", function(ev){
+      if(ev.target===m || (ev.target.id==="clwMClose")) m.classList.remove("open");
+    });
+    document.addEventListener("keydown", function(ev){ if(ev.key==="Escape" && m) m.classList.remove("open"); });
+  }
+  function start(){
+    S.lang=siteLang();
+    bind(); bindToggle(); applyCollapsed();
+    load();
+    var obs=new MutationObserver(function(){
+      var l=siteLang();
+      if(l!==S.lang){ S.lang=l; if(S.data) renderAll(); else renderList(); }
+    });
+    obs.observe(document.documentElement, {attributes:true, attributeFilter:["lang"]});
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+  window.CLW={state:S, render:renderAll, openReport:openReport, filtered:filtered, lookup:lookup, cleanHost:cleanHost, emailIntel:runEmailIntel, sha256Hex:sha256Hex};
+})();
+</script>
+
+<script id="clDeadGuard">
+/* A hostname that does not exist must never render as safe.
+   Everything here is asynchronous with its own timeout, and painting is idempotent:
+   it writes only when the text actually differs, so the observer can never feed itself. */
+(function(){
+  var cache = {};
+  function host(u){
+    try{ u = (u||'').trim(); if(!/^https?:\/\//i.test(u)) u = 'http://' + u; return new URL(u).hostname.toLowerCase(); }
+    catch(e){ return ''; }
+  }
+  function lookup(h){
+    if(!h) return Promise.resolve('unknown');
+    if(cache[h]) return Promise.resolve(cache[h]);
+    var ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = setTimeout(function(){ if(ctl) ctl.abort(); }, 4000);
+    var opts = {headers:{'accept':'application/dns-json'}};
+    if(ctl) opts.signal = ctl.signal;
+    return fetch('https://cloudflare-dns.com/dns-query?name=' + encodeURIComponent(h) + '&type=A', opts)
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        clearTimeout(timer);
+        var st = (j && j.Status === 3) ? 'nxdomain' : ((j && j.Answer && j.Answer.length) ? 'ok' : 'nodata');
+        cache[h] = st; return st;
+      })
+      .catch(function(){ clearTimeout(timer); cache[h] = 'error'; return 'error'; });
+  }
+  var AR = { title:'اسم الدومين مش موجود (NXDOMAIN)', badge:'غير مؤكد', banner:'\u26AA غير مؤكد',
+             desc:'الدومين مش موجود في الـ DNS أصلاً، فمفيش أي حاجة نقدر نأكدها. النتيجة دي مش «آمن».' };
+  var EN = { title:'This domain name does not exist (NXDOMAIN)', badge:'Unverified', banner:'\u26AA Unverified',
+             desc:'The hostname does not resolve in DNS at all, so nothing can be confirmed. This is not a "safe" result.' };
+  function lang(){ return (document.documentElement.lang||'ar').slice(0,2)==='ar' ? AR : EN; }
+  function setIf(el, val){ if(el && el.textContent !== val) el.textContent = val; }
+  var obs = null, busy = false;
+  function paint(){
+    if(busy) return false;
+    var t = document.getElementById('statusTitle');
+    if(!t) return false;
+    var h = host((document.getElementById('urlInput')||{}).value);
+    if(!h || cache[h] !== 'nxdomain') return false;
+    var L = lang();
+    if(t.textContent === L.title) return true;          /* already painted: write nothing */
+    busy = true;
+    if(obs) obs.disconnect();
+    try{
+      setIf(t, L.title);
+      setIf(document.getElementById('statusDesc'), L.desc);
+      setIf(document.getElementById('threatScoreNum'), '\u2014');
+      setIf(document.getElementById('threatScoreLabel'), L.badge);
+      var badges = document.querySelectorAll('#statusCard .badge, #statusCard [class*="badge"]');
+      for(var i=0;i<badges.length;i++){ setIf(badges[i], L.badge); }
+      var card = document.getElementById('statusCard');
+      if(card) card.setAttribute('data-cl-verdict','nxdomain');
+    } finally {
+      busy = false;
+      if(obs) obs.observe(t, {childList:true, characterData:true});
+    }
+    return true;
+  }
+  /* after a scan, re-apply a few times while the site's own result is still rendering,
+     then stop: bounded work, no global timer. */
+  function settle(tries){
+    if(paint() || tries <= 0) return;
+    setTimeout(function(){ settle(tries - 1); }, 350);
+  }
+  document.addEventListener('click', function(ev){
+    var b = ev.target && ev.target.closest ? ev.target.closest('#scanBtn') : null;
+    if(!b) return;
+    var h = host((document.getElementById('urlInput')||{}).value);
+    lookup(h).then(function(){ settle(8); });
+  }, true);
+  document.addEventListener('DOMContentLoaded', function(){
+    var t = document.getElementById('statusTitle');
+    if(t){ obs = new MutationObserver(function(){ paint(); }); obs.observe(t, {childList:true, characterData:true}); }
+    settle(4);
+  });
+  window.__clDead = {lookup: lookup, cache: cache, paint: paint, settle: settle};
+})();
 </script>
 </body>
 </html>
