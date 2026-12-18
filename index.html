@@ -11605,6 +11605,8 @@ window.__ckAsstApi={ask:ask,speak:speak,toggleLive:toggleLive};
   var target;
   try { target = new URL(q.get('url')); if (!/^https?:$/.test(target.protocol)) return; } catch (e) { return; }
 
+  var RETRY_LAB = {"ar":"إعادة المحاولة","en":"Try again","de":"Erneut versuchen","it":"Riprova","es":"Reintentar","fr":"Réessayer","zh":"重试","hi":"फिर कोशिश करें"};
+  for (var _r in RETRY_LAB) { if (T[_r]) T[_r].retry = RETRY_LAB[_r]; }
   var T = {
     ar: { scanning: 'بنفحص الرابط قبل ما تدخله…', vt: 'بنراجع VirusTotal…', safe: 'الرابط ده آمن. هتتحوّل خلال', sec: 'ثواني', go: 'ادخل دلوقتي', cancel: 'إلغاء',
           blockW: 'تم حظر الصفحة: الرابط مشبوه ومينفعش تدخلها.', warn: 'الرابط ده مشبوه. الأفضل ماتدخلش إلا لو واثق منه.', danger: 'تم حظر الصفحة: الصفحة دي ضارة ومينفعش تدخلها.',
@@ -14313,7 +14315,7 @@ function L(){ return T[S.lang] || T.en; }
     var box=$("clwList"); if(!box) return;
     var l=L();
     if(!S.data){
-      box.innerHTML='<div class="clw-empty"><b>'+esc(l.noData)+'</b><p>'+esc(l.noDataP)+'</p></div>';
+      box.innerHTML='<div class="clw-empty"><b>'+esc(l.noData)+'</b><p>'+esc(l.noDataP)+'</p><p style="margin-top:.6rem"><button type="button" class="clw-btn p" id="clwRetry">'+esc(l.retry||"إعادة المحاولة")+'</button></p></div>';
       return;
     }
     var rows=filtered();
@@ -14352,6 +14354,22 @@ function L(){ return T[S.lang] || T.en; }
     if(lab) lab.textContent=L8.lab;
     if(li) li.placeholder=L8.ph;
     if(lb) lb.textContent=L8.btn;
+    try{
+      var phone = (window.innerWidth||document.documentElement.clientWidth||999) <= 620;
+      if(li){
+        li.style.boxSizing='border-box';
+        li.style.height = phone ? '52px' : '48px';
+        li.style.fontSize = phone ? '1rem' : '.98rem';
+        li.style.padding = phone ? '.8rem 1rem' : '.78rem .9rem';
+        if(phone){ li.style.width='100%'; li.style.flex='1 1 100%'; }
+      }
+      if(lb){
+        lb.style.boxSizing='border-box';
+        lb.style.height='48px';
+        lb.style.fontSize = phone ? '1rem' : '.98rem';
+        if(phone){ lb.style.width='100%'; lb.style.flex='1 1 100%'; }
+      }
+    }catch(e){}
     var seg=$("clwSeg").querySelectorAll("button");
     var labels=[l.all,l.listed,l.review];
     for(var i=0;i<seg.length;i++){ seg[i].textContent=labels[i]; seg[i].classList.toggle("on", seg[i].getAttribute("data-state")===S.filter); }
@@ -14422,15 +14440,18 @@ function L(){ return T[S.lang] || T.en; }
       applyCollapsed();
     });
   }
-  function load(){
-    if(S.loaded) return; S.loaded=true;
+  function load(tryNo){
+    var t = tryNo||0;
+    if(S.loaded && !t) return;
     fetch("watchlist.json", {cache:"no-store"}).then(function(r){
       if(!r.ok) throw new Error("http "+r.status);
       return r.json();
     }).then(function(d){
-      S.data=d; renderAll();
-    }).catch(function(){
-      S.data=null; renderList();
+      S.data=d; S.loaded=true; renderAll();
+    }).catch(function(err){
+      if(t < 2){ setTimeout(function(){ load(t+1); }, 900); return; }
+      S.data=null; S.loaded=false; renderList();
+      try{ console.warn("watchlist load failed", err && err.message); }catch(e){}
     });
   }
   function bind(){
@@ -14457,6 +14478,7 @@ function L(){ return T[S.lang] || T.en; }
     var list=$("clwList");
     if(list) list.addEventListener("click", function(ev){
       var t=ev.target;
+      if(t && t.id==="clwRetry"){ S.loaded=false; S.data=null; $("clwList").innerHTML='<div class="clw-empty"><b>…</b></div>'; load(0); return; }
       if(t && t.getAttribute && t.getAttribute("data-ev")){
         var el=document.getElementById("clwEv-"+t.getAttribute("data-ev"));
         if(el) el.classList.toggle("open");
