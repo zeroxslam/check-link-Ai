@@ -14657,6 +14657,27 @@ function L(){ return T[S.lang] || T.en; }
     clEmailIntel(holder.getAttribute('data-ei'), holder);
   }, true);
 
+  (function(){
+    function mount(){
+      if(document.getElementById('clHeadAsst')) return;
+      var fab = document.getElementById('ckaFab');
+      var host = document.querySelector('.topbar, header, nav');
+      if(!host) return;
+      var b = document.createElement('button');
+      b.id='clHeadAsst'; b.type='button';
+      b.innerHTML = '\u{1F9E0} ' + (document.documentElement.lang==='ar' ? 'المساعد' : 'Assistant');
+      b.addEventListener('click', function(){
+        var f = document.getElementById('ckaFab');
+        if(f){ f.click(); }
+      });
+      var edu = [...host.querySelectorAll('button,a')].filter(function(e){ return /التعليم|Academy|Lernen|Corsi|Academia|Cours|学习|शिक्षा/.test(e.innerText||''); })[0];
+      if(edu && edu.parentElement) edu.parentElement.insertBefore(b, edu.nextSibling);
+      else host.appendChild(b);
+    }
+    if(document.readyState==='complete') setTimeout(mount, 500);
+    else window.addEventListener('load', function(){ setTimeout(mount, 500); });
+  })();
+
   window.CLW={state:S, render:renderAll, openReport:openReport, filtered:filtered, lookup:lookup, cleanHost:cleanHost, emailIntel:runEmailIntel, sha256Hex:sha256Hex};
 })();
 </script>
@@ -15157,6 +15178,16 @@ function L(){ return T[S.lang] || T.en; }
 @media (min-width:641px){
   .hero { padding: .95rem 1rem !important; }
   .hero h1 { font-size: 1.9rem !important; }
+}
+
+/* phones: the floating buttons move into the header so nothing is covered (2026-12-18) */
+#clHeadAsst { display:none; align-items:center; gap:.35rem; padding:.5rem .7rem; border-radius:12px;
+  border:1px solid rgba(124,152,255,.35); background:#0a1024; color:#a9c6ff; font:600 .82rem system-ui; cursor:pointer; }
+@media (max-width:640px){
+  #ckaFab, #guideFab, #guideBubble { display: none !important; }
+  #clHeadAsst { display: inline-flex !important; }
+  body { padding-bottom: 14px; }
+  .hero { padding-bottom: 1.25rem !important; }
 }
 </style>
 </body>
