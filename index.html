@@ -14761,7 +14761,14 @@ function L(){ return T[S.lang] || T.en; }
     var t = document.getElementById('statusTitle');
     if(!t) return false;
     var h = host((document.getElementById('urlInput')||{}).value);
-    if(!h || cache[h] !== 'nxdomain') return false;
+    if(!h || cache[h] !== 'nxdomain'){
+      /* دومين شغّال أو فحص جديد: نشيل ملاحظة "الدومين مش موجود" القديمة */
+      var old = document.getElementById('clNxNote');
+      if(old && old.parentNode) old.parentNode.removeChild(old);
+      var c0 = document.getElementById('statusCard');
+      if(c0) c0.removeAttribute('data-cl-nx');
+      return false;
+    }
     var L = lang();
     var card = document.getElementById('statusCard');
     if(!card) return false;
