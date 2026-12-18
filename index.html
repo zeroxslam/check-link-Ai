@@ -14666,53 +14666,7 @@ function L(){ return T[S.lang] || T.en; }
     clEmailIntel(holder.getAttribute('data-ei'), holder);
   }, true);
 
-  (function(){
-    function hit(a,b){ return !(a.bottom<b.top || a.top>b.bottom || a.right<b.left || a.left>b.right); }
-    function targets(){
-      var out=[], els=document.querySelectorAll('button, input, select, textarea, a[href]');
-      for(var i=0;i<els.length;i++){
-        var e=els[i];
-        if(e.offsetParent===null) continue;
-        var cs=getComputedStyle(e);
-        if(cs.visibility==='hidden'||cs.display==='none'||parseFloat(cs.opacity)===0) continue;
-        var r=e.getBoundingClientRect();
-        if(r.width<8||r.height<8) continue;
-        out.push(r);
-      }
-      return out;
-    }
-    function place(el, list){
-      el.style.transform=''; el.style.opacity=''; el.style.pointerEvents='';
-      var shift=0;
-      for(var pass=0; pass<6; pass++){
-        var r=el.getBoundingClientRect(), hitAny=null;
-        for(var k=0;k<list.length;k++){ if(hit(r,list[k])){ hitAny=list[k]; break; } }
-        if(!hitAny) return true;
-        var step=(r.bottom-hitAny.top)+10;
-        shift+=step;
-        el.style.transform='translateY(-'+shift+'px)';
-        if(r.top-shift < 8){ break; }
-      }
-      var r2=el.getBoundingClientRect(), still=false;
-      for(var k2=0;k2<list.length;k2++){ if(hit(r2,list[k2])){ still=true; break; } }
-      if(still){ el.style.opacity='0'; el.style.pointerEvents='none'; }
-      return !still;
-    }
-    function guard(){
-      var list=targets();
-      ['ckaFab','guideFab'].forEach(function(id){
-        var el=document.getElementById(id); if(!el) return;
-        place(el, list);
-      });
-    }
-    var t=null;
-    window.addEventListener('scroll', function(){ if(t) return; t=setTimeout(function(){ t=null; guard(); }, 70); }, {passive:true});
-    window.addEventListener('resize', guard);
-    window.addEventListener('load', guard);
-    document.addEventListener('click', function(){ setTimeout(guard, 300); }, true);
-    [300, 900, 1800, 3000].forEach(function(ms){ setTimeout(guard, ms); });
-    window.__clFabGuard = guard;
-  })();
+
 
   window.CLW={state:S, render:renderAll, openReport:openReport, filtered:filtered, lookup:lookup, cleanHost:cleanHost, emailIntel:runEmailIntel, sha256Hex:sha256Hex};
 })();
