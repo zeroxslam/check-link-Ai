@@ -2551,7 +2551,7 @@ document.addEventListener('ended',function(e){if(e.target&&e.target.tagName==='V
     <label class="clw-look-lab" for="clwLook" id="clwLookLab"></label>
     <div class="clw-look-row">
       <input id="clwLook" type="search" autocomplete="off" spellcheck="false" dir="ltr" />
-      <button type="button" class="clw-btn p" id="clwLookBtn"></button>
+      <button type="button" class="clw-btn p" id="clwLookBtn">افحص</button>
     </div>
     <div id="clwLookOut" class="clw-lookout" hidden></div>
   </div>
@@ -14093,6 +14093,7 @@ function L(){ return T[S.lang] || T.en; }
   function lookup(raw){
     var L8=LOOK[S.lang]||LOOK.en, box=$("clwLookOut");
     if(!box) return;
+    if(!String(raw==null?"":raw).replace(/[\s\u00a0\u200b]+/g,"")){ box.innerHTML=""; box.hidden=true; return; }
     var host=cleanHost(raw);
     box.hidden=false;
     if(!host){ box.innerHTML='<div class="clw-empty"><b>'+esc(L8.bad)+'</b></div>'; return; }
@@ -15101,6 +15102,25 @@ function L(){ return T[S.lang] || T.en; }
 .clw-link i { font-style: normal; opacity: .6; font-size: .74rem; }
 .clw-link .miss { opacity: .75; }
 #clwMLinks .clw-links { border-top: none; margin-top: .2rem; }
+/* lookup box size + phone layout for the floating buttons (2026-12-18) */
+@media (min-width:621px){
+  .clw-look-row input { padding: .78rem .9rem; font-size: .98rem; height: 48px; }
+  .clw-look-row .clw-btn { height: 48px; font-size: .98rem; padding-inline: 1.1rem; }
+}
+@media (max-width:620px){
+  .clw-look-row { flex-wrap: wrap; gap: .45rem; }
+  .clw-look-row input { flex: 1 1 100%; width: 100%; height: 52px; font-size: 1rem; padding: .8rem 1rem; }
+  .clw-look-row .clw-btn { flex: 1 1 100%; width: 100%; height: 48px; font-size: 1rem; }
+}
+@media (max-width:640px){
+  body { padding-bottom: 74px; }
+  #ckaFab { width: 42px !important; height: 42px !important; bottom: calc(10px + env(safe-area-inset-bottom,0px)) !important; inset-inline-start: 10px !important; opacity: .92; }
+  #guideFab { width: 42px !important; height: 42px !important; bottom: calc(10px + env(safe-area-inset-bottom,0px)) !important; inset-inline-end: 10px !important; opacity: .92; }
+  #guideBubble { display: none !important; }
+  .hero { padding-bottom: 54px !important; }
+  #clWatch .clw-bar { scroll-margin-bottom: 78px; }
+  #clWatch .clw-look { scroll-margin-bottom: 78px; }
+}
 </style>
 </body>
 </html>
