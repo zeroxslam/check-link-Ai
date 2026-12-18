@@ -2471,10 +2471,16 @@ main [class*="opacity-"][class*="text-"] { opacity: 1 !important; }
   }
   #resultsSection > div { border-radius: 18px; }
   #statusCard { padding: 20px 16px !important; gap: 14px; }
-  #statusCard h2 { font-size: 25px; line-height: 1.25; }
-  #statusCard [class*="bg-gray-950"] { padding: 12px 14px !important; }
+  #statusCard > div:first-child { min-width: 0; width: 100%; }
+  #statusCard > div:first-child > div:last-child { min-width: 0; flex: 1 1 auto; }
   #threatScoreNum { font-size: 46px; line-height: 1; }
   #resultsSection .glass-card { padding: 18px 16px !important; }
+}
+@media (min-width: 641px) {
+  #statusCard { flex-wrap: wrap; }
+  #statusCard > div:first-child { min-width: 0; flex: 1 1 auto; }
+  #statusCard > div:first-child > div:last-child { min-width: 0; flex: 1 1 auto; }
+  #statusCard > #clNxNote { flex: 1 0 100%; margin-top: 0; }
 }
 </style>
 </head>
