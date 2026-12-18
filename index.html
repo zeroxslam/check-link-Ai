@@ -5841,6 +5841,8 @@ CL_I18N.tunnel = {
       if (window.__rdapYoung && window.__rdapYoung(vt)) return { level: 'warn', score: Math.max(local, 35), ageBad: true };
       if (pending) return { level: local >= 25 ? 'warn' : 'pending', score: local };
       if (real) return { level: band(local), score: local };      // VirusTotal ردّ ومالقاش حاجة + المحلي نضيف = آمن
+      // مفيش سجل في VirusTotal (إحنا مش بنبعت الرابط هناك خلاص): لو قواعد النمط المحلية طلعت درجة، بنعرضها كحكم
+      if (local >= 25) return { level: 'warn', score: local, why: 'norecord' };
       return { level: 'unknown', score: local, why: (vt && vt.ok === false) ? 'fail' : 'norecord' };
     };
     window.__clAssessNow = function (h) {
@@ -5893,7 +5895,7 @@ CL_I18N.tunnel = {
       const currentLang = document.documentElement.lang || 'ar';
       const t = translations[currentLang] || translations['ar'];
 
-      scoreNum.innerText = (A.level === 'pending' || A.level === 'unknown') ? '—' : score;
+      scoreNum.innerText = (A.level === 'pending' || (A.level === 'unknown' && !(score > 0))) ? '—' : score;
 
       if (A.level === 'pending' || A.level === 'unknown') {
         statusCard.className = "glass-card p-6 rounded-3xl flex flex-col md:flex-row items-center justify-between gap-6 border-slate-500/30";
@@ -14746,9 +14748,11 @@ function L(){ return T[S.lang] || T.en; }
       .catch(function(){ clearTimeout(timer); cache[h] = 'error'; return 'error'; });
   }
   var AR = { title:'اسم الدومين مش موجود (NXDOMAIN)', badge:'غير مؤكد', banner:'\u26AA غير مؤكد',
-             desc:'الدومين مش موجود في الـ DNS أصلاً، فمفيش أي حاجة نقدر نأكدها. النتيجة دي مش «آمن».' };
+             desc:'الدومين مش موجود في الـ DNS أصلاً، فمفيش أي حاجة نقدر نأكدها. النتيجة دي مش «آمن».',
+             note:'الدومين مش موجود في الـ DNS (مش بيردّ على أي استعلام). الحكم والدرجة فوق مبنيين على شكل الرابط نفسه — قواعد النمط المحلية — مش على سمعة الدومين. ده مش معناه إنه آمن.' };
   var EN = { title:'This domain name does not exist (NXDOMAIN)', badge:'Unverified', banner:'\u26AA Unverified',
-             desc:'The hostname does not resolve in DNS at all, so nothing can be confirmed. This is not a "safe" result.' };
+             desc:'The hostname does not resolve in DNS at all, so nothing can be confirmed. This is not a "safe" result.',
+             note:'The domain does not resolve in DNS. The verdict and score above come from the link\'s own pattern rules, not from the domain\'s reputation. That does not make it safe.' };
   function lang(){ return (document.documentElement.lang||'ar').slice(0,2)==='ar' ? AR : EN; }
   function setIf(el, val){ if(el && el.textContent !== val) el.textContent = val; }
   var obs = null, busy = false;
@@ -14759,18 +14763,27 @@ function L(){ return T[S.lang] || T.en; }
     var h = host((document.getElementById('urlInput')||{}).value);
     if(!h || cache[h] !== 'nxdomain') return false;
     var L = lang();
-    if(t.textContent === L.title) return true;          /* already painted: write nothing */
+    var card = document.getElementById('statusCard');
+    if(!card) return false;
+    var n = document.getElementById('clNxNote');
+    if(n && n.textContent === L.note && card.getAttribute('data-cl-nx') === '1') return true;   /* already painted */
     busy = true;
     if(obs) obs.disconnect();
     try{
-      setIf(t, L.title);
-      setIf(document.getElementById('statusDesc'), L.desc);
-      setIf(document.getElementById('threatScoreNum'), '\u2014');
-      setIf(document.getElementById('threatScoreLabel'), L.badge);
-      var badges = document.querySelectorAll('#statusCard .badge, #statusCard [class*="badge"]');
-      for(var i=0;i<badges.length;i++){ setIf(badges[i], L.badge); }
-      var card = document.getElementById('statusCard');
-      if(card) card.setAttribute('data-cl-verdict','nxdomain');
+      /* مش بنلمس العنوان ولا الدرجة ولا الشارة: الحكم بيجي من قواعد النمط المحلية زي أي رابط تاني.
+         بس بنضيف سطر صريح إن الدومين مش موجود، عشان محدش يفتكر الدرجة دي مبنية على سمعة دومين شغّال. */
+      if(!n){
+        n = document.createElement('div');
+        n.id = 'clNxNote';
+        n.setAttribute('dir','auto');
+        n.style.cssText = 'margin-top:10px;font-size:12px;line-height:1.75;color:#fbbf24;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.32);border-radius:10px;padding:8px 10px;text-align:start';
+        var holder = document.getElementById('statusDesc');
+        if(holder && holder.parentNode) holder.parentNode.insertBefore(n, holder.nextSibling);
+        else card.appendChild(n);
+      }
+      setIf(n, L.note);
+      card.setAttribute('data-cl-nx','1');
+      card.setAttribute('data-cl-verdict','nxdomain');
     } finally {
       busy = false;
       if(obs) obs.observe(t, {childList:true, characterData:true});
