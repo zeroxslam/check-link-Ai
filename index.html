@@ -14648,16 +14648,17 @@ function L(){ return T[S.lang] || T.en; }
     var left = r.left + parseFloat(cs.paddingLeft || 0);
     var right = r.right - parseFloat(cs.paddingRight || 0);
     var vw = document.documentElement.clientWidth;
+    var inset = vw <= 640 ? 8 : 44;
     h.style.width = 'auto';
     h.style.maxWidth = 'none';
-    h.style.marginLeft = (32 - left) + 'px';
-    h.style.marginRight = (32 - (vw - right)) + 'px';
+    h.style.marginLeft = (inset - left) + 'px';
+    h.style.marginRight = (inset - (vw - right)) + 'px';
     /* the lookalike card sits on the same line as the hero card */
     var sec = document.getElementById('clWatch');
     if(sec){
       sec.style.width = 'auto';
       sec.style.maxWidth = 'none';
-      sec.style.marginLeft = (32 - left) + 'px';
+      sec.style.marginLeft = (inset - left) + 'px';
       sec.style.marginRight = (32 - (vw - right)) + 'px';
     }
   }
@@ -15120,6 +15121,20 @@ function L(){ return T[S.lang] || T.en; }
   .hero { padding-bottom: 54px !important; }
   #clWatch .clw-bar { scroll-margin-bottom: 78px; }
   #clWatch .clw-look { scroll-margin-bottom: 78px; }
+}
+/* hero card sizing (2026-12-18): roomier on phones, a step smaller on desktop */
+@media (max-width:640px){
+  html, body { overflow-x: hidden; }
+  .hero { box-sizing: border-box !important; padding: 1.25rem 1.05rem !important; min-height: 0 !important; }
+  .hero h1 { font-size: 1.45rem !important; line-height: 1.4 !important; }
+  .hero p, .hero .sub { font-size: .95rem !important; }
+  .hero * { max-width: 100% !important; }
+  .hero button, .hero a[role=button] { width: 100% !important; box-sizing: border-box !important; }
+  #urlInput { width: 100% !important; box-sizing: border-box !important; }
+}
+@media (min-width:641px){
+  .hero { padding: .95rem 1rem !important; }
+  .hero h1 { font-size: 1.9rem !important; }
 }
 </style>
 </body>
