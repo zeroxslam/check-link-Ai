@@ -14667,24 +14667,24 @@ function L(){ return T[S.lang] || T.en; }
   }, true);
 
   (function(){
-    function mount(){
-      if(document.getElementById('clHeadAsst')) return;
-      var fab = document.getElementById('ckaFab');
-      var host = document.querySelector('.topbar, header, nav');
-      if(!host) return;
-      var b = document.createElement('button');
-      b.id='clHeadAsst'; b.type='button';
-      b.innerHTML = '\u{1F9E0} ' + (document.documentElement.lang==='ar' ? 'المساعد' : 'Assistant');
-      b.addEventListener('click', function(){
-        var f = document.getElementById('ckaFab');
-        if(f){ f.click(); }
+    function hit(a,b){ return !(a.bottom<b.top || a.top>b.bottom || a.right<b.left || a.left>b.right); }
+    function guard(){
+      var ids=['clwLook','clwLookBtn','urlInput','scanBtn'];
+      var targets=[];
+      for(var i=0;i<ids.length;i++){ var el=document.getElementById(ids[i]); if(el && el.offsetParent!==null) targets.push(el.getBoundingClientRect()); }
+      ['ckaFab','guideFab'].forEach(function(id){
+        var el=document.getElementById(id); if(!el) return;
+        el.style.transform='';
+        var r=el.getBoundingClientRect(), hitAny=false;
+        for(var k=0;k<targets.length;k++){ if(hit(r,targets[k])){ hitAny=true; break; } }
+        if(hitAny) el.style.transform='translateY(-62px)';
       });
-      var edu = [...host.querySelectorAll('button,a')].filter(function(e){ return /التعليم|Academy|Lernen|Corsi|Academia|Cours|学习|शिक्षा/.test(e.innerText||''); })[0];
-      if(edu && edu.parentElement) edu.parentElement.insertBefore(b, edu.nextSibling);
-      else host.appendChild(b);
     }
-    if(document.readyState==='complete') setTimeout(mount, 500);
-    else window.addEventListener('load', function(){ setTimeout(mount, 500); });
+    var t=null;
+    window.addEventListener('scroll', function(){ if(t) return; t=setTimeout(function(){ t=null; guard(); }, 70); }, {passive:true});
+    window.addEventListener('resize', guard);
+    document.addEventListener('click', function(){ setTimeout(guard, 300); }, true);
+    setTimeout(guard, 900); setTimeout(guard, 2600);
   })();
 
   window.CLW={state:S, render:renderAll, openReport:openReport, filtered:filtered, lookup:lookup, cleanHost:cleanHost, emailIntel:runEmailIntel, sha256Hex:sha256Hex};
@@ -15190,13 +15190,13 @@ function L(){ return T[S.lang] || T.en; }
 }
 
 /* phones: the floating buttons move into the header so nothing is covered (2026-12-18) */
-#clHeadAsst { display:none; align-items:center; gap:.35rem; padding:.5rem .7rem; border-radius:12px;
-  border:1px solid rgba(124,152,255,.35); background:#0a1024; color:#a9c6ff; font:600 .82rem system-ui; cursor:pointer; }
 @media (max-width:640px){
-  #ckaFab, #guideFab, #guideBubble { display: none !important; }
-  #clHeadAsst { display: inline-flex !important; }
-  body { padding-bottom: 14px; }
-  .hero { padding-bottom: 1.25rem !important; }
+  /* the two floating buttons stay where they are; the page makes room for them */
+  body { padding-bottom: 96px; }
+  .hero { padding-bottom: 96px !important; }
+  #ckaFab { bottom: calc(12px + env(safe-area-inset-bottom,0px)) !important; inset-inline-start: 12px !important; }
+  #guideFab { bottom: calc(12px + env(safe-area-inset-bottom,0px)) !important; inset-inline-end: 12px !important; }
+  #ckaFab, #guideFab { transition: transform .18s ease; }
 }
 </style>
 </body>
