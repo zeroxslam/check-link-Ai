@@ -13827,11 +13827,17 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
     return null;
   }
   function lookup(raw){
-    var L8=LOOK[lang()]||LOOK.en, box=byId("clwLookOut");
+    var box=byId("clwLookOut");
     if(!box) return;
     if(!String(raw==null?"":raw).replace(/[\s\u00a0\u200b]+/g,"")){ box.innerHTML=""; box.hidden=true; return; }
-    var host=cleanHost(raw);
     box.hidden=false;
+    lookupInto(raw, box);
+  }
+  /* the same per-domain lookup, rendered into any container; the row panels use it */
+  function lookupInto(raw, box){
+    var L8=LOOK[lang()]||LOOK.en;
+    if(!box) return;
+    var host=cleanHost(raw);
     if(!host){ box.innerHTML='<div class="clw-empty"><b>'+esc(L8.bad)+'</b></div>'; return; }
     box.innerHTML='<div class="clw-lk-head"><b>'+esc(host)+'</b><span class="clw-lk-busy">'+esc(L8.busy)+'</span></div>';
     var rows=[];
@@ -14193,6 +14199,20 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
     return '<div class="clw-pn"><div class="clw-pn-h">'+esc(P.h)+'</div><div class="clw-pn-g">'+out+'</div><div class="clw-pn-f">'+esc(P.foot)+'</div></div>';
   }
 
+  /* a row with no stored panel fetches the same intel the lookup box shows, once */
+  function fillPanel(d, box){
+    if (!box || box.getAttribute("data-stored") || box.getAttribute("data-fetched")) return;
+    var L8 = LOOK[lang()] || LOOK.en;
+    box.setAttribute("data-fetched", "1");
+    box.innerHTML = '<div class="clw-lk-head"><b>' + esc(d) + '</b><span class="clw-lk-busy">' + esc(L8.busy) + '</span></div>';
+    try {
+      lookupInto(d, box);
+    } catch (err) {
+      box.innerHTML = '<div class="clw-lk-head"><b>' + esc(d) + '</b></div><div class="clw-empty"><b>' +
+        esc((LOOK_MISS[lang()] || LOOK_MISS.en).lookup_failed) + '</b></div>';
+    }
+  }
+
   function cardHTML(e){
     var l = L(), c = e._c, open = !!S.open[e.domain], LS = liveState(e);
     var tags = '<span class="clw-tag b">'+esc(e.brand || e.brand_id || "")+'</span>';
@@ -14211,10 +14231,11 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
       '<div class="clw-why">'+esc(l.why)+': <b>'+esc(whyText(e))+'</b></div>'+
       '<div class="clw-tags">'+tags+'</div>'+
       '<div class="clw-acts">'+
-        (e.panel ? '<button type="button" class="clw-btn" data-more="'+esc(e.domain)+'" aria-expanded="'+(open?"true":"false")+'">'+esc(open?l.less:l.more)+'</button>' : '')+
+
+        '<button type="button" class="clw-btn" data-more="'+esc(e.domain)+'" aria-expanded="'+(open?"true":"false")+'">'+esc(open?l.less:l.more)+'</button>'+
         '<span class="clw-src">'+esc(l.src)+': <a href="'+esc(e.ct || ("https://crt.sh/?q="+encodeURIComponent(e.domain)))+'" target="_blank" rel="noopener noreferrer">crt.sh</a></span>'+
       '</div>'+
-      (e.panel ? '<div class="clw-more'+(open?" open":"")+'" id="clwMore-'+esc(e.domain)+'">'+panelHTML(e)+'</div>' : '')+
+      '<div class="clw-more'+(open?" open":"")+'" id="clwMore-'+esc(e.domain)+'"'+(e.panel?' data-stored="1"':'')+'>'+(e.panel?panelHTML(e):'')+'</div>'+
     '</div>';
   }
 
@@ -14261,6 +14282,10 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
     document.getElementById("clwList").innerHTML = rows.length
       ? rows.map(cardHTML).join("")
       : '<div class="clw-empty">'+esc(l.empty)+'</div>';
+    for (var dk in S.open) {
+      if (!S.open[dk]) continue;
+      fillPanel(dk, document.getElementById("clwMore-" + dk));
+    }
     var brands = {};
     KEEP.forEach(function(e){ brands[e.brand_id] = e.brand || e.brand_id; });
     var sel = document.getElementById("clwBrand"), cur = S.brand;
@@ -14290,6 +14315,7 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
       if (box) box.classList.toggle("open", !!S.open[d]);
       b.setAttribute("aria-expanded", S.open[d] ? "true" : "false");
       b.textContent = S.open[d] ? L().less : L().more;
+      if (S.open[d]) fillPanel(d, box);
     });
     new MutationObserver(function(){ paint(); }).observe(document.documentElement, {attributes:true, attributeFilter:["lang"]});
   }
