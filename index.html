@@ -15240,5 +15240,164 @@ function L(){ return T[S.lang] || T.en; }
   #ckaFab, #guideFab { transition: transform .18s ease; }
 }
 </style>
+
+<!-- CheckLink: short links - follow the destination and never say safe when an engine flags it (2026-12-19) -->
+<script>
+/* CheckLink: الروابط المختصرة — نتبع الوجهة ونفحصها، وعمرنا ما نقول "آمن" وفيه محرك شايف خطر (2026-12-19)
+   كل حاجة هنا إضافة: بنلفّ حوالين الدوال الموجودة، مش بنغيّرها. */
+(function () {
+  'use strict';
+  if (window.__clShortHook) return;
+  window.__clShortHook = true;
+
+  var T = {
+    ar: { dest: 'الوجهة النهائية', noRec: 'مفيش سجل عند VirusTotal للوجهة', flags: '{m} من {t} محرك صنّفوا الوجهة خطر ({s} مشبوه)', clean: 'مفيش محرك صنّف الوجهة خطر ({t} محرك)' },
+    en: { dest: 'Final destination', noRec: 'VirusTotal has no record of the destination', flags: '{m} of {t} engines flagged the destination ({s} suspicious)', clean: 'no engine flagged the destination ({t} engines)' },
+    de: { dest: 'Endziel', noRec: 'VirusTotal hat keinen Eintrag zum Ziel', flags: '{m} von {t} Engines stufen das Ziel als bösartig ein ({s} verdächtig)', clean: 'keine Engine hat das Ziel markiert ({t} Engines)' },
+    it: { dest: 'Destinazione finale', noRec: 'VirusTotal non ha alcun record della destinazione', flags: '{m} motori su {t} segnalano la destinazione ({s} sospetti)', clean: 'nessun motore ha segnalato la destinazione ({t} motori)' },
+    es: { dest: 'Destino final', noRec: 'VirusTotal no tiene registro del destino', flags: '{m} de {t} motores marcan el destino ({s} sospechosos)', clean: 'ningún motor marcó el destino ({t} motores)' },
+    fr: { dest: 'Destination finale', noRec: 'VirusTotal n’a aucun enregistrement de la destination', flags: '{m} moteurs sur {t} signalent la destination ({s} suspects)', clean: 'aucun moteur n’a signalé la destination ({t} moteurs)' },
+    zh: { dest: '最终目的地', noRec: 'VirusTotal 没有该目的地的记录', flags: '{t} 个引擎中有 {m} 个判定目的地为恶意（{s} 个可疑）', clean: '没有引擎判定目的地为恶意（{t} 个引擎）' },
+    hi: { dest: 'अंतिम गंतव्य', noRec: 'VirusTotal के पास गंतव्य का कोई रिकॉर्ड नहीं', flags: '{t} में से {m} इंजनों ने गंतव्य को ख़तरनाक बताया ({s} संदिग्ध)', clean: 'किसी इंजन ने गंतव्य को चिह्नित नहीं किया ({t} इंजन)' }
+  };
+  function L() { return T[document.documentElement.lang || 'ar'] || T.en; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function norm(u) { try { var x = new URL(u); return (x.host.toLowerCase() + x.pathname.replace(/\/+$/, '') + x.search).toLowerCase(); } catch (e) { return String(u || '').toLowerCase(); } }
+  function hostOf(u) { try { return new URL(u).hostname.toLowerCase(); } catch (e) { return ''; } }
+
+  var SHORT_BASE = ['bit.ly', 'bitly.com', 'tinyurl.com', 'tiny.cc', 't.co', 'ow.ly', 'buff.ly', 'is.gd', 'v.gd', 'rebrand.ly', 'cutt.ly', 'shorturl.at', 'rb.gy', 'lnkd.in', 'goo.gl', 'bit.do', 't.ly', 'shorte.st', 'adf.ly', 'bl.ink', 's.id', 'qr.ae', 'x.co', 'mcaf.ee', 'soo.gd', 'clck.ru', 'u.to', 'dlvr.it', 'ift.tt', 'trib.al', 'lnk.to', 'psee.io'];
+  function isShort(h) {
+    var list = SHORT_BASE.slice();
+    try { if (window.CL_DB && window.CL_DB.SHORTENERS) list = list.concat(window.CL_DB.SHORTENERS); } catch (e) {}
+    for (var i = 0; i < list.length; i++) {
+      var s = String(list[i] || '').toLowerCase().replace(/^www\./, '');
+      if (s && (h === s || h.slice(-(s.length + 1)) === '.' + s)) return true;
+    }
+    return false;
+  }
+
+  var BASE = (window.__clTtsBase || 'https://flat-lake-493c.elmarakbyeyad.workers.dev');
+
+  /* الـ Worker بيتبع الـ redirects ويرجّع الوجهة النهائية. بنخزّنها 24 ساعة عشان ما نكررش الطلب. */
+  function resolveShort(url) {
+    var key = 'clsd:' + norm(url);
+    try { var c = JSON.parse(localStorage.getItem(key) || 'null'); if (c && c.v && Date.now() - c.t < 86400000) return Promise.resolve(c.v); } catch (e) {}
+    var call = fetch(BASE, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'resolve', url: url }) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var v = (d && d.ok && d.finalUrl) ? { ok: true, finalUrl: String(d.finalUrl), chain: d.chain || [] } : { ok: false };
+        /* بنخزّن النتيجة الناجحة 24 ساعة. الفشل 3 دقايق بس، عشان محاولة واحدة فاشلة ما تقفلش الرابط يوم كامل. */
+        try { localStorage.setItem(key, JSON.stringify({ t: Date.now() - (v.ok ? 0 : 86220000), v: v })); } catch (e) {}
+        return v;
+      })
+      .catch(function () { return { ok: false }; });
+    var cap = new Promise(function (res) { setTimeout(function () { res({ ok: false, timeout: true }); }, 9000); });
+    return Promise.race([call, cap]);
+  }
+
+  var origQuery = window.__vtQuery;
+  var origAssess = window.__clAssessNow;
+  var origBuild = window.__vtBuild;
+  var origNote = window.__vtNote;
+
+  /* بعد رد الفحص للرابط الأصلي: لو الرابط بيودّي لمكان تاني، نفحص الوجهة كمان */
+  function withDestination(r, target) {
+    if (!r || r.ok === false) return Promise.resolve(r);
+    var dest = (r.final && norm(r.final) !== norm(target)) ? String(r.final) : '';
+    var step = dest ? Promise.resolve({ ok: true, finalUrl: dest }) : (isShort(hostOf(target)) ? resolveShort(target) : Promise.resolve({ ok: false }));
+    return step.then(function (rr) {
+      if (!rr || !rr.ok || !rr.finalUrl || norm(rr.finalUrl) === norm(target)) return r;
+      return Promise.resolve(origQuery({ type: 'url', url: rr.finalUrl })).then(function (rd) {
+        var out = {};
+        for (var k in r) if (Object.prototype.hasOwnProperty.call(r, k)) out[k] = r[k];
+        out.dest = {
+          url: rr.finalUrl,
+          ok: !!(rd && rd.ok !== false),
+          found: !!(rd && rd.found),
+          total: (rd && rd.total) || 0,
+          malicious: (rd && rd.malicious) || 0,
+          suspicious: (rd && rd.suspicious) || 0,
+          gsb: (rd && rd.gsb) || null,
+          urlhaus: (rd && rd.urlhaus) || null
+        };
+        return out;
+      }).catch(function () {
+        var out2 = {};
+        for (var k2 in r) if (Object.prototype.hasOwnProperty.call(r, k2)) out2[k2] = r[k2];
+        out2.dest = { url: rr.finalUrl, ok: false, found: false, total: 0, malicious: 0, suspicious: 0 };
+        return out2;
+      });
+    }).catch(function () { return r; });
+  }
+
+  if (typeof origQuery === 'function') {
+    window.__vtQuery = function (body) {
+      var p = origQuery.apply(this, arguments);
+      if (!body || body.type !== 'url' || !body.url) return p;
+      var target = String(body.url);
+      return Promise.resolve(p).then(function (r) { return withDestination(r, target); });
+    };
+  }
+
+  /* الحكم: عمره ما يبقى "آمن" وفيه أي محرك شايف خطر — على الرابط أو على وجهته */
+  if (typeof origAssess === 'function') {
+    window.__clAssessNow = function (h) {
+      var A = origAssess.apply(this, arguments);
+      try {
+        var S = window.__clVTS, vt = S && S.vt;
+        if (!vt || !A) return A;
+        var d = vt.dest || null;
+        var dM = d ? (d.malicious || 0) : 0, dS = d ? (d.suspicious || 0) : 0;
+        var sM = vt.malicious || 0, sS = vt.suspicious || 0;
+        var gsbBad = !!((vt.gsb && vt.gsb.status === 'found') || (d && d.gsb && d.gsb.status === 'found'));
+        if (gsbBad && A.level !== 'danger') {
+          return Object.assign({}, A, { level: 'danger', score: Math.max(A.score || 0, 60), vtBad: true, destBad: !!(dM + dS > 0) });
+        }
+        if ((dM + dS) > 0 && dM >= 3 && A.level !== 'danger') {
+          return Object.assign({}, A, { level: 'danger', score: Math.max(A.score || 0, 60), vtBad: true, destBad: true });
+        }
+        if ((dM + dS) > 0 || (sM + sS) > 0) {
+          if (A.level === 'safe') {
+            var m = Math.max(sM, dM), s = Math.max(sS, dS);
+            return Object.assign({}, A, { level: 'warn', score: Math.min(49, Math.max(25, 25 + m * 8 + s * 4)), vtBad: true, destBad: (dM + dS) > 0 });
+          }
+        }
+      } catch (e) {}
+      return A;
+    };
+  }
+
+  /* سطر الوجهة النهائية تحت سطر VirusTotal */
+  if (typeof origBuild === 'function') {
+    window.__vtBuild = function (h, vt, href) {
+      var out = origBuild.apply(this, arguments);
+      try {
+        var d = vt && vt.dest;
+        if (!d || !d.url) return out;
+        var Lx = L();
+        var flags = (d.malicious || 0) + (d.suspicious || 0);
+        var txt = d.found
+          ? (flags > 0 ? '⚠ ' + Lx.flags.replace('{m}', d.malicious || 0).replace('{s}', d.suspicious || 0).replace('{t}', d.total || 0)
+                        : Lx.clean.replace('{t}', d.total || 0))
+          : Lx.noRec;
+        out += '<br><small' + (flags ? ' style="color:#fbbf24"' : ' style="color:#9ca3af"') + '>↳ ' + Lx.dest +
+          ': <span dir="ltr" style="word-break:break-all">' + esc(d.url) + '</span> · ' + esc(txt) + '</small>';
+      } catch (e) {}
+      return out;
+    };
+  }
+
+  /* الملاحظة القديمة ("موقعنا بيقول آمن بس VirusTotal...") بقت غلط لما الحكم بقى مشبوه */
+  if (typeof origNote === 'function') {
+    window.__vtNote = function (h, vt) {
+      try {
+        var A = window.__clAssessNow ? window.__clAssessNow(h) : null;
+        if (A && A.level !== 'safe' && h && h.isShortener) return '';
+      } catch (e) {}
+      return origNote.apply(this, arguments);
+    };
+  }
+})();
+</script>
 </body>
 </html>
