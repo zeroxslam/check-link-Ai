@@ -16110,7 +16110,7 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
       host = document.createElement('div');
       host.id = 'clwStamp';
       host.setAttribute('dir', 'auto');
-      host.style.cssText = 'margin:.15rem 0 1rem;font-size:.8rem;line-height:1.7;color:#9fb0d6';
+      host.style.cssText = 'margin:.15rem 0 1rem;font-size:.8rem;line-height:1.9;color:#9fb0d6';
       var sub = document.getElementById('clwSub');
       if (sub && sub.parentNode) sub.parentNode.insertBefore(host, sub.nextSibling);
       else { var sec = document.getElementById('clWatch'); if (sec) sec.appendChild(host); }
@@ -16119,8 +16119,9 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
     var dot = state.kind === 'live'
       ? '<span style="color:#34d399">●</span> '
       : '<span style="color:#9ca3af">○</span> ';
-    host.innerHTML = dot + (state.kind === 'live' ? l.live : l.embedded) +
-      ' · ' + l.gen + ': <span dir="ltr">' + fmt(state.gen) + '</span>' + (state.extra || '');
+    host.innerHTML = '<span class="clw-st-main">' + dot + (state.kind === 'live' ? l.live : l.embedded) +
+      ' · ' + l.gen + ': <span dir="ltr">' + fmt(state.gen) + '</span></span>' +
+      (state.extra ? '<span class="clw-st-note">' + state.extra + '</span>' : '');
   }
 
   /* ===== زرار "إيه ده؟" — details/summary: مقفول افتراضياً، وبيتفتح بالكيبورد وقارئ الشاشة ===== */
@@ -16246,7 +16247,6 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
     paintStamp();
 
     /* the page already fetched the dataset; reuse it instead of asking again */
-    var timer = null;
     var p;
     try {
       p = (window.__clwData ? window.__clwData()
@@ -16255,17 +16255,14 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
     } catch (e) {
       state.extra = L().kept; paintStamp(); return;
     }
-    p = Promise.race([p, new Promise(function (_, rej) {
-      timer = setTimeout(function () { rej(new Error('timeout')); }, TIMEOUT);
-    })]);
 
+    /* no race against a clock: the line starts on the embedded date and upgrades
+       whenever the dataset lands, however slow the connection is */
     p.then(function (d) {
-      clearTimeout(timer);
       if (!valid(d)) throw new Error('bad shape');
       if (apply(d)) { state = { kind: 'live', gen: d.generated_at, extra: '' }; paintStamp(); }
       else { state = { kind: 'embedded', gen: embedded, extra: L().kept }; paintStamp(); }
     }).catch(function () {
-      clearTimeout(timer);
       state = { kind: 'embedded', gen: embedded, extra: L().kept };
       paintStamp();
     });
@@ -16316,5 +16313,18 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
   } catch (e) {}
 })();
 </script>
+<style id="clwStampFix">
+/* the caption under the section: freshness on its own line, status on the next one.
+   Explicit block lines and a real line-height, so no mobile text sizing can stack them. */
+#clWatch #clwStamp{display:block;font-size:.8rem;line-height:1.9;color:#9fb0d6;margin:.15rem 0 1rem;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-wrap:anywhere}
+#clWatch #clwStamp .clw-st-main,
+#clWatch #clwStamp .clw-st-note{display:block;line-height:1.9;font-size:.8rem;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%}
+#clWatch #clwStamp .clw-st-note{margin-top:.25rem;color:#93a2c2}
+@media(max-width:620px){
+  #clWatch #clwStamp,#clWatch #clwStamp .clw-st-main,#clWatch #clwStamp .clw-st-note{line-height:1.95;font-size:.82rem}
+}
+</style>
 </body>
 </html>
