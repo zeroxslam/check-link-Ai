@@ -2341,7 +2341,7 @@ main [class*="opacity-"][class*="text-"] { opacity: 1 !important; }
   color:var(--muted,#b4c0de);display:inline-flex;align-items:center;gap:.35rem}
 .clw-chip .d{width:6px;height:6px;border-radius:50%;background:var(--faint,#8d9bc4)}
 .clw-chip.ok .d{background:#10b981}.clw-chip.warn .d{background:#f59e0b}.clw-chip.bad .d{background:#ef4444}
-.clw-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.55rem;margin-bottom:1rem}
+.clw-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin-bottom:1rem;max-width:34rem;margin-inline-start:auto}
 .clw-stat{display:flex;flex-direction:column;justify-content:flex-start;min-height:6rem;background:var(--inset,#060b1b);border:1px solid var(--line,#2a3a6a);border-radius:14px;padding:.8rem .9rem}
 .clw-stat b{display:block;font-size:1.5rem;line-height:1.1;font-weight:800;color:#eaf0ff;font-variant-numeric:tabular-nums}
 .clw-stat span{font-size:.72rem;color:var(--muted,#b4c0de);display:block;margin-top:.25rem;line-height:1.55}
@@ -2350,7 +2350,7 @@ main [class*="opacity-"][class*="text-"] { opacity: 1 !important; }
 .clw-stat.zero b{color:#9aa7c4}
 .clw-stat.zero.hi{background:rgba(148,163,184,.05)}
 .clw-stat.zero.hi b{color:#c2cddf}
-@media(max-width:1000px){.clw-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1000px){.clw-stats{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}}
 @media(max-width:620px){.clw-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}.clw-stat{min-height:0;padding:.65rem .7rem}.clw-stat b{font-size:1.25rem}.clw-stat i{display:none}}
 .clw-bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:.9rem}
 .clw-seg{display:inline-flex;background:var(--inset,#060b1b);border:1px solid var(--line,#2a3a6a);border-radius:999px;padding:3px}
@@ -14364,7 +14364,7 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
     var shown = document.querySelectorAll('#clwList .clw-row').length;
     return [
       { n: f.ct_names_seen != null ? num(f.ct_names_seen) : Lx.noData, l: Lx.certs, h: Lx.certsH },
-      { n: f.brand_plus_lure != null ? num(f.brand_plus_lure) : Lx.noData, l: Lx.lure, h: Lx.lureH, hi: true },
+
       { n: num(shown), l: Lx.shown, h: Lx.shownH, hi: true }
     ];
   }
