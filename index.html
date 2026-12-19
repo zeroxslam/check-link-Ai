@@ -16411,5 +16411,16 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
   #statusCard > div:first-child{ flex: 0 0 auto !important; width: auto !important; }
 }
 </style>
+<style id="widenAllCards">
+/* his scope: every feature card below the search bar runs the same width as the two already done,
+   single column, nothing inside changes size or spacing. */
+@media (min-width: 768px){
+  #resultsSection{
+    width: calc(100vw - 140px) !important;
+    max-width: none !important;
+    margin-inline: calc((100% - (100vw - 140px)) / 2) !important;
+  }
+}
+</style>
 </body>
 </html>
