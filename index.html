@@ -7928,7 +7928,13 @@ Date: Sat, 7 Nov 2026 18:02:09 +0000`;
       const j = await r.json();
       if (j.Status === 3) return { ok: true, has: false, nx: true };
       if (j.Status !== 0) return { ok: false };
-      const mxs = (j.Answer || []).filter(a => a.type === 15).map(a => String(a.data).split(' ').pop().replace(/\.$/, ''));
+      const records = (j.Answer || []).filter(a => a.type === 15).map(a => String(a.data).trim().split(/\s+/));
+      // A sole preference-0 root MX explicitly opts out of receiving mail (RFC 7505).
+      if (records.some(parts => parts[parts.length - 1] === '.')) {
+        const nullOnly = records.length === 1 && records[0].length === 2 && records[0][0] === '0';
+        return nullOnly ? { ok: true, has: false, nullMX: true } : { ok: false };
+      }
+      const mxs = records.map(parts => parts[parts.length - 1].replace(/\.$/, ''));
       if (mxs.length) return { ok: true, has: true, mxs };
       // fallback A record (RFC 5321 implicit MX)
       const r2 = await jget('https://cloudflare-dns.com/dns-query?name=' + encodeURIComponent(domain) + '&type=A', 8000, { accept: 'application/dns-json' });
@@ -8018,6 +8024,7 @@ Date: Sat, 7 Nov 2026 18:02:09 +0000`;
     }
     if (!mxr.ok) rows.push(NA('mx', 'سجل البريد MX', 'MX mail records'));
     else if (mxr.nx) rows.push(R('mx', 'bad', 'النطاق مش موجود في DNS أصلاً', 'Domain does not exist in DNS'));
+    else if (mxr.nullMX) rows.push(R('mx', 'bad', 'النطاق لا يستقبل البريد (Null MX)', 'Domain does not accept mail (Null MX)'));
     else if (mxr.has) rows.push(R('mx', 'ok', 'النطاق بيستقبل بريد (MX: ' + mxr.mxs.slice(0, 2).join(', ') + ')', 'Domain accepts mail (MX: ' + mxr.mxs.slice(0, 2).join(', ') + ')'));
     else rows.push(R('mx', mxr.hasA ? 'warn' : 'bad', 'مفيش سجل MX للنطاق: غالباً مش بيستقبل بريد', 'No MX record: the domain probably cannot receive mail'));
     if (L.free) {
