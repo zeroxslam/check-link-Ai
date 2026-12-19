@@ -16395,31 +16395,20 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
 
 
 <style id="widenCards">
-/* his ask: the verdict card and the screenshot card take the page width, same as the
-   search bar above them, and their contents grow with them. nothing else moves. */
+/* his correction: the cards take the search bar's width, nothing inside them changes size. */
 @media (min-width: 768px){
   #statusCard, #shotCard{
     width: calc(100vw - 140px) !important;
     max-width: none !important;
     margin-inline: calc((100% - (100vw - 140px)) / 2) !important;
   }
-  #statusCard{padding: 2.25rem 2.5rem !important; gap: 2rem !important;}
-  #statusCard #statusIconBg{width: 5rem !important; height: 5rem !important; border-radius: 1.25rem !important;}
-  #statusCard #statusIcon{width: 2.5rem !important; height: 2.5rem !important;}
-  #statusTitle{font-size: 2.25rem !important; line-height: 1.2 !important;}
-  #statusDesc{font-size: 1.0625rem !important; margin-top: .45rem !important;}
-  #threatLevelBadge{font-size: .9rem !important; padding: .4rem .9rem !important;}
-  #statusCard button[type="button"]{font-size: 1rem !important; padding: .7rem 1.5rem !important; border-radius: .9rem !important;}
-  #statusCard > div:last-child{padding: 1.5rem 2.25rem !important; border-radius: 1.25rem !important;}
-  #threatScoreLabel{font-size: .95rem !important; margin-bottom: .35rem !important;}
-  #threatScoreNum{font-size: 3.75rem !important; line-height: 1 !important;}
-  #threatScoreMax{font-size: 1.15rem !important;}
-  #shotCard{padding: 2.25rem 2.5rem !important;}
-  #shotCard h3{font-size: 1.6rem !important;}
-  #shotCard .flex.items-center.gap-3 > div > p{font-size: .95rem !important;}
-  #shotBtn{font-size: 1.05rem !important; padding: .95rem 2rem !important; border-radius: .9rem !important;}
-  #shotCard .mt-3{font-size: .8rem !important;}
-  #shotWrap img{width: 100% !important; max-height: none !important; height: auto !important;}
+}
+</style>
+<style id="centerPair">
+/* score box next to the text, the pair centred in the wide card, every size unchanged. */
+@media (min-width: 768px){
+  #statusCard{ justify-content: center !important; gap: 2.5rem !important; }
+  #statusCard > div:first-child{ flex: 0 0 auto !important; width: auto !important; }
 }
 </style>
 </body>
