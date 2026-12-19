@@ -2794,15 +2794,23 @@ document.addEventListener('ended',function(e){if(e.target&&e.target.tagName==='V
             </svg>
           </div>
           <div>
-            <h3 id="avEngineTitle" class="text-lg font-bold text-white">تحليل مكافحة الفيروسات والبرمجيات الخبيثة (Antivirus & Malware Engine)</h3>
-            <p id="avEngineDesc" class="text-xs text-slate-400">فحص توقيع الملفات التنفيذية، السكريبتات المحقونة، وبرمجيات التروجان والأنفاق</p>
+            <h3 id="avEngineTitle" class="text-lg font-bold text-white">تشريح الصفحة</h3>
+            <p id="avEngineDesc" class="text-xs text-slate-400">قراءة الـ HTML فقط، من غير تشغيل سكريبتات أو تحميل ملفات. دي أدلة، مش حكم أمان.</p>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-1 gap-4 mb-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4" aria-live="polite" aria-atomic="true">
           <div class="bg-gray-950/80 p-3.5 rounded-2xl border border-gray-800">
-            <span id="labelHeuristics" class="text-xs text-gray-400 block mb-1">توقيع النطاق والسلوك (Heuristics)</span>
-            <span id="heuristic-status" class="text-sm font-semibold text-blue-400">متوافق مع قواعد الأمان</span>
+            <span id="labelInlineScripts" class="text-xs text-gray-400 block mb-1">السكريبتات المضمّنة</span>
+            <span id="script-status" class="text-sm font-semibold text-emerald-400">لم تُقرأ الصفحة بعد</span>
+          </div>
+          <div class="bg-gray-950/80 p-3.5 rounded-2xl border border-gray-800">
+            <span id="labelPayloads" class="text-xs text-gray-400 block mb-1">روابط التحميل</span>
+            <span id="payload-status" class="text-sm font-semibold text-gray-300">لم تُقرأ الصفحة بعد</span>
+          </div>
+          <div class="bg-gray-950/80 p-3.5 rounded-2xl border border-gray-800">
+            <span id="labelHeuristics" class="text-xs text-gray-400 block mb-1">النماذج والتحويلات</span>
+            <span id="heuristic-status" class="text-sm font-semibold text-blue-400">لم تُقرأ الصفحة بعد</span>
           </div>
         </div>
 
@@ -5062,7 +5070,7 @@ CL_I18N.tunnel = {
       document.getElementById('avEngineDesc').innerText = t.avDesc;
       var _lis = document.getElementById('labelInlineScripts'); if (_lis) _lis.innerText = t.inlineScripts;
       var _lpl = document.getElementById('labelPayloads'); if (_lpl) _lpl.innerText = t.payloads;
-      document.getElementById('labelHeuristics').innerText = t.heuristics;
+      paintPageAutopsy();
       document.getElementById('safetyIndicatorsTitle').innerText = t.safetyTitle;
       document.getElementById('aiReportTitle').innerText = t.aiReportTitle;
       document.getElementById('aiExpertBadge').innerText = CL_T('aiBadge');
@@ -5098,6 +5106,9 @@ CL_I18N.tunnel = {
 
     async function runComprehensiveScan() {
       const mySeq = window.__scanSeq = (window.__scanSeq || 0) + 1;
+      if (clAutopsyAbort) clAutopsyAbort.abort();
+      clAutopsyState = {kind:'idle'};
+      paintPageAutopsy();
       window.__lastVT = null;
       const rawInput = document.getElementById('urlInput').value.trim();
       const banner = document.getElementById('fakeLinkBanner');
@@ -5165,6 +5176,7 @@ CL_I18N.tunnel = {
       resultsSec.classList.add('hidden');
       extraToolsSec.classList.add('hidden');
 
+      void startPageAutopsy(parsedUrl, mySeq);
       const heuristics = runAdvancedHeuristics(parsedUrl);
       const localSnap = Object.assign({}, heuristics);
       // حالة المصادر الخارجية: لحد ما VirusTotal وOTX وurlscan وجوجل سيف براوزنج يردّوا (أو يفشلوا) الحكم "قيد الفحص" مش "آمن"
@@ -5264,66 +5276,65 @@ CL_I18N.tunnel = {
       }
     }
 
-    window.CL_AVW = {
-      ar: { dg: 'خطر: تم رصد تهديد مؤكد أو مؤشرات حرجة', wg: 'تنبيه: مؤشرات تستدعي الحذر', ug: 'لسه مفيش بيانات كافية للحكم' },
-      en: { dg: 'Danger: confirmed threat or critical signs detected', wg: 'Warning: signs that call for caution', ug: 'Not enough data for a verdict yet' },
-      de: { dg: 'Gefahr: bestätigte Bedrohung oder kritische Anzeichen', wg: 'Warnung: Anzeichen, die Vorsicht erfordern', ug: 'Noch nicht genug Daten für ein Urteil' },
-      it: { dg: 'Pericolo: minaccia confermata o segnali critici', wg: 'Attenzione: segnali che richiedono cautela', ug: 'Dati ancora insufficienti per un verdetto' },
-      es: { dg: 'Peligro: amenaza confirmada o señales críticas', wg: 'Aviso: señales que requieren precaución', ug: 'Aún no hay datos suficientes para un veredicto' },
-      fr: { dg: 'Danger : menace confirmée ou signes critiques', wg: 'Avis : signes appelant à la prudence', ug: 'Pas encore assez de données pour un verdict' },
-      zh: { dg: '危险：发现已确认的威胁或严重迹象', wg: '警告：存在需要谨慎的迹象', ug: '数据尚不足以下结论' },
-      hi: { dg: 'ख़तरा: पुष्ट खतरा या गंभीर संकेत मिले', wg: 'चेतावनी: सावधानी वाले संकेत', ug: 'फ़ैसले के लिए अभी पर्याप्त डेटा नहीं' }
+    // Static HTML evidence, independent from antivirus score and threat-intel lookups.
+    let clAutopsyState = {kind:'idle'};
+    let clAutopsyAbort;
+    const clAutopsyText = {
+      ar:['تشريح الصفحة','قراءة الـ HTML بس، من غير تشغيل سكريبتات أو تحميل ملفات. دي أدلة من الصفحة، مش حكم أمان.','السكريبتات المضمّنة','روابط التحميل','النماذج والتحويلات','جارٍ قراءة الصفحة…','تعذّر قراءة الصفحة','لم تُقرأ الصفحة بعد','السكريبتات المضمّنة','مؤشرات الإخفاء','لم تظهر في السكريبتات المقروءة','روابط تحميل في HTML','خانات كلمة المرور','إشارة لبيانات البطاقة','ظهرت','لم تظهر','تحويلات HTTP','وجهة الإرسال','وجهة خارج نطاق الصفحة','مفيش نموذج إرسال ظاهر','وجهات غير مقروءة','النماذج في HTML','نماذج POST','الرابط فيه بيانات بعد علامة الاستفهام؛ لم تُرسل للقراءة.'],
+      en:['Page Autopsy','Reads static HTML only, without running scripts or downloading files. This is evidence, not a safety verdict.','Inline scripts','Download links','Forms and redirects','Reading the page…','Could not read the page','Page not read yet','Inline scripts','Obfuscation indicators','None seen in inspected scripts','Visible download links','Password fields','Card-data indicator','Seen','Not seen','HTTP redirects','Submit destination','Destinations outside the page host','No visible submission form','Unreadable destinations','Visible forms','POST forms','This URL has a query string. It was not sent for inspection.'],
+      de:['Seitenanalyse','Nur statisches HTML, ohne Skriptausführung oder Downloads. Kein Sicherheitsurteil.','Inline-Skripte','Download-Links','Formulare und Weiterleitungen','Seite wird gelesen…','Seite konnte nicht gelesen werden','Noch nicht gelesen','Inline-Skripte','Verschleierungshinweise','In geprüften Skripten nicht gesehen','Sichtbare Download-Links','Passwortfelder','Hinweis auf Kartendaten','Erkannt','Nicht erkannt','HTTP-Weiterleitungen','Sendeziel','Ziele außerhalb des Seitenhosts','Kein sichtbares Formular','Unlesbare Ziele','Sichtbare Formulare','POST-Formulare','Die URL hat Abfrageparameter. Sie wurde nicht übermittelt.'],
+      it:['Analisi della pagina','Solo HTML statico, senza eseguire script o scaricare file. Non è un giudizio di sicurezza.','Script inline','Link di download','Moduli e reindirizzamenti','Lettura della pagina…','Impossibile leggere la pagina','Pagina non ancora letta','Script inline','Indizi di offuscamento','Nessuno negli script esaminati','Link di download visibili','Campi password','Indizio di dati della carta','Rilevato','Non rilevato','Reindirizzamenti HTTP','Destinazione','Destinazioni esterne al sito','Nessun modulo visibile','Destinazioni illeggibili','Moduli visibili','Moduli POST','L’URL contiene parametri. Non è stato inviato.'],
+      es:['Análisis de la página','Solo HTML estático, sin ejecutar scripts ni descargar archivos. No es un veredicto de seguridad.','Scripts en línea','Enlaces de descarga','Formularios y redirecciones','Leyendo la página…','No se pudo leer la página','Página aún no leída','Scripts en línea','Indicios de ofuscación','Ninguno en los scripts examinados','Enlaces de descarga visibles','Campos de contraseña','Indicio de datos de tarjeta','Detectado','No detectado','Redirecciones HTTP','Destino de envío','Destinos fuera del host','No hay formulario visible','Destinos no legibles','Formularios visibles','Formularios POST','La URL tiene parámetros de consulta. No se envió.'],
+      fr:['Analyse de la page','HTML statique uniquement, sans exécuter les scripts ni télécharger de fichiers. Ce n’est pas un verdict.','Scripts intégrés','Liens de téléchargement','Formulaires et redirections','Lecture en cours…','Impossible de lire la page','Page pas encore lue','Scripts intégrés','Indices d’obfuscation','Aucun dans les scripts examinés','Liens de téléchargement visibles','Champs de mot de passe','Indice de données de carte','Observé','Non observé','Redirections HTTP','Destination du formulaire','Destinations hors du domaine de la page','Aucun formulaire visible','Destinations illisibles','Formulaires visibles','Formulaires POST','L’URL contient des paramètres. Elle n’a pas été envoyée.'],
+      zh:['网页静态分析','仅读取静态 HTML，不执行脚本或下载文件。这不是安全结论。','内联脚本','下载链接','表单与重定向','正在读取网页…','无法读取网页','尚未读取网页','内联脚本','混淆迹象','在已检查的脚本中未见','可见的下载链接','密码字段','银行卡数据迹象','发现','未见','HTTP 重定向','提交目标','网页主机之外的目标','未见可提交的表单','无法读取的目标','可见表单','POST 表单','网址包含查询参数，未发送检查。'],
+      hi:['पेज की जाँच','केवल स्थिर HTML पढ़ा जाता है। स्क्रिप्ट नहीं चलतीं और फ़ाइलें डाउनलोड नहीं होतीं। यह सुरक्षा का फ़ैसला नहीं है।','इनलाइन स्क्रिप्ट','डाउनलोड लिंक','फ़ॉर्म और रीडायरेक्ट','पेज पढ़ा जा रहा है…','पेज नहीं पढ़ा जा सका','पेज अभी नहीं पढ़ा गया','इनलाइन स्क्रिप्ट','कोड छिपाने के संकेत','जाँची गई स्क्रिप्ट में नहीं दिखे','दिखने वाले डाउनलोड लिंक','पासवर्ड फ़ील्ड','कार्ड की जानकारी का संकेत','दिखा','नहीं दिखा','HTTP रीडायरेक्ट','सबमिशन का गंतव्य','पेज के होस्ट से बाहर के गंतव्य','कोई फ़ॉर्म नहीं दिखा','अपठनीय गंतव्य','दिखने वाले फ़ॉर्म','POST फ़ॉर्म','URL में क्वेरी पैरामीटर हैं। इसे जाँच के लिए नहीं भेजा गया।']
     };
-    function runAntivirusEngine(targetUrl, riskScore, h) {
-      const currentLang = document.documentElement.lang || 'ar';
-      const t = translations[currentLang] || translations['ar'];
-      const G = window.CL_AVW[currentLang] || window.CL_AVW.en;
-
-      const payloadStatus = document.getElementById('payload-status') || { textContent: '', className: '' };
-      const scriptStatus = document.getElementById('script-status') || { textContent: '', className: '' };
-      const heuristicStatus = document.getElementById('heuristic-status') || { textContent: '', className: '' };
-      const paintAll = (txt, cls) => {
-        payloadStatus.textContent = txt; scriptStatus.textContent = txt; heuristicStatus.textContent = txt;
-        payloadStatus.className = cls; scriptStatus.className = cls; heuristicStatus.className = cls;
-      };
-
-      // مع h: الحكم بيتحسب من حالة المصادر (مش بس الدرجة المحلية). من غير h: السلوك القديم.
-      let level = riskScore >= 50 ? 'danger' : riskScore >= 25 ? 'warn' : 'safe';
-      if (h) { try { level = window.__clAssessNow(h).level; } catch (e) {} }
-
-      if (level === 'danger' && h && !h.isTunneling) {
-        paintAll(G.dg, "text-sm font-semibold text-red-400");
-      } else if (level === 'danger') {
-        payloadStatus.textContent = t.tunnelPayloadWarn;
-        scriptStatus.textContent = t.tunnelScriptWarn;
-        heuristicStatus.textContent = t.tunnelHeuristicWarn;
-
-        payloadStatus.className = "text-sm font-semibold text-red-400";
-        scriptStatus.className = "text-sm font-semibold text-red-400";
-        heuristicStatus.className = "text-sm font-semibold text-red-400";
-      } else if (level === 'warn' && h && !(h.isShortener && !h.shortBare)) {
-        paintAll(G.wg, "text-sm font-semibold text-amber-400");
-      } else if (level === 'warn') {
-        payloadStatus.textContent = t.payloadWarning;
-        scriptStatus.textContent = t.scriptWarning;
-        heuristicStatus.textContent = t.heuristicWarning;
-
-        payloadStatus.className = "text-sm font-semibold text-amber-400";
-        scriptStatus.className = "text-sm font-semibold text-amber-400";
-        heuristicStatus.className = "text-sm font-semibold text-amber-400";
-      } else if (level === 'pending' || level === 'unknown') {
-        paintAll(G.ug, "text-sm font-semibold text-slate-400");
-      } else {
-        payloadStatus.textContent = t.payloadSafe;
-        scriptStatus.textContent = t.scriptSafe;
-        heuristicStatus.textContent = t.heuristicSafe;
-
-        payloadStatus.className = "text-sm font-semibold text-slate-300";
-        scriptStatus.className = "text-sm font-semibold text-emerald-400";
-        heuristicStatus.className = "text-sm font-semibold text-blue-400";
+    function paintPageAutopsy() {
+      const L=clAutopsyText[document.documentElement.lang] || clAutopsyText.en;
+      ['avEngineTitle','avEngineDesc','labelInlineScripts','labelPayloads','labelHeuristics'].forEach((id,i)=>{document.getElementById(id).textContent=L[i];});
+      const {kind, data}=clAutopsyState;
+      const cards=['script-status','payload-status','heuristic-status'].map(id=>document.getElementById(id));
+      const colors=['text-slate-300','text-slate-300','text-slate-300'];
+      let rows=[[L[7]],[L[7]],[L[7]]];
+      if (kind==='pending') rows=cards.map(()=>[L[5]]);
+      if (kind==='unreadable' || kind==='query') rows=cards.map((_,i)=>kind==='query'&&i===2 ? [L[6],L[23]] : [L[6]]);
+      if (kind==='success') {
+        const clues=['eval','atob','base64'].filter(k=>data.scriptHints[k]);
+        const hostCount=data.formHostCount;
+        const names=data.formHosts.map(x=>'\u2066'+x+(data.postHosts.includes(x) ? ' (POST)' : '')+'\u2069').join(', ') + (hostCount>data.formHosts.length ? ` (+${hostCount-data.formHosts.length})` : '');
+        rows=[
+          [`${L[8]}: ${data.inlineScripts}`, `${L[9]}: ${clues.length ? clues.join(' · ') : L[10]}`],
+          [`${L[11]}: ${data.downloadLinks}`, `${L[16]}: ${data.redirectHops}`],
+          [`${L[12]}: ${data.passwordFields}`, `${L[13]}: ${data.cardDataHint ? L[14] : L[15]}`, `${L[21]}: ${data.forms}  ·  ${L[22]}: ${data.postForms}`, hostCount ? `${L[17]}: ${names}` : (data.forms ? `${L[20]}: ${data.unknownForms}` : L[19]), `${L[18]}: ${data.externalForms}`]
+        ];
+        if (!hostCount && !data.forms) rows[2].splice(3,1);
+        if (hostCount && data.unknownForms) rows[2].push(`${L[20]}: ${data.unknownForms}`);
+        if (clues.length) colors[0]='text-amber-400';
+        if (data.externalForms || data.cardDataHint) colors[2]='text-amber-400';
       }
+      cards.forEach((card,i)=>{
+        card.className='block break-words text-sm font-semibold '+colors[i];
+        card.replaceChildren(...rows[i].map(line=>{const e=document.createElement('span');e.className='block';e.textContent=line;return e;}));
+      });
     }
-
+    async function startPageAutopsy(url, seq) {
+      if (url.search || url.username || url.password) {clAutopsyState={kind:'query'};paintPageAutopsy();return;}
+      clAutopsyState={kind:'pending'}; paintPageAutopsy();
+      const abort=clAutopsyAbort=new AbortController();
+      const timeout=setTimeout(()=>abort.abort(),7500);
+      try {
+        const endpoint=location.origin==='http://127.0.0.1:8795' ? 'http://127.0.0.1:8794/v1/autopsy' : CL_VT_ENDPOINT+'/v1/autopsy';
+        const r=await fetch(endpoint,{method:'POST', headers:{'Content-Type':'application/json'}, credentials:'omit', signal:abort.signal, body:JSON.stringify({url:url.origin+url.pathname})});
+        const d=await r.json();
+        const counts=['passwordFields','inlineScripts','downloadLinks','forms','postForms','externalForms','unknownForms','formHostCount','redirectHops'];
+        if (!r.ok || d.ok!==true || !counts.every(k=>Number.isSafeInteger(d[k])&&d[k]>=0) || !d.scriptHints || !Array.isArray(d.formHosts) || !Array.isArray(d.postHosts) || !d.postHosts.every(h=>d.formHosts.includes(h)) || d.formHosts.length>4 || !d.formHosts.every(x=>typeof x==='string' && /^[a-z0-9.:-]{1,253}$/i.test(x))) throw Error('unreadable');
+        if (window.__scanSeq===seq) {clAutopsyState={kind:'success',data:d};paintPageAutopsy();}
+      } catch {
+        if (window.__scanSeq===seq) {clAutopsyState={kind:'unreadable'};paintPageAutopsy();}
+      } finally {clearTimeout(timeout);}
+    }
+    // Legacy repaint calls (external providers, language changes): never copy the risk score into these cards.
+    function runAntivirusEngine() {paintPageAutopsy();}
     function runAdvancedHeuristics(urlObj) {
       let score = 0;
       let findings = [];
@@ -15623,17 +15634,9 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
     return Lx.flags.replace('{n}', f.length) + ': ' + f.slice(0, 2).join(' · ');
   }
 
-  function paintCards() {
-    var Lx = L();
-    var set = function (id, txt) {
-      var el = document.getElementById(id);
-      if (el && txt && el.textContent !== txt) el.textContent = txt;
-    };
-    set('avEngineTitle', Lx.secTitle);
-    set('avEngineDesc', Lx.secDesc);
-    set('labelHeuristics', Lx.card);
-    set('heuristic-status', localText());
-  }
+  /* the older local-card painter used to write the section title, its description
+     and the third card on a timer; the autopsy now owns that block entirely. */
+  function paintCards() {}
 
   var t = null;
   function schedule() {
