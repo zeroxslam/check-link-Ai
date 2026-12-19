@@ -5289,15 +5289,31 @@ CL_I18N.tunnel = {
       zh:['网页静态分析','仅读取静态 HTML，不执行脚本或下载文件。这不是安全结论。','内联脚本','下载链接','表单与重定向','正在读取网页…','无法读取网页','尚未读取网页','内联脚本','混淆迹象','在已检查的脚本中未见','可见的下载链接','密码字段','银行卡数据迹象','发现','未见','HTTP 重定向','提交目标','网页主机之外的目标','未见可提交的表单','无法读取的目标','可见表单','POST 表单','网址包含查询参数，未发送检查。'],
       hi:['पेज की जाँच','केवल स्थिर HTML पढ़ा जाता है। स्क्रिप्ट नहीं चलतीं और फ़ाइलें डाउनलोड नहीं होतीं। यह सुरक्षा का फ़ैसला नहीं है।','इनलाइन स्क्रिप्ट','डाउनलोड लिंक','फ़ॉर्म और रीडायरेक्ट','पेज पढ़ा जा रहा है…','पेज नहीं पढ़ा जा सका','पेज अभी नहीं पढ़ा गया','इनलाइन स्क्रिप्ट','कोड छिपाने के संकेत','जाँची गई स्क्रिप्ट में नहीं दिखे','दिखने वाले डाउनलोड लिंक','पासवर्ड फ़ील्ड','कार्ड की जानकारी का संकेत','दिखा','नहीं दिखा','HTTP रीडायरेक्ट','सबमिशन का गंतव्य','पेज के होस्ट से बाहर के गंतव्य','कोई फ़ॉर्म नहीं दिखा','अपठनीय गंतव्य','दिखने वाले फ़ॉर्म','POST फ़ॉर्म','URL में क्वेरी पैरामीटर हैं। इसे जाँच के लिए नहीं भेजा गया।']
     };
+    const clAutopsyReason = {
+      ar:['الصفحة نفسها بترفض القراءة','الخدمة مشغولة، جرّب تاني بعد شوية','الدومين مش موجود أو مش بيرد','الرابط ده بيوصّل لـ'],
+      en:['The page itself refuses to be read','The service is busy, try again shortly','The domain does not resolve or does not answer','This link points to'],
+      de:['Die Seite selbst verweigert das Lesen','Der Dienst ist ausgelastet, bitte gleich erneut versuchen','Die Domain löst nicht auf oder antwortet nicht','Dieser Link führt zu'],
+      it:['La pagina stessa rifiuta la lettura','Servizio occupato, riprova tra poco','Il dominio non risolve o non risponde','Questo link porta a'],
+      es:['La página misma rechaza la lectura','Servicio ocupado, inténtalo otra vez en un momento','El dominio no resuelve o no responde','Este enlace lleva a'],
+      fr:['La page elle-même refuse la lecture','Service occupé, réessayez dans un instant','Le domaine ne se résout pas ou ne répond pas','Ce lien mène à'],
+      zh:['页面本身拒绝被读取','服务繁忙，请稍后再试','域名无法解析或无响应','此链接指向'],
+      hi:['पेज खुद पढ़े जाने से मना कर रहा है','सेवा व्यस्त है, थोड़ी देर बाद फिर कोशिश करें','डोमेन हल नहीं होता या जवाब नहीं देता','यह लिंक यहाँ जाता है']
+    };
     function paintPageAutopsy() {
       const L=clAutopsyText[document.documentElement.lang] || clAutopsyText.en;
       ['avEngineTitle','avEngineDesc','labelInlineScripts','labelPayloads','labelHeuristics'].forEach((id,i)=>{document.getElementById(id).textContent=L[i];});
+      const R=clAutopsyReason[document.documentElement.lang]||clAutopsyReason.en;
       const {kind, data}=clAutopsyState;
       const cards=['script-status','payload-status','heuristic-status'].map(id=>document.getElementById(id));
       const colors=['text-slate-300','text-slate-300','text-slate-300'];
       let rows=[[L[7]],[L[7]],[L[7]]];
       if (kind==='pending') rows=cards.map(()=>[L[5]]);
       if (kind==='unreadable' || kind==='query') rows=cards.map((_,i)=>kind==='query'&&i===2 ? [L[6],L[23]] : [L[6]]);
+      if (kind==='refused' || kind==='busy' || kind==='dns') {
+        const line = kind==='busy' ? R[1] : (kind==='dns' || (data && data.reason==='dns') ? R[2] : R[0]);
+        rows=cards.map(()=>[L[6],line]);
+        if (data && data.final) { const d=document.getElementById('avEngineDesc'); if(d) d.textContent = L[1] + ' \u00b7 ' + R[3] + ' \u2066' + data.final + '\u2069'; }
+      }
       if (kind==='success') {
         const clues=['eval','atob','base64'].filter(k=>data.scriptHints[k]);
         const hostCount=data.formHostCount;
@@ -5308,6 +5324,7 @@ CL_I18N.tunnel = {
           [`${L[12]}: ${data.passwordFields}`, `${L[13]}: ${data.cardDataHint ? L[14] : L[15]}`, `${L[21]}: ${data.forms}  ·  ${L[22]}: ${data.postForms}`, hostCount ? `${L[17]}: ${names}` : (data.forms ? `${L[20]}: ${data.unknownForms}` : L[19]), `${L[18]}: ${data.externalForms}`]
         ];
         if (!hostCount && !data.forms) rows[2].splice(3,1);
+        if (data.final) rows[2].push(`${R[3]} \u2066${data.final}\u2069`);
         if (hostCount && data.unknownForms) rows[2].push(`${L[20]}: ${data.unknownForms}`);
         if (clues.length) colors[0]='text-amber-400';
         if (data.externalForms || data.cardDataHint) colors[2]='text-amber-400';
@@ -5327,10 +5344,12 @@ CL_I18N.tunnel = {
         const r=await fetch(endpoint,{method:'POST', headers:{'Content-Type':'application/json'}, credentials:'omit', signal:abort.signal, body:JSON.stringify({url:url.origin+url.pathname})});
         const d=await r.json();
         const counts=['passwordFields','inlineScripts','downloadLinks','forms','postForms','externalForms','unknownForms','formHostCount','redirectHops'];
+        if (r.status===429) { if (window.__scanSeq===seq) {clAutopsyState={kind:'busy'};paintPageAutopsy();} return; }
+        if (r.status===422) { if (window.__scanSeq===seq) {clAutopsyState={kind:'refused', data:{reason:d&&d.reason, final:d&&d.final}};paintPageAutopsy();} return; }
         if (!r.ok || d.ok!==true || !counts.every(k=>Number.isSafeInteger(d[k])&&d[k]>=0) || !d.scriptHints || !Array.isArray(d.formHosts) || !Array.isArray(d.postHosts) || !d.postHosts.every(h=>d.formHosts.includes(h)) || d.formHosts.length>4 || !d.formHosts.every(x=>typeof x==='string' && /^[a-z0-9.:-]{1,253}$/i.test(x))) throw Error('unreadable');
         if (window.__scanSeq===seq) {clAutopsyState={kind:'success',data:d};paintPageAutopsy();}
-      } catch {
-        if (window.__scanSeq===seq) {clAutopsyState={kind:'unreadable'};paintPageAutopsy();}
+      } catch (e) {
+        if (window.__scanSeq===seq) {clAutopsyState={kind: (e && e.name==='AbortError') ? 'busy' : 'unreadable'};paintPageAutopsy();}
       } finally {clearTimeout(timeout);}
     }
     // Legacy repaint calls (external providers, language changes): never copy the risk score into these cards.
@@ -16373,5 +16392,7 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
   #clWatch #clwStamp,#clWatch #clwStamp .clw-st-main,#clWatch #clwStamp .clw-st-note{line-height:1.95;font-size:.82rem}
 }
 </style>
+
+
 </body>
 </html>
