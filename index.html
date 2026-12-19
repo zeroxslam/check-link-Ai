@@ -14347,11 +14347,13 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
     ar: { certs: 'اسم شهادة اتفحص', certsH: 'العدد الكلي من سجلات الشهادات في آخر تشغيل',
           lure: 'اسم فيه علامة + كلمة دفع', lureH: 'مرشحين قبل الفلترة',
           shown: 'صفوف معروضة', shownH: 'بعد تطبيق قاعدة القسم',
-          src: 'مصادر التشغيل', noData: '—' },
+          src: 'مصادر التشغيل', noData: '—',
+          storedNote: 'التحديث الحي مش وصل دلوقتي، دي الأرقام المحفوظة في مخزن الأداة من آخر تشغيل' },
     en: { certs: 'certificate names scanned', certsH: 'total names from the certificate logs in the last run',
           lure: 'brand + payment word', lureH: 'candidates before filtering',
           shown: 'rows shown', shownH: 'after the section rule',
-          src: 'sources this run', noData: '—' }
+          src: 'sources this run', noData: '—',
+          storedNote: 'the live refresh has not landed, so these are the numbers stored in the tool from the last run' }
   };
   function L() { return T[document.documentElement.lang || 'ar'] || T.en; }
   function esc(x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -14374,15 +14376,33 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
       return '<div class="clw-stat' + (x.hi ? ' hi' : '') + (x.n === '—' || x.n === '0' ? ' zero' : '') + '"><b>' + esc(x.n) + '</b><span>' + esc(x.l) + '</span><i>' + esc(x.h) + '</i></div>';
     }).join('');
   }
-  function paintChips(d) {
+  /* Source chips. What the page shows comes from the tool's own stored dataset, which already
+     merges every source, so no chip depends on a third-party source answering at page load: each
+     one shows the number of names that source has contributed to the store, with no tick and no
+     warning. mode 'stored' means the background refresh has not landed and the page is showing the
+     copy it already carries; that is stated once, in the note under the chips. */
+  function paintChips(d, mode) {
     var host = $('clwChips'); if (!host) return;
     var Lx = L(), sh = (d && d.source_health) || {}, bits = [];
     Object.keys(sh).forEach(function (k) {
-      var v = sh[k], ok = v === 'ok' || (v && (v.ok === true || v.health === 'ok'));
-      bits.push('<span class="clw-chip">' + esc(k) + ' ' + (ok ? '✓' : '⚠') + '</span>');
+      var v = sh[k] || {}, nm = (v && typeof v === 'object' && v.names != null) ? Number(v.names) : null;
+      bits.push('<span class="clw-chip"><span class="d"></span>' + esc(k) + (nm ? ': ' + esc(num(nm)) : '') + '</span>');
     });
     if (d && d.generated_at) bits.push('<span class="clw-chip">' + esc(Lx.src) + ': ' + esc(String(d.generated_at).slice(0, 10)) + '</span>');
     host.innerHTML = bits.join(' ');
+    var note = document.getElementById('clwStoredNote');
+    if (mode === 'stored') {
+      if (!note) {
+        note = document.createElement('div');
+        note.id = 'clwStoredNote';
+        note.setAttribute('style', 'font-size:.72rem;line-height:1.7;color:var(--faint,#8d9bc4);margin:-.5rem 0 .9rem;');
+        if (host.parentNode) host.parentNode.insertBefore(note, host.nextSibling);
+      }
+      note.textContent = (Lx.storedNote || '');
+      note.style.display = '';
+    } else if (note) {
+      note.style.display = 'none';
+    }
   }
 
   function mapRow(e) {
@@ -14407,13 +14427,23 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
   function boot() {
     paintStats();
     var done = false;
-    var to = setTimeout(function () { if (!done) { done = true; paintStats(); } }, 7000);
+    /* A slow or dead Worker must not hold the panel. After 6s paint the copy the page already
+       carries, which is the tool's stored dataset from the last successful run, and say so once
+       under the chips. If the refresh lands later it still upgrades the panel. */
+    function paintStored() {
+      var d = window.__CLW_DATA;
+      if (!d) return;
+      FUNNEL = d.funnel || FUNNEL;
+      paintChips(d, 'stored');
+      paintStats();
+    }
+    var to = setTimeout(function () { if (!done) { done = true; paintStored(); paintStats(); } }, 6000);
     window.__clwData()
       .then(function (d) {
         done = true; clearTimeout(to);
-        if (!d || !d.entries) { paintStats(); return; }
+        if (!d || !d.entries) { paintStored(); paintStats(); return; }
         FUNNEL = d.funnel || {};
-        paintChips(d);
+        paintChips(d, 'live');
         paintStats();
         var rows = d.entries.map(mapRow);
         var added = 0;
@@ -14426,7 +14456,7 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
         } catch (e) {}
         window.__clwAdded = added;
       })
-      .catch(function () { done = true; clearTimeout(to); paintStats(); });
+      .catch(function () { done = true; clearTimeout(to); paintStored(); paintStats(); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else setTimeout(boot, 0);
