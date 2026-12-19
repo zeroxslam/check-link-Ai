@@ -2702,6 +2702,20 @@ document.addEventListener('ended',function(e){if(e.target&&e.target.tagName==='V
     <p class="clw-foot" id="clwFoot"></p>
   </div>
 </section>
+
+<style id="clwMirror">
+/* his list: the two number boxes and the domain name move to the other side, and the
+   source chips get a fixed track each so a count changing width cannot shove them. */
+#clWatch .clw-stats{margin-inline-start:0;margin-inline-end:auto}
+#clWatch .clw-dom{text-align:right}
+#clWatch .clw-chips{display:grid;grid-template-columns:repeat(3,10.5rem);gap:.45rem;justify-content:flex-start;align-items:stretch}
+#clWatch .clw-chip{display:inline-flex;align-items:center;justify-content:flex-start;gap:.35rem;
+  min-width:0;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:620px){
+  #clWatch .clw-chips{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #clWatch .clw-chip{justify-content:space-between}
+}
+</style>
 <div id="clwModal" role="dialog" aria-modal="true" aria-labelledby="clwMTitle">
   <div class="sheet">
     <h3 id="clwMTitle">بلّغ وتابع</h3>
