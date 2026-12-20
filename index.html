@@ -13734,7 +13734,9 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
       if(r.g!==last){ if(last) out+="</div>"; out+='<div class="clw-dgrp"><div class="clw-dgh">'+esc(((D.g||{})[r.g])||r.g)+"</div>"; last=r.g; }
       var label=esc(((D.f||{})[r.k])||r.k), val, cls="clw-drow";
       if(r.k==="web_history") label=esc(WEB_LABEL[lang()]||WEB_LABEL.en);
-      var link = r.s ? (' · <a href="'+esc(r.s)+'" target="_blank" rel="noopener">'+esc(srcShort(r.s))+"</a>") : "";
+      var link = r.s ? (/^https?:\/\//i.test(String(r.s))
+        ? ' · <a href="'+esc(r.s)+'" target="_blank" rel="noopener">'+esc(srcShort(r.s))+"</a>"
+        : ' · <span>'+esc(String(r.s))+"</span>") : "";
       if(r.miss){
         cls += " miss";
         var cat = MISS[r.miss] || ((D.miss||{})[r.miss] ? r.miss : "none_found");
