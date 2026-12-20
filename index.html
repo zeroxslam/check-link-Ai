@@ -14272,6 +14272,8 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
     if (c.lure) tags += '<span class="clw-tag">'+esc(c.lure)+'</span>';
     (e.lures || []).forEach(function(w){ if (w && w !== c.lure) tags += '<span class="clw-tag">'+esc(w)+'</span>'; });
     var own = (BRAND_OWN[e.brand_id] || [])[0] || "";
+    var ctHref = "https://crt.sh/?q=" + encodeURIComponent(e.domain);
+    if (e.ct && !/crtlog\.com/i.test(e.ct)) ctHref = e.ct;
     return '<div class="clw-row">'+
       '<div class="clw-dom">'+defang(e.domain)+'</div>'+
       '<div class="clw-meta">'+
@@ -14286,7 +14288,7 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
       '<div class="clw-acts">'+
 
         '<button type="button" class="clw-btn" data-more="'+esc(e.domain)+'" aria-expanded="'+(open?"true":"false")+'">'+esc(open?l.less:l.more)+'</button>'+
-        '<span class="clw-src">'+esc(l.src)+': <a href="'+esc(e.ct || ("https://crt.sh/?q="+encodeURIComponent(e.domain)))+'" target="_blank" rel="noopener noreferrer">crt.sh</a></span>'+
+        '<span class="clw-src">'+esc(l.src)+': <a href="'+esc(ctHref)+'" target="_blank" rel="noopener noreferrer">crt.sh</a></span>'+
       '</div>'+
       '<div class="clw-more'+(open?" open":"")+'" id="clwMore-'+esc(e.domain)+'"'+(e.panel?' data-stored="1"':'')+'>'+(e.panel?panelHTML(e):'')+'</div>'+
     '</div>';
