@@ -1,0 +1,60 @@
+name: Download page warning wording
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/dl-warning.yml
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace the override-the-warning instructions in every language
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          python3 - <<'PY'
+          import re
+          NEW1 = {
+           'ar': "دوس زرار التحميل من موبايلك. ده الإصدار الرسمي، ومنشور على صفحة الإصدارات بتاعة المشروع على GitHub. لو المتصفح حذّرك إن الملف ممكن يضر جهازك، قف هنا: ما تنزّلوش وما تثبتوش، وابعت لنا على teamchecklinkai@gmail.com مع صورة من التحذير.",
+           'en': "Tap the download button on your phone. This is the official release, published on the project's own GitHub release page. If your browser warns that the file could harm your device, stop there: do not download it, do not install it, and email teamchecklinkai@gmail.com with a screenshot of the warning.",
+           'de': "Tippe auf deinem Handy auf die Download-Schaltfläche. Dies ist die offizielle Version, veröffentlicht auf der Release-Seite des Projekts auf GitHub. Warnt der Browser, die Datei könne dein Gerät schädigen, höre dort auf: lade sie nicht herunter, installiere sie nicht und schreibe an teamchecklinkai@gmail.com mit einem Screenshot der Warnung.",
+           'it': "Tocca il pulsante di download dal telefono. Questa è la versione ufficiale, pubblicata sulla pagina delle release del progetto su GitHub. Se il browser avvisa che il file potrebbe danneggiare il dispositivo, fermati: non scaricarlo, non installarlo e scrivi a teamchecklinkai@gmail.com con uno screenshot dell'avviso.",
+           'es': "Pulsa el botón de descarga desde el móvil. Esta es la versión oficial, publicada en la página de releases del proyecto en GitHub. Si el navegador avisa de que el archivo puede dañar el dispositivo, detente: no lo descargues, no lo instales y escribe a teamchecklinkai@gmail.com con una captura del aviso.",
+           'fr': "Appuyez sur le bouton de téléchargement depuis votre téléphone. C'est la version officielle, publiée sur la page des releases du projet sur GitHub. Si le navigateur prévient que le fichier peut endommager l'appareil, arrêtez-vous : ne le téléchargez pas, ne l'installez pas, et écrivez à teamchecklinkai@gmail.com avec une capture de l'avertissement.",
+           'zh': "在手机上点下载按钮。这是官方版本，发布在项目自己的 GitHub release 页面上。如果浏览器提示该文件可能危害设备，请就此停止：不要下载、不要安装，并把警告截图发到 teamchecklinkai@gmail.com。",
+           'hi': "फ़ोन से डाउनलोड बटन दबाएँ। यह आधिकारिक रिलीज़ है, जो प्रोजेक्ट के अपने GitHub release पेज पर प्रकाशित है। अगर ब्राउज़र चेतावनी दे कि फ़ाइल डिवाइस को नुकसान पहुँचा सकती है, तो वहीं रुक जाएँ: न डाउनलोड करें, न इंस्टॉल करें, और चेतावनी का स्क्रीनशॉट लेकर teamchecklinkai@gmail.com पर लिखें।",
+          }
+          NEW5 = {
+           'ar': "دوس <b>تثبيت</b> (Install). لو ظهر تحذير من Play Protect، قف وما تثبتش التطبيق، وابعت لنا على teamchecklinkai@gmail.com مع صورة من التحذير.",
+           'en': "Tap <b>Install</b>. If Play Protect shows a warning, stop and do not install the app. Email teamchecklinkai@gmail.com with a screenshot of the warning.",
+           'de': "Tippe auf <b>Installieren</b>. Zeigt Play Protect eine Warnung, höre auf und installiere die App nicht. Schreibe an teamchecklinkai@gmail.com mit einem Screenshot der Warnung.",
+           'it': "Tocca <b>Installa</b>. Se Play Protect mostra un avviso, fermati e non installare l'app. Scrivi a teamchecklinkai@gmail.com con uno screenshot dell'avviso.",
+           'es': "Pulsa <b>Instalar</b>. Si Play Protect muestra un aviso, detente y no instales la app. Escribe a teamchecklinkai@gmail.com con una captura del aviso.",
+           'fr': "Appuyez sur <b>Installer</b>. Si Play Protect affiche un avertissement, arrêtez-vous et n'installez pas l'application. Écrivez à teamchecklinkai@gmail.com avec une capture de l'avertissement.",
+           'zh': "点<b>安装</b>。如果 Play Protect 弹出警告，请停止，不要安装该应用，并把警告截图发到 teamchecklinkai@gmail.com。",
+           'hi': "<b>Install</b> दबाएँ। अगर Play Protect चेतावनी दिखाए, तो रुक जाएँ और ऐप इंस्टॉल न करें। चेतावनी का स्क्रीनशॉट लेकर teamchecklinkai@gmail.com पर लिखें।",
+          }
+          ORDER = ['ar','en','de','it','es','fr','zh','hi']
+          p = "download.html"
+          s = open(p, encoding="utf-8").read()
+          s, n1 = re.subn(r'(<li data-i18n="apk_1">).*?(</li>)', lambda m: m.group(1)+NEW1['ar']+m.group(2), s, flags=re.S)
+          s, n5 = re.subn(r'(<li data-i18n="apk_5">).*?(</li>)', lambda m: m.group(1)+NEW5['ar']+m.group(2), s, flags=re.S)
+          def rep(text, key, values):
+              i = [0]
+              def sub(m):
+                  v = values[ORDER[i[0]]] if i[0] < len(ORDER) else values['en']
+                  i[0] += 1
+                  return m.group(1) + '"' + v + '"'
+              return re.subn('(' + key + r'\s*:\s*)"(?:[^"\\]|\\.)*"', sub, text)
+          s, c1 = rep(s, 'apk_1', NEW1)
+          s, c5 = rep(s, 'apk_5', NEW5)
+          print("replaced li", n1, n5, "dict", c1, c5)
+          assert (n1, n5, c1, c5) == (1, 1, 8, 8), "unexpected match counts"
+          open(p, "w", encoding="utf-8").write(s)
+          PY
+          git add download.html
+          git commit -m "Download page: never tell people to override a Play Protect warning; point them to the official release and the support address"
+          git push
