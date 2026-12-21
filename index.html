@@ -9599,7 +9599,7 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
   const orig = renderScanOutput;
   renderScanOutput = function (urlObj, heuristics, aiText) {
     orig(urlObj, heuristics, aiText);
-    lastLv = level(heuristics.score);
+    lastLv = (heuristics && heuristics.verdict === 'unknown') ? 'unv' : level(heuristics.score);
     paintBanner();
   };
 
