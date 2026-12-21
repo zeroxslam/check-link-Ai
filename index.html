@@ -9516,8 +9516,10 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
   const tt = () => T[L()] || T.en;
   const BCP = { ar:'ar-EG', en:'en-US', de:'de-DE', it:'it-IT', es:'es-ES', fr:'fr-FR', zh:'zh-CN', hi:'hi-IN' };
   const clean = s => String(s || '').replace(/<[^>]*>/g, ' ').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}✓■▶]/gu, ' ').replace(/\s+/g, ' ').trim();
-  const level = s => s >= 50 ? 'bad' : s >= 25 ? 'care' : 'ok';
-  const FACE = { ok: '🟢', care: '🟡', bad: '🔴' }, COL = { ok: 'emerald', care: 'amber', bad: 'red' };
+  const UNV = { ar:'غير مؤكد', en:'Unverified', de:'Unbestätigt', it:'Non verificato', es:'Sin verificar', fr:'Non vérifié', zh:'未确认', hi:'असत्यापित' };
+  const level = s => (typeof s === 'number' && isFinite(s)) ? (s >= 50 ? 'bad' : s >= 25 ? 'care' : 'ok') : 'unv';
+  const lbl = lv => (lv === 'unv') ? (UNV[L()] || UNV.en) : tt()[lv];
+  const FACE = { ok: '🟢', care: '🟡', bad: '🔴', unv: '🟡' }, COL = { ok: 'emerald', care: 'amber', bad: 'red', unv: 'amber' };
 
   /* ---- ستايل الوضع المبسّط ---- */
   const st = document.createElement('style');
@@ -9543,7 +9545,7 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
   }
   const textNow = lv => {
     const items = [...document.querySelectorAll('#safetyFactorsList li')].slice(0, 2).map(li => clean(li.textContent));
-    return [tt()[lv], clean($('statusTitle') && $('statusTitle').innerText), clean($('statusDesc') && $('statusDesc').innerText), ...items].filter(Boolean).join('. ');
+    return [lbl(lv), clean($('statusTitle') && $('statusTitle').innerText), clean($('statusDesc') && $('statusDesc').innerText), ...items].filter(Boolean).join('. ');
   };
   let lastLv = 'ok', msgEl = null;
   function stopSpeak() { try { window.__wStop && window.__wStop(); } catch (e) {} if (synth) synth.cancel(); speaking = false; paintBtn(); }
@@ -9592,7 +9594,7 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
     banner.className = `flex-col items-center text-center gap-2 rounded-3xl border p-6 mb-2 border-${c}-500/40 bg-${c}-500/10`;
     banner.style.display = '';
     listenBtn.style.display = '';
-    banner.innerHTML = `<div style="font-size:5rem;line-height:1">${FACE[lastLv]}</div><div class="text-2xl font-black text-white">${tt()[lastLv]}</div>`;
+    banner.innerHTML = `<div style="font-size:5rem;line-height:1">${FACE[lastLv]}</div><div class="text-2xl font-black text-white">${lbl(lastLv)}</div>`;
   }
   const orig = renderScanOutput;
   renderScanOutput = function (urlObj, heuristics, aiText) {
