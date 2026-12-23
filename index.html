@@ -15790,10 +15790,13 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
   var origBuild = window.__vtBuild;
   var origSrcB = window.__srcBlock;
   function trustedDest(vt) { var d = vt && vt.dest; return !!(d && d.state === 'ok' && d.trusted); }
+  /* مانخفيش الأدلة غير لما الحكم النهائي "آمن". لو الحكم تحذير أو خطر، لازم المستخدم يشوف المصادر. */
+  function safeNow() { var A = window.__clLastA; return !!(A && (A.level === 'safe' || A.level === 'ok')); }
+  function collapseVT(vt) { return trustedDest(vt) && safeNow(); }
   /* وجهة موثوقة: مفيش جدول VirusTotal ومفيش مصادر معروضة — الحكم واحد والكلام واحد */
   if (typeof origBuild === 'function') {
     window.__vtBuild = function (h, vt, href) {
-      if (trustedDest(vt)) {
+      if (collapseVT(vt)) {
         var d = vt.dest;
         return (window.__clDestLine ? window.__clDestLine(d) : '');
       }
@@ -15802,7 +15805,7 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
   }
   if (typeof origSrcB === 'function') {
     window.__srcBlock = function (vt) {
-      if (trustedDest(vt)) return '';
+      if (collapseVT(vt)) return '';
       return origSrcB.apply(this, arguments);
     };
   }
