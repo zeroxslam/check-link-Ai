@@ -12939,7 +12939,8 @@ function render(){
     if(C0.requires&&!reqOk(C0))h+='<div class="card"><b>🔒</b> '+esc(S2T('need',C0.course))+'</div>';
     lvls2.forEach(function(i,n){ var Lx=lv[i], un=(Lx.ready!==false)&&(n===0?reqOk(Lx):hasPass(lvls2[n-1])), pp=hasPass(i);
       h+='<div class="card"><div class="row"><div><b>'+esc(t.level)+' '+(n+1)+'</b><div style="font-weight:700;color:#fff">'+esc(Lx.t)+'</div><div class="sub" style="margin:0">'+Lx.ls.length+' '+esc(t.lessons)+'</div></div><div>'+(pp?'<span class="sub">'+esc(t.done)+'</span> <button class="b g" data-go="'+i+'">'+esc(t.learn)+'</button>':(un?'<button class="b" data-go="'+i+'">'+esc(t.start)+'</button>':'<span class="sub">🔒 '+esc(t.locked)+'</span>'))+'</div></div></div>'; });
-    if(courseDone(view.cid)&&C0.projectRequired&&!certAllowed(lvls2[lvls2.length-1])) h+='<div class="card"><button class="b" id="acProjectOpen">'+esc(F('project'))+'</button></div>';
+    if(C0.projectRequired){ var _cd=courseDone(view.cid), _cert=certAllowed(lvls2[lvls2.length-1]);
+      h+='<div class="card"><b>📦 '+esc(F('project'))+'</b>'+(_cd&&!_cert?'<div style="margin-top:.5rem"><button class="b" id="acProjectOpen">'+esc(F('project'))+'</button></div>':'<div class="sub" style="margin:.35rem 0 0">'+esc(_cert?t.done:('🔒 '+t.locked))+'</div>')+'</div>'; }
     if(certAllowed(lvls2[lvls2.length-1])) h+='<div class="card"><b>🎓 '+esc(t.certTitle)+'</b><br><br><button class="b" data-cert="'+lvls2[lvls2.length-1]+'">📄 '+esc(t.dl)+'</button></div>';
     h+='<button class="b g" id="acBack">'+esc(t.back)+'</button>';
   } else if(view.m==='buy'){
